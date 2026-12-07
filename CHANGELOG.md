@@ -5,9 +5,16 @@
 
 ## [Unreleased]
 
+## [2.0.0-beta.8] - 2026-12-07
+
 ### Fixed
 
-- `RadioItem` と `Checkbox` で `id` を省くと、`label` がコントロールに関連付かず、ラベルの文字を押しても選択できず、読み上げにもラベルが入らなかったのを直しました。`id` を省いたときは `React.useId()` で作った id を使います。`id` を渡したときはこれまでどおりその id を使います
+- `TooltipTrigger` など `asChild` のトリガーで `Switch` や `TabsTrigger` を包むと、オンのスイッチ・選択中のタブの見た目が消えていたのを直しました。Radix の Slot が渡すトリガーの `data-state`（`closed` など）で、部品自身の `data-state`（`checked` / `active`）が上書きされていたためです。外から来た `data-state` は捨てます（#413）
+- `RadioItem` と `Checkbox` で `id` を省くと、`label` がコントロールに関連付かず、ラベルの文字を押しても選択できず、読み上げにもラベルが入らなかったのを直しました。`id` を省いたときは `React.useId()` で作った id を使います。`id` を渡したときはこれまでどおりその id を使います（#412）
+
+### Security
+
+- 依存の `zod` を `^4.6.6` に上げました（GHSA-mrhx-c7xc-m3w5）。開発用の `next` を 15.5.29 に上げ、overrides で `fast-uri` / `hono` / `@hono/node-server` / `qs` / `body-parser` を修正版にそろえました（#408）
 
 ## [2.0.0-beta.7] - 2026-11-18
 
