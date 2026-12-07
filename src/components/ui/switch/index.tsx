@@ -133,11 +133,20 @@ export interface SwitchProps extends ReactSwitchProps {
  * @param {SwitchProps} props
  */
 function Switch({ className, size, ...props }: SwitchProps) {
+  // TooltipTrigger などで asChild に包まれると、Radix の Slot が Trigger 側の
+  // data-state（closed / delayed-open など）を渡してくる。そのまま展開すると
+  // Root の data-state（checked / unchecked）が上書きされて状態の見た目が消えるので捨てる。
+  // Trigger 側の状態は aria-expanded / aria-describedby などで伝わる。
+  // en: When wrapped by a Trigger with asChild (e.g. TooltipTrigger), Radix Slot
+  // passes the trigger's data-state (closed / delayed-open). Spreading it would
+  // overwrite the root's checked / unchecked and drop the state styles, so it is dropped here.
+  const rootProps: typeof props & { "data-state"?: string } = { ...props };
+  delete rootProps["data-state"];
   return (
     <SwitchPrimitive.Root
       data-slot="switch"
       className={cn(switchVariants({ size }), className)}
-      {...props}
+      {...rootProps}
     >
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"

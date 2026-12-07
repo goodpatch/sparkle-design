@@ -7,6 +7,7 @@ import { renderToString } from "react-dom/server";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { TestContainer, EventHelpers } from "@/test/helpers";
+import { Tooltip, TooltipTrigger, TooltipContent } from "../tooltip";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "./index";
 
 describe("Tabs", () => {
@@ -806,5 +807,28 @@ describe("Tabs のアクセシビリティ（Modern Web Guidance の監査から
     ) as HTMLElement;
     expect(list.className).not.toContain("[mask-image:");
     expect(list).not.toHaveAttribute("data-fade-right");
+  });
+});
+
+describe("Tabs を TooltipTrigger の asChild で包む", () => {
+  it("選択中のタブの data-state が active のまま残る", () => {
+    // Given: Tooltip のトリガーにしたタブ（Slot が data-state="closed" を渡してくる）
+    render(
+      <Tabs defaultValue="tab1">
+        <TabsList>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <TabsTrigger value="tab1">タブ1</TabsTrigger>
+            </TooltipTrigger>
+            <TooltipContent>説明</TooltipContent>
+          </Tooltip>
+          <TabsTrigger value="tab2">タブ2</TabsTrigger>
+        </TabsList>
+      </Tabs>
+    );
+    // Then: タブ自身の状態が保たれる
+    const tab = screen.getByRole("tab", { name: "タブ1" });
+    expect(tab.getAttribute("data-state")).toBe("active");
+    expect(tab.getAttribute("aria-selected")).toBe("true");
   });
 });

@@ -10,6 +10,7 @@ import {
   A11yHelpers,
   StyleHelpers,
 } from "@/test/helpers";
+import { Tooltip, TooltipTrigger, TooltipContent } from "../tooltip";
 import { Switch } from "./index";
 
 describe("Switch", () => {
@@ -518,5 +519,23 @@ describe("Switch（強制カラーモード）", () => {
         "forced-colors:data-[disabled]:data-[state=checked]:bg-[Canvas]!",
       ])
     );
+  });
+
+  it("TooltipTrigger の asChild で包んでも checked の data-state が残る", () => {
+    // Given: Tooltip のトリガーにした Switch（Slot が data-state="closed" を渡してくる）
+    testContainer.render(
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Switch defaultChecked aria-label="通知" />
+        </TooltipTrigger>
+        <TooltipContent>通知を受け取る</TooltipContent>
+      </Tooltip>
+    );
+    // Then: Switch 自身の状態が保たれる
+    const element = testContainer
+      .getContainer()
+      .querySelector('[role="switch"]') as HTMLElement;
+    expect(element.getAttribute("data-state")).toBe("checked");
+    expect(element.getAttribute("aria-checked")).toBe("true");
   });
 });
