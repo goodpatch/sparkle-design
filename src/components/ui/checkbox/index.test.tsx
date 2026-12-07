@@ -4,6 +4,7 @@
 
 import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { within } from "@testing-library/react";
 import {
   TestContainer,
   EventHelpers,
@@ -219,6 +220,58 @@ describe("Checkbox", () => {
       const label = container.querySelector("label");
       expect(label).toBeTruthy();
       expect(label?.textContent).toBe("Accept terms");
+    });
+  });
+
+  describe("Label Association", () => {
+    it("associates the label without an id, so label clicks toggle and the checkbox is named", () => {
+      // Given: id を渡さない Checkbox
+      // en: A Checkbox without an id
+      testContainer.render(<Checkbox label="利用規約に同意する" />);
+      const container = testContainer.getContainer();
+
+      // When: ラベルをクリック
+      // en: Click the label
+      EventHelpers.click(within(container).getByText("利用規約に同意する"));
+
+      // Then: ラベルの文字がアクセシブルネームになり、クリックでチェックされる
+      // en: The label text names the checkbox, and clicking it checks the box
+      const checkbox = within(container).getByRole("checkbox", {
+        name: "利用規約に同意する",
+      });
+      expect(checkbox.getAttribute("data-state")).toBe("checked");
+    });
+
+    it("gives each checkbox its own id when several omit it", () => {
+      // Given: id を渡さない Checkbox を 2 つ
+      // en: Two Checkboxes without ids
+      testContainer.render(
+        <>
+          <Checkbox label="A" />
+          <Checkbox label="B" />
+        </>
+      );
+      const container = testContainer.getContainer();
+
+      // Then: それぞれのラベルが自分の Checkbox を指す
+      // en: Each label points at its own checkbox
+      const a = within(container).getByRole("checkbox", { name: "A" });
+      const b = within(container).getByRole("checkbox", { name: "B" });
+      expect(a.id).not.toBe(b.id);
+    });
+
+    it("keeps the given id when one is passed", () => {
+      // Given: id を渡した Checkbox
+      // en: A Checkbox with an explicit id
+      testContainer.render(<Checkbox id="terms" label="利用規約に同意する" />);
+
+      // Then: 渡した id がそのまま使われる
+      // en: The given id is used as-is
+      const checkbox = within(testContainer.getContainer()).getByRole(
+        "checkbox",
+        { name: "利用規約に同意する" }
+      );
+      expect(checkbox.id).toBe("terms");
     });
   });
 
