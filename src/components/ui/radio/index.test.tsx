@@ -4,7 +4,7 @@
 
 import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { useForm } from "react-hook-form";
 import {
   TestContainer,
@@ -365,6 +365,47 @@ describe("Radio", () => {
 
       // Then: ラジオボタンが選択される
       expect(radio.getAttribute("data-state")).toBe("checked");
+    });
+
+    it("associates the label without an id, so label clicks select and the radio is named", () => {
+      // Given: id を渡さない RadioItem を 2 つ（JSDoc とスキルの使用例と同じ書き方）
+      // en: Two RadioItems without ids (as written in the JSDoc and skill examples)
+      testContainer.render(
+        <Radio aria-label="サイズ">
+          <RadioItem value="sm" label="小" />
+          <RadioItem value="md" label="中" />
+        </Radio>
+      );
+      const container = testContainer.getContainer();
+
+      // When: 2 つ目のラベルをクリック
+      // en: Click the second label
+      EventHelpers.click(within(container).getByText("中"));
+
+      // Then: ラベルの文字がアクセシブルネームになり、クリックで選択される
+      // en: The label text names each radio, and clicking it selects the radio
+      const small = within(container).getByRole("radio", { name: "小" });
+      const medium = within(container).getByRole("radio", { name: "中" });
+      expect(medium.getAttribute("data-state")).toBe("checked");
+      expect(small.getAttribute("data-state")).toBe("unchecked");
+      expect(small.id).not.toBe(medium.id);
+    });
+
+    it("keeps the given id when one is passed", () => {
+      // Given: id を渡した RadioItem
+      // en: A RadioItem with an explicit id
+      testContainer.render(
+        <Radio>
+          <RadioItem value="option1" id="radio1" label="オプション1" />
+        </Radio>
+      );
+
+      // Then: 渡した id がそのまま使われる
+      // en: The given id is used as-is
+      const radio = within(testContainer.getContainer()).getByRole("radio", {
+        name: "オプション1",
+      });
+      expect(radio.id).toBe("radio1");
     });
 
     it("renders without label when label prop is not provided", () => {

@@ -370,13 +370,17 @@ function RadioItem({
   ...props
 }: RadioItemProps) {
   const isInvalid = React.useContext(RadioInvalidContext) || !!isInvalidProp;
+  // id を省いても label の htmlFor がラジオを指すよう、useId で既定の id を作る
+  // en: Fall back to a useId-generated id so the label's htmlFor still points at the radio when id is omitted
+  const generatedId = React.useId();
+  const itemId = id ?? generatedId;
   return (
     <div
       className={cn("flex items-center", size === "lg" ? "gap-2" : "gap-1.5")}
     >
       <RadioPrimitive.Item
         data-slot="radio-group-item"
-        id={id}
+        id={itemId}
         className={cn(
           radioItemVariants({ size, isDisabled: disabled }),
           "group",
@@ -406,7 +410,7 @@ function RadioItem({
       </RadioPrimitive.Item>
       {label && (
         <label
-          htmlFor={id}
+          htmlFor={itemId}
           className={cn(labelVariants({ size, isDisabled: disabled }))}
         >
           {label}

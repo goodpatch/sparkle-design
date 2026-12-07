@@ -236,6 +236,11 @@ function Checkbox({
   // isDisabledとdisabledの組み合わせで無効状態を管理
   const isCheckboxDisabled = isDisabled || disabled;
 
+  // id を省いても label の htmlFor がチェックボックスを指すよう、useId で既定の id を作る
+  // en: Fall back to a useId-generated id so the label's htmlFor still points at the checkbox when id is omitted
+  const generatedId = React.useId();
+  const checkboxId = id ?? generatedId;
+
   return (
     <div
       className={cn(
@@ -245,7 +250,7 @@ function Checkbox({
     >
       <CheckboxPrimitive.Root
         data-slot="checkbox"
-        id={id}
+        id={checkboxId}
         aria-invalid={isInvalid || undefined}
         className={cn(
           checkboxItemVariants({ size, isDisabled: isCheckboxDisabled }),
@@ -305,7 +310,7 @@ function Checkbox({
       </CheckboxPrimitive.Root>
       {label && (
         <label
-          htmlFor={id}
+          htmlFor={checkboxId}
           className={cn(
             checkboxLabelVariants({ size, isDisabled: isCheckboxDisabled })
           )}
