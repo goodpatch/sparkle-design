@@ -500,6 +500,15 @@ function TabsTrigger({ className, variant, ref, ...props }: TabsTriggerProps) {
   const effectiveVariant: TabsVariantType = (variant ??
     contextVariant ??
     "solid") as TabsVariantType;
+  // TooltipTrigger などで asChild に包まれると、Radix の Slot が Trigger 側の
+  // data-state（closed / delayed-open など）を渡してくる。そのまま展開すると
+  // Trigger の data-state（active / inactive）が上書きされて状態の見た目が消えるので捨てる。
+  // Trigger 側の状態は aria-expanded / aria-describedby などで伝わる。
+  // en: When wrapped by a Trigger with asChild (e.g. TooltipTrigger), Radix Slot
+  // passes the trigger's data-state (closed / delayed-open). Spreading it would
+  // overwrite the tab's active / inactive and drop the state styles, so it is dropped here.
+  const triggerProps: typeof props & { "data-state"?: string } = { ...props };
+  delete triggerProps["data-state"];
   return (
     <TabsPrimitive.Trigger
       ref={ref}
@@ -508,7 +517,7 @@ function TabsTrigger({ className, variant, ref, ...props }: TabsTriggerProps) {
         tabsTriggerVariants({ variant: effectiveVariant }),
         className
       )}
-      {...props}
+      {...triggerProps}
     />
   );
 }
