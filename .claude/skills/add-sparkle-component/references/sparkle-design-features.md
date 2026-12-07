@@ -957,6 +957,37 @@ sparkle-design 2.0 から Icon は既定色（`text-object-neutral-high`）を�
 
 単一選択は `Radio` / `Select` / sparkle-design-internal の `SegmentedControl`（2〜5 個の切り替え）から選ぶ。手組みの `role="radio"` は矢印キーでの移動や `aria-checked` の同期を自前で実装することになり、漏れやすい。グループには見えるラベル（`FormHeader` など）か `aria-label` / `aria-labelledby` で名前を付ける。
 
+### メニュー・ダイアログ・タブなどのロールを手書きしない
+
+```tsx
+// ✅ Correct — 部品を使えば、キーボード操作とロールが最初から揃っている
+<Tabs defaultValue="overview">
+  <TabsList>
+    <TabsTrigger value="overview">概要</TabsTrigger>
+    <TabsTrigger value="settings">設定</TabsTrigger>
+  </TabsList>
+  <TabsContent value="overview">…</TabsContent>
+</Tabs>
+
+// ❌ Wrong — role を書いただけでは矢印キーでの移動も aria-selected の同期も付かない
+<div role="tablist">
+  <button role="tab" aria-selected={tab === "overview"}>概要</button>
+  <button role="tab" aria-selected={tab === "settings"}>設定</button>
+</div>
+```
+
+`role="listbox"` / `"menu"` / `"dialog"` / `"tablist"` / `"switch"` / `"slider"` / `"checkbox"` / `"tree"` などを素の要素に書くと、そのロールが約束するキーボード操作（矢印キー・Esc・フォーカストラップなど）と状態の同期を自前で実装することになる。`role=` を手書きしたくなったら、まず既存の部品を見落としていないか確かめる。
+
+| ロール | 使う部品 |
+|---|---|
+| `listbox` / `option` / `combobox` | `Select`（複数をチップで見せるなら internal の `InputChip`） |
+| `menu` / `menuitem` など | internal の `Menu`（Radix DropdownMenu） |
+| `dialog` / `alertdialog` | `Modal` / `Dialog`、internal の `ConfirmDialog` / `Drawer` / `SidePanel` / `Popover` |
+| `tablist` / `tab` / `tabpanel` | `Tabs`（縦なら internal の `VerticalTabs`） |
+| `switch` / `slider` / `checkbox` | `Switch` / `Slider` / `Checkbox` |
+
+`role="radio"` / `"radiogroup"` は `handwritten-radio-role` が扱う。絞り込みつきの候補リストやツリーのように Sparkle にも Radix にも部品が無いものは、WAI-ARIA APG のパターンに沿って組み、`// sparkle-disable-next-line handwritten-widget-role` で理由を残す。
+
 ### フォームのエラー表示は FormErrorMessage を使う
 
 ```tsx
