@@ -2,11 +2,11 @@
 name: setup-sparkle-design
 license: Apache-2.0
 description: >
-  **未導入プロジェクト向け**の sparkle-design 初期導入・セットアップを支援するスキル。
+  未導入プロジェクト向けの sparkle-design 初期導入・セットアップを支援するスキル。
   npm インストール、sparkle-design-cli による初回 CSS 生成、sparkle.config.json の
   新規作成、AI ガード（Sparkle Design Guard）の導入、コンポーネント選択ガイドまでをカバー。
-  **導入済みプロジェクトでテーマ（primary / font / radius）を変えたい場合は
-  `change-sparkle-config` スキルを使うこと** — この setup スキルは初期導入専用。
+  導入済みプロジェクトでテーマ（primary / font / radius）を変えたい場合は
+  `change-sparkle-config` スキルを使う（この setup スキルは初期導入専用）。
   「Sparkle Design を導入」「sparkle-design をインストール」「デザインシステムをセットアップ」
   「コンポーネントライブラリを追加」「どのコンポーネントを使えばいい」で発動。
   English: "install sparkle-design", "add sparkle design",
@@ -28,16 +28,7 @@ user-invocable: true
 
 ### 実行方針
 
-1. **プロジェクト状態を確認する**
-
-   - パッケージマネージャを特定（`package.json` や lockfile から）
-   - `sparkle.config.json` の有無を確認
-   - Tailwind エントリ CSS（`globals.css` / `index.css` 等）の場所と内容を確認
-
-2. **不足しているステップのみ案内する**
-
-   - 既に完了しているステップは省略してよい
-   - エラーが出たときはトラブルシューティングセクションを参照
+パッケージマネージャ（lockfile から）、`sparkle.config.json` の有無、Tailwind エントリ CSS（`globals.css` / `index.css` 等）の場所と内容を確かめ、足りないステップだけを案内する。エラーが出たら `references/troubleshooting.md` を見る。
 
 ### 参照ドキュメント
 
@@ -84,13 +75,11 @@ npx --yes sparkle-design-cli setup --assistant claude
 
 #### 実行前後の確認
 
-1. 実行前に `--dry-run` を付けて変更予定を確認する（既存プロジェクトでは特に）
-2. 実行後に `git status --short` で新規作成されたファイル（`sparkle.config.json`・生成 CSS など）を、`git diff` で既存ファイル（`package.json`・`CLAUDE.md`・`.claude/settings.json` など）の変更を確認し、ユーザーに要約して伝える
-3. `lint:sparkle` を 1 回実行し、通ることを確かめる
+`setup` は既存の `package.json`・`CLAUDE.md`・`.claude/settings.json` などにも書き込むので、既存プロジェクトでは先に `--dry-run` で変更予定を見せる。実行後は `git status --short`（新規ファイル）と `git diff`（既存ファイルの変更）をユーザーに要約し、`lint:sparkle` が通ることを確かめて完了とする。
 
 ### 生成されるファイル
 
-- `sparkle.config.json` -- デザインテーマ設定（初期値: blue / Inter / Reddit Mono / lg。sparkle-design-cli の新しい既定値を含む版より前の CLI では blue / BIZ UDPGothic / BIZ UDGothic / md が生成されるので、その場合は Inter / Reddit Mono / lg に書き換えて `generate` し直す）
+- `sparkle.config.json` -- デザインテーマ設定。初期値は CLI の版で異なる: 2.4.x（いまの `latest`）は blue / BIZ UDPGothic / BIZ UDGothic / md、2.5.0 以降は Figma の新デザインシステムに合わせた blue / Inter / Reddit Mono / lg。どちらも有効な値なので、ユーザーが新しい既定に揃えたいときだけ書き換えて `generate` し直す
 - `postcss.config.mjs` -- PostCSS 設定（`@tailwindcss/postcss` プラグインを有効化）
 - `src/app/globals.css` / `src/globals.css` / `src/index.css` -- Tailwind エントリ CSS（プロジェクト構成から自動判定。`@import "tailwindcss";` 不在時は canonical な import を自動 prepend）
 - `src/app/sparkle-design.css` -- デザイントークン（プリミティブ `:root` + セマンティック `:root` + `@theme inline`）
@@ -124,7 +113,7 @@ export default function RootLayout({ children }) {
 
 ### 初期導入時にテーマを決める
 
-初期導入の流れの中で `sparkle.config.json` を編集した場合は、再生成する。**導入済みプロジェクトでテーマを変える場合は `change-sparkle-config` スキルを使う。**
+初期導入の流れの中で `sparkle.config.json` を編集した場合は、再生成する（導入済みプロジェクトでテーマを変える場合は `change-sparkle-config` スキルを使う）。
 
 ```bash
 npx --yes sparkle-design-cli generate
@@ -227,14 +216,7 @@ npx --yes sparkle-design-cli check src --format json
 
 ## トラブルシューティング
 
-| エラー | 原因 | 対処 |
-|---|---|---|
-| CSS が反映されない | `globals.css` が import されていない | ルートレイアウトで `import "./globals.css"` を確認 |
-| CSS 再生成でデザインが崩れる | `sparkle-design.css` にカスタムトークンを直接追加していた | カスタムトークンは別ファイルに移動し、`sparkle.config.json` の `extend.custom-css` で指定する |
-| フォントウェイトが足りない | デフォルトでは `[400, 700]` のみ | `sparkle.config.json` の `extend.fonts` でフォントごとにウェイトを指定する |
-| `createContext is not a function` | barrel export で client boundary が崩れる | `"use client"` 付きの re-export file を作る（`references/troubleshooting.md` 参照） |
-
-詳細は `references/troubleshooting.md` を参照。
+CSS が反映されない、CSS 再生成でデザインが崩れる、フォントウェイトが足りない、Next.js で `createContext is not a function`、TailwindCSS v4 でスタイルが当たらない、の原因と対処は `references/troubleshooting.md` にある。
 
 <!-- ========== AI アシスタント向け補足（ユーザーにそのまま見せない） ========== -->
 
@@ -255,14 +237,4 @@ npx --yes sparkle-design-cli check src --format json
 ```
 
 個別ルールの説明を毎回複製するより、まず `lint:sparkle` を回す。Badge/Tag の意味的な使い分けや CardDescription の typography など、機械検出できないものだけ docs で補う。
-
-### Progressive Disclosure
-
-Load references as needed:
-
-- **Always available**: This SKILL.md (core workflow)
-- **Load on error**: `references/troubleshooting.md`
-- **Load for component selection**: `references/component-catalog.md`, `references/component-selection.md`
-- **Load for update**: `references/update-workflow.md`
-- **Load for config field details / multi-theme setups**: `references/config-reference.md`
 

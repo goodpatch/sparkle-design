@@ -379,10 +379,10 @@ If you're still experiencing problems after trying these solutions:
 
 2. **Verify your setup:**
 
-   Run the validation script:
+   Run the validation script from the project root (the path is relative to this skill's directory):
 
    ```bash
-   python scripts/validate_config.py
+   python <skill-dir>/scripts/validate_config.py
    ```
 
 3. **Check for updates:**

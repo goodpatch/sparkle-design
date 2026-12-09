@@ -46,6 +46,16 @@ npx --yes sparkle-design-cli generate
 
 ルートレイアウト（`src/app/layout.tsx` や `_app.tsx`）で `import "./globals.css"` を確認する。
 
+## CSS を再生成するとデザインが崩れる
+
+### 原因
+
+`sparkle-design.css` にカスタムトークンを直接書き足していた。`generate` はこのファイルを丸ごと書き直すので、書き足した分が消える。
+
+### 回避策
+
+カスタムトークンは別ファイルに移し、`sparkle.config.json` の `extend.custom-css` でそのパスを指定する。
+
 ## フォントウェイトが足りない
 
 ### 原因

@@ -4,31 +4,10 @@
 
 ## 目次
 
-- 許可リスト（必ずここから選ぶ）
-- Source of Truth
 - マッピング表
 - 使い方
 
-## 許可リスト（必ずここから選ぶ）
-
-**SKILL.md の許可リストと同一**。reference 単独参照でも自己完結できるよう再掲する:
-
-- **primary**: `blue` / `red` / `orange` / `green` / `purple` / `pink` / `yellow`
-- **radius**: `none` / `xs` / `sm` / `md` / `lg` / `xl` / `2xl` / `3xl`（`--radius-action` / `--radius-container` / `--radius-modal` の実寸: `none` 0 / 0 / 0px、`xs` 2 / 4 / 6px、`sm` 4 / 6 / 8px、`md` 6 / 8 / 12px、`lg` 8 / 12 / 16px、`xl` 12 / 16 / 24px、`2xl` 16 / 24 / 24px、`3xl` 24 / 24 / 24px。`radius.csv` の対応と生成 CSS の `--radius-*` primitive から算出）
-- **font-pro**（proportional 用途 OK なもの）: `BIZ UDPGothic` / `Noto Sans JP` / `IBM Plex Sans JP` / `Inter` / `Roboto` / `Lato` / `Open Sans` / `Montserrat` / `Hiragino Sans`
-- **font-mono**（monospace 用途 OK なもの）: `BIZ UDGothic` / `Reddit Mono` / `Noto Sans JP` / `IBM Plex Sans JP` / `Inter` / `Roboto Mono` / `Lato` / `Open Sans` / `Montserrat` / `Hiragino Sans`
-
-> ❌ `BIZ UDPGothic` / `Roboto` を `font-mono` に使わない。❌ `BIZ UDGothic` / `Roboto Mono` を `font-pro` に使わない。
->
-> ❌ `radius: "full"` は入力キーとして存在しない（`sparkle-variables/radius.csv` の `name` 列に無く、`round` 列の semantic 出力にのみ現れる）。使わない。最大の丸みが欲しいときは `3xl`。
-
-## Source of Truth
-
-この reference 内の許可リストは以下のファイルを権威ソースとしている。Figma プラグイン側で追加があった場合はこの reference と SKILL.md の許可リストを手動更新すること（現状 CI による同期機構は無い）:
-
-- **radius**: `sparkle-variables/radius.csv` の `name` 列
-- **fonts**: `sparkle-variables/fontdata.csv`（`proportion` 列が `pro` / `mono` / `both` の区分）
-- **colors**: `sparkle-variables/colors.json` の primary 系キー
+下の表の値は、どれも SKILL.md の「許可リスト（書き換え可能な値）」の中から選んである。表に無い値を足すときや、フォントの pro / mono の可否、radius の実寸、値の出典を確かめるときは、SKILL.md のその節を見る（リストを 1 か所にしておくため、ここには再掲しない）。
 
 ## マッピング表
 

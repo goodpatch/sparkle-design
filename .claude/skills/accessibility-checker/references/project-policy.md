@@ -12,12 +12,12 @@ In this project, the following are **primarily guaranteed by Figma/design system
 
 ### Handling in Reviews
 
-- In code reviews, **do not require code changes by default**
-- However, mark as **Needs review** (or **Fail**) in these cases:
+- Report these as **Pass** by default and do not require code changes. Evidence: "Design-system guaranteed (Figma). No code-level action required unless token deviation exists."
+- However, mark as **Needs review** (or **Fail**) in these cases, because the Figma guarantee only covers the design tokens as designed:
   - Design tokens are deviated from (e.g., custom color values, arbitrary CSS values, external library style overrides)
   - States (disabled/hover/active/loading, etc.) are custom-built and appear outside design guarantee scope
 
-In reports, clearly state "Guaranteed by Figma, no code changes needed" with rationale, and escalate to design verification tasks if necessary.
+Escalate to design verification tasks if necessary.
 
 ## Gradually Deprecate Accessibility-Risky APIs
 
