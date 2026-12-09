@@ -38,16 +38,7 @@ First, establish "what constitutes completion."
 
 Evaluate each row in `checklist.csv` as **Pass / Fail / N/A / Needs review**.
 
-### Handling Design System (Figma) Guarantees
-
-In this project, color/contrast criteria (e.g., **1.4.1 / 1.4.3 / 1.4.11**) are **primarily guaranteed by Figma**.
-
-- Report these as **Pass** by default
-- Evidence should state:
-  - "Design-system guaranteed (Figma). No code-level action required unless token deviation exists."
-- However, mark as **Needs review** (or **Fail**) if:
-  - Design tokens are deviated from (custom colors, strong overrides, external library styles)
-  - States (disabled/hover/active/loading, etc.) are custom-built and appear outside guarantee scope
+Color/contrast criteria (1.4.1 / 1.4.3 / 1.4.11) are guaranteed by Figma in this project; how to report them is in `./project-policy.md` ("Color/Contrast").
 
 ---
 
@@ -69,19 +60,12 @@ For each checklist item, record how it was verified:
 
 ## 4. Fixes (Minimal Changes + Non-Breaking Improvements)
 
-> 🛑 **This step only runs when the user explicitly asked for fixes and approved the scope.**
-> See "3. Fix" under *Intended Usage* in `SKILL.md`. If they only asked for a review,
-> stop after **"3. Review (Recording Evidence)"** above — report the proposed fixes
-> instead of applying them. (Step numbers differ between `SKILL.md`'s Quick Workflow
-> and this file, so always identify the stopping point by name, not by number.)
+> This step only runs when the user explicitly asked for fixes and approved the scope
+> (see "3. Fix" under *Intended Usage* in `SKILL.md`). If they only asked for a review,
+> stop after "3. Review (Recording Evidence)" above and report the proposed fixes instead.
 
 - Prioritize fixes that don't break compatibility
-- For "accident-prone APIs," prefer **gradual deprecation** over removal (see `PROJECT_POLICY.md` for details)
-
-Example: WCAG 2.5.2 Pointer Cancellation
-
-- Avoid routine use of `onMouseDown` / `onPointerDown` / `onTouchStart`
-- Guide with `@deprecated` + dev warning + docs (progressive disclosure)
+- For "accident-prone APIs" (e.g., WCAG 2.5.2 Pointer Cancellation), prefer gradual deprecation over removal (see `./project-policy.md`)
 
 ---
 

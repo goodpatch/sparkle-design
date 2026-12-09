@@ -16,33 +16,26 @@ user-invocable: true
 
 # Sparkle Design Component Installation
 
-Install Sparkle Design components from the registry with automated setup and validation.
+Install Sparkle Design components into a project from the shadcn registry, then make sure they render with Sparkle Design tokens.
 
-## Quick Start
+## Prerequisites
 
-### Automated Installation (Recommended)
+- `components.json` with the Sparkle Design registry (add it if missing):
 
-Run the automated script for hassle-free installation:
+  ```json
+  {
+    "registries": {
+      "@sparkle-design": "https://sparkle-design.goodpatch.com/r/{name}.json"
+    }
+  }
+  ```
 
-```bash
-python scripts/install_component.py <component-name>
-```
+- `sparkle.config.json` (optional but recommended; it drives the theme CSS)
+- Node.js 18.0.0 or higher for consumer projects (sparkle-design itself is developed on Node 22 LTS; the exact patch is pinned in `.tool-versions`)
 
-The script automatically:
-- Detects package manager (pnpm/yarn/bun/npm)
-- Validates configuration
-- Installs the component
-- Reports results and next steps
+## Install a Component
 
-**Example:**
-
-```bash
-python scripts/install_component.py button
-```
-
-### Manual Installation
-
-Use this only when the script above cannot run (e.g. Python is unavailable) or when you need to see shadcn's interactive prompts (e.g. overwrite confirmation). Use the line for the detected package manager:
+Run the line for the project's package manager from the project root. Detect the package manager from the lockfile: `pnpm-lock.yaml` → pnpm, `yarn.lock` → yarn, `bun.lockb` / `bun.lock` → bun, `package-lock.json` or no lockfile → npm.
 
 ```bash
 pnpm dlx shadcn@latest add @sparkle-design/<component-name>   # pnpm
@@ -51,87 +44,26 @@ yarn dlx shadcn@latest add @sparkle-design/<component-name>   # yarn (Berry / v2
 bunx shadcn@latest add @sparkle-design/<component-name>       # bun
 ```
 
-`yarn dlx` exists only in Yarn Berry (v2+). For Yarn Classic (1.x) projects, use the npm line instead (`install_component.py` does this automatically). To tell them apart, a `packageManager` pin in `package.json` wins (`yarn@1.x` → Classic, `yarn@2+` → Berry); only without a yarn pin does a `.yarnrc.yml` indicate Berry.
+`yarn dlx` exists only in Yarn Berry (v2+). For Yarn Classic (1.x) projects, use the npm line instead. To tell them apart, a `packageManager` pin in `package.json` wins (`yarn@1.x` → Classic, `yarn@2+` → Berry); only without a yarn pin does a `.yarnrc.yml` indicate Berry.
 
----
+What happens:
 
-## Prerequisites
+- Component files go to the path in the `aliases.ui` field of `components.json` (typically `src/components/ui/<component-name>/index.tsx`)
+- Dependencies and related components (Icon, Spinner, etc.) are installed as needed
 
-Before installing components, ensure the project has:
+You do not need to regenerate the theme CSS after adding, removing, or editing components: `sparkle-design.css` only depends on `sparkle.config.json`. To change the theme (primary / font / radius, etc.), use the `change-sparkle-config` skill instead.
 
-1. **Registry Configuration** - `components.json` with Sparkle Design registry
-2. **Sparkle Config** - `sparkle.config.json` (optional but recommended)
-3. **Package Manager** - npm, pnpm, yarn, or bun installed
-4. **Node.js** - Version 18.0.0 or higher for consumer projects (sparkle-design itself is developed on Node 22 LTS; the exact patch is pinned in `.tool-versions`)
+### Optional helper scripts
 
-### Validate Configuration
+This skill ships Python helpers in its own `scripts/` directory. Paths are relative to the skill directory, so call them with that path from the project root (e.g. `python <skill-dir>/scripts/install_component.py button`). They are a convenience, not a requirement; the commands above do the same thing.
 
-Check if the project is ready:
+- `install_component.py <component-name> [--path <project>] [--pm pnpm|yarn|bun|npm]` — detects the package manager (including Yarn Classic vs Berry), checks the registry entry, and runs `shadcn add` with a timeout
+- `validate_config.py [--path <project>]` — checks `components.json`, `sparkle.config.json`, and the CSS import structure
+- `detect_package_manager.py [--path <project>]` — prints `pnpm`, `yarn`, `bun`, or `npm`
 
-```bash
-python scripts/validate_config.py
-```
+## CSS Imports (First Install Only)
 
-This verifies:
-- `components.json` exists and has correct registry URL
-- `sparkle.config.json` exists (optional)
-- CSS import structure is correct
-
----
-
-## Installation Workflow
-
-### 1. Detect Package Manager
-
-The skill automatically detects the package manager by checking lockfiles:
-
-- `pnpm-lock.yaml` → **pnpm**
-- `yarn.lock` → **yarn**
-- `bun.lockb` / `bun.lock` → **bun**
-- `package-lock.json` → **npm**
-- No lockfile → **npm** (default)
-
-**Manual detection:**
-
-```bash
-python scripts/detect_package_manager.py
-```
-
-### 2. Verify Registry Configuration
-
-Ensure `components.json` contains the Sparkle Design registry:
-
-```json
-{
-  "registries": {
-    "@sparkle-design": "https://sparkle-design.goodpatch.com/r/{name}.json"
-  }
-}
-```
-
-**If missing**, add this configuration to `components.json`.
-
-### 3. Install Component
-
-Run the automated installation script:
-
-```bash
-python scripts/install_component.py <component-name>
-```
-
-**What happens:**
-- Component files installed to the path specified in `components.json` (typically `src/components/ui/<component-name>/index.tsx` or similar)
-- Dependencies automatically installed
-- TypeScript types generated
-- Related components installed if needed (Icon, Spinner, etc.)
-
-**Note:** The exact installation path is determined by the `aliases.ui` field in `components.json`.
-
-**Important:** CSS regeneration is **NOT needed** after installing components.
-
-### 4. Verify CSS Imports (First Time Only)
-
-For first-time setup, verify CSS import structure. The key principle: `sparkle-design.css` (SSoT) is imported by `globals.css`, which is imported by the root layout.
+`sparkle-design.css` (the single source of truth for theme tokens) is imported by `globals.css`, which is imported by the root layout:
 
 ```text
 sparkle-design.css  ← SSoT (Single Source of Truth)
@@ -141,17 +73,11 @@ globals.css         ← Imports sparkle-design.css (Tailwind first, then Sparkle
 layout.tsx          ← Application entry point
 ```
 
-Run the validation script to check the structure automatically:
+For framework-specific setup (Next.js App/Pages Router, Vite, Storybook), see [references/css-structure.md](references/css-structure.md).
 
-```bash
-python scripts/validate_config.py
-```
+## Storybook Story
 
-**For detailed CSS setup instructions** (Next.js App/Pages Router, Vite, Storybook), see [references/css-structure.md](references/css-structure.md)
-
-### 5. Create/Update Storybook Story
-
-Components use co-location pattern — stories live next to components. The exact path depends on `components.json` configuration:
+Stories live next to the component (co-location):
 
 ```text
 <ui-alias-path>/<component-name>/
@@ -159,51 +85,28 @@ Components use co-location pattern — stories live next to components. The exac
 └── <component-name>.stories.tsx   # Story
 ```
 
-**Example with default configuration (`src/components/ui`):**
-```text
-src/components/ui/<component-name>/
-├── index.tsx
-└── <component-name>.stories.tsx
-```
+Use the standard pattern: `Meta` + `StoryObj`, `tags: ["autodocs"]`, `argTypes` for `variant`/`size`/`theme`. Material Icons use underscore-separated names (`arrow_forward`, not `arrow-forward`). For the full story template, see [references/sparkle-design-features.md](references/sparkle-design-features.md).
 
-**Create new story** with the standard pattern: `Meta` + `StoryObj`, `tags: ["autodocs"]`, `argTypes` for `variant`/`size`/`theme`.
+## Done When
 
-**Material Icons Note:** Use underscore-separated names (`arrow_forward`, not `arrow-forward`).
+`<pm>` is the project's package manager.
 
-**For full story template and details**, see [references/sparkle-design-features.md](references/sparkle-design-features.md)
+- [ ] The component is at the path from `aliases.ui`
+- [ ] `git status` / `git diff` shows no existing file was overwritten; if one was, report the diff and let the user decide whether to revert
+- [ ] No shadcn/ui defaults such as `text-muted-foreground` / `bg-background` / `font-medium` remain; typography and color use Sparkle Design tokens such as `character-*` / `text-text-*`
+- [ ] CSS imports are set up (first install only)
+- [ ] The story is created or updated
+- [ ] `<pm> run lint` passes (and the type-check script, if the project has one)
+- [ ] If the project has `lint:sparkle`, it passes (see below)
+- [ ] The component renders in `<pm> run storybook`
 
----
+## Anti-pattern Guard
 
-## Checklist
+If the project has `lint:sparkle`, run it instead of checking anti-patterns by hand. Prefer `lint:sparkle:json`; only if that script does not exist, use `npx --yes sparkle-design-cli check <detected-target> --format json`. Look at both `findings` and `manualReviewReminders`, and read `references/sparkle-design-features.md` only when you need the detailed rule.
 
-After installation, verify:
-
-- [ ] Component installed at the correct path (check console output after installation)
-- [ ] CSS imports configured correctly (first time only)
-- [ ] `git status` / `git diff` で、既存ファイルが上書きされていないか確認した（上書きされていたら差分を報告し、戻すかどうかユーザーに判断を仰ぐ）
-- [ ] Storybook story created/updated at the component location
-- [ ] shadcn/ui 既定の `text-muted-foreground` / `bg-background` / `font-medium` などを残していない
-- [ ] Typography / color は `character-*` / `text-text-*` など Sparkle Design token に置き換えた
-- [ ] lint が通る: `<pm> run lint`（型チェック用の script があればそれも実行）
-- [ ] Component displays correctly: `<pm> run storybook`
-
-**Note:**
-- `<pm>` refers to the project's package manager (npm/pnpm/yarn/bun)
-- Component path is determined by the `aliases.ui` field in `components.json`
-
----
-
-## Theme Customization
-
-コンポーネントの追加・削除・props の変更・Story の更新では、CSS の再生成は**不要**。
-
-テーマ（`sparkle.config.json` の primary / font / radius など）を変えたいときは、このスキルではなく `change-sparkle-config` スキルを使う。
-
----
+If the guard (`lint:sparkle` and the AI guard) is not set up, setting it up belongs to the `setup-sparkle-design` skill (`install-sparkle-design` in the internal environment); point the user there.
 
 ## Troubleshooting
-
-### Quick Solutions
 
 **Type errors in stories:**
 - Fix import path: `import { Button } from "./"` (import from the component directory)
@@ -225,86 +128,19 @@ After installation, verify:
 **Package manager not found:**
 - Install the package manager or use `npx` (always available)
 
-**For detailed troubleshooting**, see [references/troubleshooting.md](references/troubleshooting.md)
+**`shadcn add` seems to hang:** it may be waiting for an overwrite confirmation. Run the command in a terminal where you can answer the prompt.
 
----
+For detailed troubleshooting, see [references/troubleshooting.md](references/troubleshooting.md).
 
-## Available Scripts
+## References
 
-### Installation Script
+Load these when needed:
 
-```bash
-python scripts/install_component.py <component-name> [--path /path/to/project]
-```
-
-**Options:**
-- `--path` - Project directory (default: current directory)
-- `--pm` - Force specific package manager (pnpm/yarn/bun/npm)
-
-### Validation Script
-
-```bash
-python scripts/validate_config.py [--path /path/to/project]
-```
-
-Checks:
-- components.json configuration
-- sparkle.config.json existence
-- CSS import structure
-
-### Package Manager Detection
-
-```bash
-python scripts/detect_package_manager.py [--path /path/to/project]
-```
-
-Outputs: `pnpm`, `yarn`, `bun`, or `npm`
-
----
-
-## Reference Documentation
-
-For detailed information, consult these references:
-
-- **[troubleshooting.md](references/troubleshooting.md)** - Detailed solutions for common issues
-- **[sparkle-design-features.md](references/sparkle-design-features.md)** - Component API, styling, accessibility
-- **[css-structure.md](references/css-structure.md)** - CSS setup for different frameworks
-
----
+- [references/troubleshooting.md](references/troubleshooting.md) — on errors
+- [references/sparkle-design-features.md](references/sparkle-design-features.md) — component API, styling, accessibility, anti-patterns
+- [references/css-structure.md](references/css-structure.md) — CSS setup for different frameworks
 
 ## Related Resources
 
 - [Sparkle Design](https://sparkle-design.goodpatch.com/)
 - [shadcn/ui CLI](https://ui.shadcn.com/docs/cli)
-
----
-
-<!-- ========== AI アシスタント向け指示（ユーザーにそのまま見せない） ========== -->
-
-## AI Assistant Notes
-
-### Execution Guidelines
-
-1. **Always run scripts** - Use automated scripts for reliability
-2. **Validate first** - Run `validate_config.py` before installation
-3. **Check lockfiles** - Detect package manager before running commands
-4. **Verify CSS setup** - On first installation, check CSS import structure
-5. **Run lint** - Execute `<pm> run lint` after installation (and the type-check script if the project has one)
-6. **Run project guard if available** - If the target project has `lint:sparkle`, run it before finishing
-7. **Test in Storybook** - Verify component works: `<pm> run storybook`
-
-### Anti-pattern ガードの確認
-
-guard（`lint:sparkle` と AI ガード）が未導入のプロジェクトでは、導入は `setup-sparkle-design` スキル（internal 環境では `install-sparkle-design` スキル）の担当なので、そちらに誘導する。
-
-`lint:sparkle` があるプロジェクトでは、個別のアンチパターンを毎回列挙するより先にコマンドを回す。AI は可能なら `lint:sparkle:json` を実行し、script がまだ無い場合だけ `npx --yes sparkle-design-cli check <detected-target> --format json` を使う。`findings` と `manualReviewReminders` の両方を確認し、詳細なルール説明が必要な場合だけ `references/sparkle-design-features.md` を読む。
-
-### Progressive Disclosure
-
-Load references as needed:
-
-- **Always available**: This SKILL.md (core workflow)
-- **Load on error**: `references/troubleshooting.md`
-- **Load for details**: `references/sparkle-design-features.md` (includes Anti-patterns section)
-- **Load for CSS setup**: `references/css-structure.md`
-

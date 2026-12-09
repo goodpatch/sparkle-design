@@ -82,8 +82,8 @@ npx --yes sparkle-design-cli check src --format json
 # アンチパターン検査
 npx --yes sparkle-design-cli check src --format json
 
-# ビルド確認
-pnpm type-check && pnpm build
+# ビルド確認（<pm> は lockfile から検出したパッケージマネージャ。script 名はプロジェクトに合わせる）
+<pm> run type-check && <pm> run build
 ```
 
 ---

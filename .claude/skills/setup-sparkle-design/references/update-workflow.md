@@ -2,13 +2,13 @@
 
 プロジェクトの Sparkle Design 関連パッケージ・CLI を最新化するためのワークフロー。
 非エンジニアのユーザーでも「アップデートして」の一言で自律的に実行できることを目指す。
+コマンド中の `<pm>` は、lockfile から検出したパッケージマネージャ（pnpm / yarn / bun / npm）を指す。
 
 ---
 
 ## いつ実行するか
 
 - ユーザーが「Sparkle Design をアップデートしたい」「最新にしたい」と言ったとき
-- セッション開始時の定期チェックでユーザーが承認したとき
 - CHANGELOG に破壊的変更や重要な修正が記載されていることに気づいたとき
 
 ---
@@ -24,10 +24,8 @@ npm view sparkle-design version
 # package.json の現在のバージョンを確認
 grep '"sparkle-design"' package.json
 
-# アップデート（パッケージマネージャに合わせる）
-pnpm update sparkle-design
-# または
-npm update sparkle-design
+# アップデート（検出したパッケージマネージャで）
+<pm> update sparkle-design
 ```
 
 ユーザーにアップデート内容（現在のバージョン -> 最新バージョン）を見せてから実行する。
@@ -78,13 +76,7 @@ npx --yes sparkle-design-cli check src --format json
 したい場合は対象行に `// sparkle-disable-line <rule-id>` を付けて opt-out
 できる（使いすぎないこと、design を本当に壊すケースのみ）。
 
-型チェックとテストも実行して、アップデートで壊れた箇所がないか確認:
-
-```bash
-pnpm type-check
-pnpm test
-pnpm build
-```
+型チェック・テスト・ビルドも、プロジェクトにある script を検出したパッケージマネージャで実行して、アップデートで壊れた箇所がないか確認する（例: `<pm> run type-check`、`<pm> test`、`<pm> run build`）。
 
 ### Step 5: 完了報告
 

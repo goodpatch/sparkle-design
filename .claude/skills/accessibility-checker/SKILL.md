@@ -30,29 +30,17 @@ This skill works with PR diffs, partial context, or full component reviews.
 
 ## Quick Start
 
-### Automated Report Generation
-
-スクリプトは対象リポジトリのルートから、スキル内のパスを指定して実行する。`--output` などの引数は対象リポジトリのルートからの相対パス。
+スクリプトは対象リポジトリのルートから、スキル内のパスを指定して実行する。下の例はスキルが `.claude/skills/accessibility-checker/` にある前提なので、プラグインなどで別の場所に入っているときは、そのディレクトリに読み替える。`--output` などの引数は対象リポジトリのルートからの相対パス。
 
 ```bash
-# Generate report from checklist
-python .claude/skills/accessibility-checker/scripts/generate_report.py --component button
-
-# Quick component check
+# Quick static check of a component
 python .claude/skills/accessibility-checker/scripts/check_component.py src/components/ui/button/
 
-# Validate checklist CSV
-python .claude/skills/accessibility-checker/scripts/validate_checklist_csv.py
+# Draft a report from the checklist
+python .claude/skills/accessibility-checker/scripts/generate_report.py --component button --output docs/pr/button-a11y-review.md
 ```
 
-### AI-Assisted Review
-
-For comprehensive reviews requiring code understanding and context:
-
-1. Run automated checks first
-2. Review checklist items with AI analysis
-3. Update report with findings
-4. Generate action items
+The scripts only do basic static analysis and drafting. Read the code and stories for each checklist item, then fill in the report with findings and action items.
 
 ---
 
@@ -80,7 +68,11 @@ For comprehensive reviews requiring code understanding and context:
   - `デザインチェック可否` → Design review feasibility
   - `備考` → Additional notes
 
-**If checklist is missing or unclear**: Ask user for location and column meanings.
+If the checklist is missing or unclear, ask the user for its location and column meanings. If you or the user edited the CSV (or use a different one), validate it before the review:
+
+```bash
+python .claude/skills/accessibility-checker/scripts/validate_checklist_csv.py .claude/skills/accessibility-checker/assets/checklist.csv
+```
 
 ---
 
@@ -98,22 +90,14 @@ Review each component/story, focusing on applicability and evidence collection.
 
 Apply minimal, safe code changes per component, then re-check affected items: 該当するチェックリスト項目を再判定し、プロジェクトの lint / test を実行して、結果をレポートの「テスト / 検証」に記録する。
 
-> **🛑 Fix は既定の動作ではない（このスキルで最優先のルール）**
+> **Fix は既定の動作ではない**
 >
-> このスキルの既定の成果物は **レポート生成（"Generate Report" / `workflow.md` の "3. Review"）まで**。
-> コードの書き換え（`workflow.md` の "4. Fixes"）は以下を満たしたときだけ行う。
+> このスキルの既定の成果物は、レポート（下の Workflow の "Generate Report"、`references/workflow.md` の "3. Review"）まで。a11y の指摘は公開 API や見た目に波及しやすく、ユーザーが範囲を選ばないまま直すと、意図しない変更がレビューに紛れ込むため。コードの書き換え（`workflow.md` の "4. Fixes"）は次を満たしたときだけ行う。ステップ番号は SKILL.md と `workflow.md` で振り方が違うので、止まる位置は名前で判断する。
 >
-> ※ ステップ番号は SKILL.md の Quick Workflow（1〜4）と `workflow.md`（1〜7）で振り方が異なる。
-> 停止位置は番号ではなく**名前**で判断すること。
->
-> - ユーザーが「直して」「修正して」と**明示的に依頼した**場合に限る。
->   「a11y チェックして」「レビューして」という依頼は**修正の承認ではない**
-> - 修正に入る前に、**Fail / Needs review の一覧を提示し、どれを直すかユーザーに選んでもらう**。
->   「見つかったので全部直しておきました」をやらない
-> - 一度に触るのは**選ばれた対象のスコープ内だけ**。レビュー中に視界に入った別コンポーネントや
->   別ファイルの問題は、直さずレポートの「フォローアップ候補」に積む
-> - Fail の指摘が正しくても、修正が公開 API の変更（props の削除・リネーム・挙動変更）を伴う場合は
->   実装せず提案に留める（`Deprecate Risky APIs Progressively` の方針を参照）
+> - ユーザーが「直して」「修正して」と明示的に依頼した場合に限る。「a11y チェックして」「レビューして」は修正の承認ではない
+> - 修正に入る前に、Fail / Needs review の一覧を提示し、どれを直すかユーザーに選んでもらう
+> - 触るのは選ばれた対象のスコープ内だけ。レビュー中に見つけた別コンポーネントや別ファイルの問題は、直さずレポートの「フォローアップ候補」に積む
+> - Fail の指摘が正しくても、修正が公開 API の変更（props の削除・リネーム・挙動変更）を伴う場合は実装せず提案に留める（[references/project-policy.md](references/project-policy.md) の段階的な deprecate の方針）
 >
 > English: Reporting is the default deliverable. Only modify code when the user explicitly asks for
 > fixes, and only within the scope they approved — never fix everything you found on your own initiative.
@@ -124,7 +108,7 @@ Apply minimal, safe code changes per component, then re-check affected items: �
 
 For detailed workflow (including status updates), see:
 - **[references/workflow.md](references/workflow.md)** - Step-by-step procedures
-- **[references/project-policy.md](references/project-policy.md)** - Project-specific policies
+- **[references/project-policy.md](references/project-policy.md)** - Project-specific policies (Figma-guaranteed color/contrast, progressive deprecation of risky APIs)
 
 ### Quick Workflow Summary
 
@@ -135,16 +119,7 @@ For detailed workflow (including status updates), see:
 - **Storybook**: Use as primary evidence source
 - **Code only**: Provide best-effort review, mark unverifiable as Needs review
 
-#### Step 2: Load Checklist
-
-```bash
-# Validate checklist format
-python .claude/skills/accessibility-checker/scripts/validate_checklist_csv.py .claude/skills/accessibility-checker/assets/checklist.csv
-```
-
-Checklist columns are automatically mapped from Japanese headers.
-
-#### Step 3: Execute Checks
+#### Step 2: Execute Checks
 
 For each checklist item:
 
@@ -155,22 +130,15 @@ For each checklist item:
 3. **When passing**:
    - Record evidence briefly (what was checked)
 
-**Design-system guarantees** (per project policy): Mark **Pass** with evidence like:
-- "Design-system guaranteed (Figma). No code-level action required unless token deviation exists."
+Color/contrast criteria (1.4.1 / 1.4.3 / 1.4.11) follow [references/project-policy.md](references/project-policy.md): Pass by default as design-system guaranteed, Needs review when tokens are deviated from.
 
 **Do not claim** tools or tests were executed unless they actually were. If unverifiable, use **Needs review**.
 
-#### Step 4: Generate Report
+#### Step 3: Generate Report
 
-**出力場所（必須）**: a11y レビューレポートは **対象リポジトリの `docs/pr/<component>-a11y-review.md`** に書き出します。
+レポートは対象リポジトリのルートの `docs/pr/<component>-a11y-review.md` に書き出す（例: `button-a11y-review.md`、`segmented-control-a11y-review.md`）。既存のレポートと同じ場所に置くと、比較と `export_summary.py` での集計ができるため。スキル内の `examples/` はテンプレート置き場で、成果物の保存先ではない。同名のレポートがあれば上書き更新する（履歴は git log で追える）。
 
-- ここで言う `docs/pr/` は **対象リポジトリ（リポジトリのルート）配下** の `docs/pr/` ディレクトリを指します
-- スキル内部の `reports/` や `examples/` ではない（あくまで template 置き場であり成果物の保存先ではない）
-- 同様に `docs/a11y-reports/` 等の独自パスも使わない
-- ファイル名は kebab-case + `-a11y-review.md` サフィックス（例: `button-a11y-review.md`、`segmented-control-a11y-review.md`）
-- 同名レポートが既にあれば上書き更新する（更新履歴は git log で追える）
-
-**既定の書き方**: 下の Report structure の 8 セクションに沿って書く（既存レポート `docs/pr/tabs-a11y-review.md` 等と同じ構成）。`examples/` のテンプレートや `scripts/generate_report.py` の出力は下書きの起点として使ってよいが、最終形は Report structure に合わせる。
+下の Report structure の 8 セクションに沿って書く（既存レポート `docs/pr/tabs-a11y-review.md` 等と同じ構成）。`examples/` のテンプレートや `scripts/generate_report.py` の出力は下書きの起点として使ってよいが、最終形は Report structure に合わせる。
 
 ```bash
 # テンプレートから始める場合の例（対象リポジトリのルートで実行することを想定）
@@ -187,35 +155,6 @@ cp .claude/skills/accessibility-checker/examples/component-report.md docs/pr/but
 7. **テスト / 検証**: 関連テスト件数と内容
 8. **フォローアップ候補**: 後続で確認したい事項
 
-既存レポート（`docs/pr/tabs-a11y-review.md` 等）の構造に揃える。
-
----
-
-## Project-Specific Policy (sparkle-design)
-
-This repo has specific conventions about where guarantees live.
-
-### Color/Contrast Guaranteed in Figma
-
-Color/contrast criteria (e.g., **1.4.1 / 1.4.3 / 1.4.11**) are **primarily guaranteed by Figma**.
-
-- In code reviews: **Do not require code changes** by default
-- **Mark Needs review** if:
-  - Token deviations exist (custom colors, style overrides)
-  - States (disabled/hover/active/loading) are custom-built outside guarantee scope
-
-### Deprecate Risky APIs Progressively
-
-For accident-prone APIs that frequently lead to WCAG violations, prefer **non-breaking deprecation**.
-
-**Example: WCAG 2.5.2 Pointer Cancellation**
-
-- Avoid `onMouseDown` / `onPointerDown` / `onTouchStart` for actions
-- Prefer `onClick` (activation on release)
-- Implementation: Add `@deprecated` JSDoc + dev warnings; reduce Storybook exposure
-
-See [references/project-policy.md](references/project-policy.md) for details.
-
 ---
 
 ## Automated Tools
@@ -226,7 +165,7 @@ See [references/project-policy.md](references/project-policy.md) for details.
 # Full report from checklist
 python .claude/skills/accessibility-checker/scripts/generate_report.py --checklist .claude/skills/accessibility-checker/assets/checklist.csv
 
-# Component-specific report — 出力先は必ず docs/pr/<component>-a11y-review.md
+# Component-specific report
 python .claude/skills/accessibility-checker/scripts/generate_report.py --component button --output docs/pr/button-a11y-review.md
 
 # Use custom template
@@ -243,9 +182,9 @@ python .claude/skills/accessibility-checker/scripts/check_component.py src/compo
 python .claude/skills/accessibility-checker/scripts/check_component.py src/components/ui/button/index.tsx --verbose
 ```
 
-**Note**: This performs basic static analysis. For comprehensive checking, use AI-assisted review.
-
 ### Export Summary
+
+For README status updates (see "6. Status Updates" in `references/workflow.md`):
 
 ```bash
 # Export from docs/pr/ where reports live
@@ -258,31 +197,9 @@ python .claude/skills/accessibility-checker/scripts/export_summary.py --reports 
 ### Validate Checklist
 
 ```bash
-# Validate CSV structure
+# Validate CSV structure (when the checklist was edited or replaced)
 python .claude/skills/accessibility-checker/scripts/validate_checklist_csv.py .claude/skills/accessibility-checker/assets/checklist.csv
 ```
-
----
-
-## References
-
-For detailed information, consult these references:
-
-- **[references/wcag-quick-reference.md](references/wcag-quick-reference.md)** - WCAG 2.1/2.2 criteria with React examples
-- **[references/common-violations.md](references/common-violations.md)** - Top 10 violations and fixes
-- **[references/testing-guidelines.md](references/testing-guidelines.md)** - Automated and manual testing approaches
-
-Load references as needed during review.
-
----
-
-## Report Examples
-
-Report templates available in `examples/`:
-
-- **[component-report.md](examples/component-report.md)** - Detailed component review
-- **[pr-review-summary.md](examples/pr-review-summary.md)** - PR accessibility review
-- **[status-update.md](examples/status-update.md)** - README status updates
 
 ---
 
@@ -303,65 +220,23 @@ Report structure の「チェック結果」と同じ 7 列で書く。
 
 ## Guardrails
 
-- **Prefer correctness over completeness**: "Needs review" is acceptable
-- **Don't invent evidence**: No fake audits or tool outputs
+- **Prefer correctness over completeness**: "Needs review" is acceptable; flagging uncertainty is better than guessing
+- **Don't invent evidence**: No fake audits or tool outputs. Every Pass/Fail needs concrete evidence
 - **Avoid long WCAG explanations**: Keep it checklist-driven
 - **Be specific**: Provide file paths, line numbers, concrete fixes
 - **Verify assumptions**: Check actual code, don't assume
 
 ---
 
-<!-- ========== AI アシスタント向け指示（ユーザーにそのまま見せない） ========== -->
+## References and Bundled Resources
 
-## AI Assistant Notes
+Load references only when the review needs them:
 
-### Execution Guidelines
-
-1. **Always validate checklist first**: Run `validate_checklist_csv.py`
-2. **Start with automated checks**: Run `check_component.py` for quick issues
-3. **Use templates**: Copy appropriate template for report structure
-4. **Load references as needed**: Don't load all references upfront
-5. **Be evidence-driven**: Every Pass/Fail needs concrete evidence
-6. **Mark Needs review liberally**: Better to flag uncertainty than guess
-
-### Common Patterns
-
-**Full review workflow**:
-
-```bash
-# 1. Validate checklist
-python .claude/skills/accessibility-checker/scripts/validate_checklist_csv.py
-
-# 2. Quick automated check
-python .claude/skills/accessibility-checker/scripts/check_component.py src/components/ui/button/
-
-# 3. Generate structured report — 出力先は必ず docs/pr/<component>-a11y-review.md
-python .claude/skills/accessibility-checker/scripts/generate_report.py --component button --output docs/pr/button-a11y-review.md
-
-# 4. AI reviews each item, updates report with findings
-
-# 5. Export summary for README
-python .claude/skills/accessibility-checker/scripts/export_summary.py --reports docs/pr/ --output summary.md
-```
-
-### Progressive Disclosure
-
-- **Always available**: This SKILL.md (overview and workflow)
-- **Load when checking**: `references/wcag-quick-reference.md` (specific criteria)
-- **Load on issues**: `references/common-violations.md` (known problems)
-- **Load for testing**: `references/testing-guidelines.md` (how to verify)
-
----
-
-## Bundled Resources
-
+- **[references/workflow.md](references/workflow.md)** - Detailed operational procedures (review → fix → verify → status update)
+- **[references/project-policy.md](references/project-policy.md)** - Sparkle-design specific policies
+- **[references/wcag-quick-reference.md](references/wcag-quick-reference.md)** - WCAG 2.1/2.2 criteria with React examples (when checking a specific criterion)
+- **[references/common-violations.md](references/common-violations.md)** - Top 10 violations and fixes (when an issue is found)
+- **[references/testing-guidelines.md](references/testing-guidelines.md)** - Automated and manual testing approaches (when deciding how to verify)
 - **`assets/checklist.csv`**: Project checklist (Japanese headers, auto-mapped)
-- **`scripts/validate_checklist_csv.py`**: CSV validation helper
-- **`scripts/generate_report.py`**: Report generation automation
-- **`scripts/check_component.py`**: Quick static analysis
-- **`scripts/export_summary.py`**: Summary export for README updates
-- **`references/workflow.md`**: Detailed operational procedures
-- **`references/project-policy.md`**: Sparkle-design specific policies
-- **`references/*.md`**: WCAG guides, violations, testing
-- **`examples/*.md`**: Report templates
-
+- **`scripts/`**: `check_component.py` (quick static analysis), `generate_report.py` (report drafting), `export_summary.py` (summary for README updates), `validate_checklist_csv.py` (CSV validation)
+- **`examples/`**: Report templates — [component-report.md](examples/component-report.md) (detailed component review), [pr-review-summary.md](examples/pr-review-summary.md) (PR accessibility review), [status-update.md](examples/status-update.md) (README status updates)
