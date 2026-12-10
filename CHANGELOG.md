@@ -5,6 +5,19 @@
 
 ## [Unreleased]
 
+## [1.0.10] - 2026-12-10
+
+### Security
+
+- `glob` を `dependencies` から `devDependencies` に移し、^14.0.6 に上げました。`glob` はレジストリをまとめるビルド用のスクリプトでだけ使っています。利用側のプロジェクトの実行時の依存に、glob 11 と minimatch 10（GHSA-c6wh-w8c3-cv3g・GHSA-3g3m-2fjr-6pw4・GHSA-c859-jr93-m5j4・GHSA-g3hv-75wg-m249）を持ち込まなくなります (#420)
+- `dependencies` の `zod` の下限を ^4.6.6 に上げました（GHSA-mrhx-c7xc-m3w5） (#409)
+- 開発用の依存（`next` 15.5.29・`vite` 6.4.5・`vitest` 4.1.12・`storybook` 10.6 系）と `pnpm.overrides` を修正版に上げました。`tar` は ^7.5.24 です（GHSA-ph3c-p786-j4rp）。いずれも devDependencies なので、パッケージの利用者には影響しません (#409, #420)
+- 開発とリリースに使う Node.js を 22.24.0 に上げました（2026-12-09 のセキュリティリリース） (#402, #420)
+
+### Changed
+
+- Toast の JSDoc の案内を、npm パッケージと registry のどちらで使っても正しい言い方にしました (#392)
+
 ## [1.0.9] - 2026-10-29
 
 ### Security
