@@ -5,6 +5,18 @@
 
 ## [Unreleased]
 
+## [2.0.0-beta.9] - 2026-12-10
+
+### Security
+
+- `glob` を `dependencies` から `devDependencies` に移し、^14.0.6 に上げました。`glob` はレジストリをまとめるビルド用のスクリプトでだけ使っています。利用側のプロジェクトの実行時の依存に、glob 11 と minimatch 10（GHSA-c6wh-w8c3-cv3g・GHSA-3g3m-2fjr-6pw4・GHSA-c859-jr93-m5j4・GHSA-g3hv-75wg-m249）を持ち込まなくなります。あわせて開発用の依存の `cross-spawn` を overrides で 7.1.2 にしました (#416)
+- `pnpm.overrides` の `tar` を ^7.5.24 に上げました（GHSA-ph3c-p786-j4rp）。devDependencies 経由なので、パッケージの利用者には影響しません (#419)
+- 開発とリリースに使う Node.js を 22.24.0 に上げました（2026-12-09 のセキュリティリリース） (#418)
+
+### Changed
+
+- 公開しているエージェント用のスキル（`.claude/skills`）から、重複・強調語・二重の確認を削りました。境界のルールは残し、理由を添えています (#415, #417)
+
 ## [2.0.0-beta.8] - 2026-12-07
 
 ### Fixed
