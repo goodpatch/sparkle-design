@@ -5,6 +5,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Icon の太さを 500 から 400 にしました。Figma の Icon（Material Symbols Rounded の `wght` 400、テキストスタイル `icon/N/fill:0` / `fill:1`）に合わせています。Icon に付けるクラスを `font-medium` から `font-normal` にし、親要素（Button の太字のラベルなど）の太さを継承しないよう明示するのはこれまでどおりです。あわせて `sparkle-design.css` のトークン（`--font-weight-icon` / `-fill-0` / `-fill-1`）と `SparkleHead.tsx` の Google Fonts の URL も 400 になります。利用側は `sparkle-design-cli@beta generate` で再生成してください（CLI 側は goodpatch/sparkle-design-cli#134） (#396)
+
 ## [2.0.0-beta.9] - 2026-12-10
 
 ### Security
