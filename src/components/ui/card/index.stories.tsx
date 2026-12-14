@@ -64,7 +64,7 @@ export const Default: Story = {
       <CardHeader>
         <CardTitle>
           {args.title}
-          <CardDescription className="character-3-regular-pro text-text-neutral-low">
+          <CardDescription className="character-3-regular-pro text-text-neutral-middle">
             <div className="border border-dashed border-purple-300 text-purple-300">
               SLOT
             </div>
@@ -105,7 +105,7 @@ export const Clickable: ClickableStory = {
       <CardHeader>
         <CardTitle>
           {args.title}
-          <CardDescription className="character-3-regular-pro text-text-neutral-low">
+          <CardDescription className="character-3-regular-pro text-text-neutral-middle">
             <span className="block border border-dashed border-purple-300 text-purple-300">
               SLOT
             </span>
@@ -145,7 +145,7 @@ export const ClickableDisabled: ClickableStory = {
       <CardHeader>
         <CardTitle>
           {args.title}
-          <CardDescription className="character-3-regular-pro text-text-neutral-low">
+          <CardDescription className="character-3-regular-pro text-text-neutral-middle">
             <span className="block border border-dashed border-purple-300 text-purple-300">
               SLOT
             </span>
@@ -177,7 +177,7 @@ export const NarrowHeader: Story = {
         <CardHeader>
           <CardTitle data-testid="narrow-title">
             {args.title}
-            <CardDescription className="character-3-regular-pro text-text-neutral-low">
+            <CardDescription className="character-3-regular-pro text-text-neutral-middle">
               <Tag status="negative" variant="subtle">
                 目標未達
               </Tag>

@@ -477,7 +477,7 @@ Specify any installed font family:
 <CardHeader>
   <CardTitle>
     プロジェクト一覧
-    <CardDescription className="character-3-regular-pro text-text-neutral-low">
+    <CardDescription className="character-3-regular-pro text-text-neutral-middle">
       全 12 件
     </CardDescription>
   </CardTitle>
@@ -531,7 +531,7 @@ Input / Select / Textarea のデフォルトサイズは md。横並びの Butto
 
 ```tsx
 // ✅ Correct — Sparkle Design の typography / color token を使う
-<CardDescription className="character-3-regular-pro text-text-neutral-low">
+<CardDescription className="character-3-regular-pro text-text-neutral-middle">
   全 12 件
 </CardDescription>
 
@@ -747,7 +747,7 @@ Material Symbols は `Icon` / `IconButton` 経由で使用する。直書きす�
 
 // 例外 — character-* に対応するサイズが無い場合は arbitrary value を使うか
 // suppress コメントを付けて残す
-<span className="text-[10px] text-text-neutral-low">12px 未満の極小メタ情報</span>
+<span className="text-[10px] text-text-neutral-middle">12px 未満の極小メタ情報</span>
 {/* sparkle-disable-next-line tailwind-typography */}
 <span className="text-xs">どうしても text-xs で残したいケース</span>
 ```
