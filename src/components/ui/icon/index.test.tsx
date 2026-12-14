@@ -134,7 +134,7 @@ describe("Icon", () => {
   });
 
   describe("フォントウェイト / Font Weight", () => {
-    it("font-medium が常に付与される（weight 500 統一）", () => {
+    it("font-normal が常に付与される（weight 400 統一）", () => {
       // Given: 基本的なIcon
       // en: Given a basic Icon
       testContainer.render(<Icon icon="check" />);
@@ -143,9 +143,9 @@ describe("Icon", () => {
       // en: When selecting the aria-hidden span element
       const span = testContainer.querySelector("span[aria-hidden='true']");
 
-      // Then: 親の font-weight 継承（疑似ボールド）を防ぐ font-medium が付与される
-      // en: Then font-medium is applied to prevent inherited font-weight (faux bold)
-      expect(StyleHelpers.hasClass(span, "font-medium")).toBe(true);
+      // Then: 親の font-weight 継承（疑似ボールド）を防ぐ font-normal が付与される
+      // en: Then font-normal is applied to prevent inherited font-weight (faux bold)
+      expect(StyleHelpers.hasClass(span, "font-normal")).toBe(true);
     });
 
     it("className で font-weight を上書きできる", () => {
@@ -160,7 +160,7 @@ describe("Icon", () => {
       // Then: tailwind-merge により font-bold が優先される
       // en: Then font-bold wins via tailwind-merge
       expect(StyleHelpers.hasClass(span, "font-bold")).toBe(true);
-      expect(StyleHelpers.hasClass(span, "font-medium")).toBe(false);
+      expect(StyleHelpers.hasClass(span, "font-normal")).toBe(false);
     });
   });
 

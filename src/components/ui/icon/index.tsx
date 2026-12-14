@@ -93,13 +93,13 @@ export function Icon({
   return (
     <span
       ref={ref}
-      // font-medium: アイコンの weight は 500 で統一。親要素（Button の bold 等）から
+      // font-normal: アイコンの weight は 400（Figma の Icon と同じ）で統一。親要素（Button の bold 等）から
       // font-weight が継承されると疑似ボールド（faux bold）で太く描画されるため明示する。
-      // en: Icons are unified at weight 500. Set font-weight explicitly so an inherited
+      // en: Icons are unified at weight 400 (matching the Figma Icon). Set font-weight explicitly so an inherited
       // font-weight (e.g. bold Button labels) does not trigger faux-bold rendering.
       className={cn(
         iconTypographyClass,
-        "select-none font-medium text-object-neutral-high",
+        "select-none font-normal text-object-neutral-high",
         className
       )}
       aria-hidden="true"
