@@ -16,7 +16,7 @@ UI コンポーネントは以下の優先順位で選択する:
 2. 該当コンポーネントがあればそれを使う
 3. なければ shadcn/ui を確認し、使う場合は Sparkle Design トークンに統一する
 4. shadcn/ui 由来の以下のトークンは使わない:
-   - `text-muted-foreground` -> `text-text-neutral-low`
+   - `text-muted-foreground` -> `text-text-neutral-middle`
    - `bg-background` -> `bg-surface-base-0`（白） or `bg-surface-base-100`
    - `font-medium` -> `character-*` utility
    - `hover:bg-accent` -> `hover:bg-surface-neutral-low-hover`
@@ -65,7 +65,7 @@ npx --yes sparkle-design-cli check src --format json
    <CardDescription className="text-sm text-muted-foreground">
 
    // After
-   <CardDescription className="character-3-regular-pro text-text-neutral-low"> {/* character-3: 16px / 行高 24px */}
+   <CardDescription className="character-3-regular-pro text-text-neutral-middle"> {/* character-3: 16px / 行高 24px */}
    ```
 
 3. **Typography を `character-*` utility に統一**
@@ -92,9 +92,11 @@ npx --yes sparkle-design-cli check src --format json
 
 | shadcn/ui | Sparkle Design | 用途 |
 |-----------|---------------|------|
-| `text-muted-foreground` | `text-text-neutral-low` | 補足テキスト |
+| `text-muted-foreground` | `text-text-neutral-middle` | 補足テキスト |
 | `bg-background` | `bg-surface-base-0` | 背景 |
 | `border-border` | `border-border-neutral-middle` | 区切り線 |
 | `hover:bg-accent` | `hover:bg-surface-neutral-low-hover` | ホバー背景 |
 | `text-sm` | `character-2-regular-pro`（14px / 行高 24px） | テキストサイズ |
 | `font-medium` | `character-*-bold-pro` | テキストウェイト |
+
+`text-text-neutral-low`（gray500）は白に対して約 3.0:1 で、文字の基準（WCAG 2.2 AA の 4.5:1）を満たしません。読ませる文字（補足・説明・件数など）には `text-text-neutral-middle` を使い、`text-text-neutral-low` は placeholder・アイコン・装飾だけに使います。

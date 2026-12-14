@@ -5,6 +5,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- 読ませる文字の作例とガイドで、`text-text-neutral-low`（白に対して約 3.0:1）をやめて `text-text-neutral-middle` にしました。Card の JSDoc・Storybook・Code Connect の説明文、`add-sparkle-component` / `setup-sparkle-design` のスキル（`text-muted-foreground` の移行先も middle に）、`docs/migration-2.0.md` が対象です。`text-text-neutral-low` は placeholder・アイコン・装飾だけに使います。コンポーネント本体は変わりません (#398)
+
 ## [2.0.0-beta.9] - 2026-12-10
 
 ### Security

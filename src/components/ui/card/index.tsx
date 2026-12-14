@@ -129,7 +129,7 @@ ClickableCard.displayName = "ClickableCard";
  *   <CardHeader>
  *     <CardTitle>
  *       タイトル
- *       <CardDescription className="character-3-regular-pro text-text-neutral-low">
+ *       <CardDescription className="character-3-regular-pro text-text-neutral-middle">
  *         全 12 件
  *       </CardDescription>
  *     </CardTitle>
@@ -188,7 +188,7 @@ Card.displayName = "Card";
  * <CardHeader>
  *   <CardTitle>
  *     タイトル
- *     <CardDescription className="character-3-regular-pro text-text-neutral-low">
+ *     <CardDescription className="character-3-regular-pro text-text-neutral-middle">
  *       全 12 件
  *     </CardDescription>
  *   </CardTitle>
@@ -211,7 +211,7 @@ Card.displayName = "Card";
  * <CardHeader>
  *   <CardTitle>
  *     タイトル
- *     <span className="text-sm text-text-neutral-low">全 12 件</span>
+ *     <span className="text-sm text-text-neutral-middle">全 12 件</span>
  *   </CardTitle>
  * </CardHeader>
  * ```
@@ -268,7 +268,7 @@ CardTitle.displayName = "CardTitle";
  * ```tsx
  * <CardTitle>
  *   タイトル
- *   <CardDescription className="character-3-regular-pro text-text-neutral-low">
+ *   <CardDescription className="character-3-regular-pro text-text-neutral-middle">
  *     全 12 件
  *   </CardDescription>
  * </CardTitle>
@@ -285,7 +285,7 @@ CardTitle.displayName = "CardTitle";
  * // ✅ Correct
  * <CardTitle>
  *   プロジェクト一覧
- *   <CardDescription className="character-3-regular-pro text-text-neutral-low">
+ *   <CardDescription className="character-3-regular-pro text-text-neutral-middle">
  *     全 12 件
  *   </CardDescription>
  * </CardTitle>
