@@ -111,7 +111,7 @@ npx --yes sparkle-design-cli@beta check src
 - **同じ段に候補が複数ある**: たとえば `bg-primary-50` は `surface-primary-middle-enabled` と `surface-primary-middle-disabled` の両方に当たります
 - **対応する新トークンが無い**: 新体系は用途ごとに使う段を絞っているため、旧トークンの段をそのまま引き継げないことがあります（例: `text-` の `primary-500`）。表示される「利用可能」なトークンから選んでください
 - **段付きの CSS 変数を直接参照している**: `var(--color-primary-600)` のような参照は、変数名だけでは用途（surface / text / border / object）が決まらないため、すべて要判断になります（`--color-text-high` のような段の無い旧変数は自動変換されます）
-- **`text-placeholder`**: 新体系に placeholder 専用のトークンは無く、`text-neutral-low` に統合されました（値は同じ）。統合してよいか確認してから置き換えてください
+- **`text-placeholder`**: 新体系に placeholder 専用のトークンは無く、`text-neutral-low` に統合されました（値は同じ）。統合してよいか確認してから置き換えてください。`text-neutral-low` は白に対して約 3.0:1 で文字の基準（4.5:1）を満たさないため、placeholder の用途に限ります。読ませる文字に使っていた箇所は `text-neutral-middle` にしてください
 - **`skeleton-fill`**: 対応する新トークンがありません。値が同じ `surface-neutral-middle-active` に寄せるか、デザイナーと決めてください
 - **クラス名以外に見える箇所**: パス、import の specifier、`url()` の中で見つかったものは、資産パスや import を壊さないよう書き換えません。クラス名として使っている箇所なら手で置き換えてください
 
