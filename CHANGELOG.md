@@ -5,10 +5,13 @@
 
 ## [Unreleased]
 
+## [2.0.0-beta.10] - 2026-12-14
+
 ### Changed
 
-- Icon の太さを 500 から 400 にしました。Figma の Icon（Material Symbols Rounded の `wght` 400、テキストスタイル `icon/N/fill:0` / `fill:1`）に合わせています。Icon に付けるクラスを `font-medium` から `font-normal` にし、親要素（Button の太字のラベルなど）の太さを継承しないよう明示するのはこれまでどおりです。あわせて `sparkle-design.css` のトークン（`--font-weight-icon` / `-fill-0` / `-fill-1`）と `SparkleHead.tsx` の Google Fonts の URL も 400 になります。利用側は `sparkle-design-cli@beta generate` で再生成してください（CLI 側は goodpatch/sparkle-design-cli#134） (#396)
+- Icon の太さを 500 から 400 にしました。Figma の Icon（Material Symbols Rounded の `wght` 400、テキストスタイル `icon/N/fill:0` / `fill:1`）に合わせています。Icon に付けるクラスを `font-medium` から `font-normal` にし、親要素（Button の太字のラベルなど）の太さを継承しないよう明示するのはこれまでどおりです。あわせて `sparkle-design.css` のトークン（`--font-weight-icon` / `-fill-0` / `-fill-1`）と `SparkleHead.tsx` の Google Fonts の URL も 400 になります。利用側は `sparkle-design-cli@beta`（2.5.0-beta.15 以降）の `generate` で再生成してください（CLI 側は goodpatch/sparkle-design-cli#134） (#396)
 - 読ませる文字の作例とガイドで、`text-text-neutral-low`（白に対して約 3.0:1）をやめて `text-text-neutral-middle` にしました。Card の JSDoc・Storybook・Code Connect の説明文、`add-sparkle-component` / `setup-sparkle-design` のスキル（`text-muted-foreground` の移行先も middle に）、`docs/migration-2.0.md` が対象です。`text-text-neutral-low` は placeholder・アイコン・装飾だけに使います。コンポーネント本体は変わりません (#398)
+- 開発とリリースに使う Node.js を 26.15.0 に上げました (#423)
 
 ## [2.0.0-beta.9] - 2026-12-10
 
