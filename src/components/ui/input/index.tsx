@@ -10,7 +10,6 @@ import { IconButton } from "@/components/ui/icon-button";
 import { useMergeRefs } from "@/hooks/useMergeRefs";
 import { useInputContainerFocus } from "@/hooks/useInputContainerFocus";
 
-// 入力フィールドのスタイル定義
 const inputVariants = cva(
   "relative flex gap-0 items-center w-full rounded-action border bg-surface-base-0 p-1",
   {
@@ -30,36 +29,30 @@ const inputVariants = cva(
       },
       // フォーカスリングは要素の外側 4px に、隙間を透明のまま描く（角丸 lg。Figma isFocused）
       // ::before の基準は padding box なので、1px の border 分を足して -5px にする
-      // en: The focus ring sits 4px outside with a transparent gap (radius lg, Figma isFocused)
-      // en: ::before is positioned from the padding box, so add the 1px border (-5px)
       isFocused: {
         true: "outline-hidden before:pointer-events-none before:absolute before:inset-[-5px] before:rounded-[var(--radius-lg)] before:border-2 before:border-border-ring before:content-['']",
         false: "",
       },
     },
     compoundVariants: [
-      // 通常状態
       {
         isInvalid: false,
         isDisabled: false,
         className:
           "border-border-neutral-extra-high-enabled hover:border-border-neutral-extra-high-hover",
       },
-      // エラー状態
       {
         isInvalid: true,
         isDisabled: false,
         className:
           "border-border-negative-extra-high-enabled hover:border-border-negative-extra-high-hover bg-surface-base-0",
       },
-      // 無効状態
       {
         isInvalid: false,
         isDisabled: true,
         className:
           "border-border-neutral-extra-high-disabled bg-surface-neutral-middle-disabled",
       },
-      // エラー+無効状態
       {
         isInvalid: true,
         isDisabled: true,
@@ -234,20 +227,16 @@ function Input({
   ref,
   ...props
 }: InputProps) {
-  // Refs
   const containerRef = React.useRef<HTMLDivElement>(null);
   const buttonRef = React.useRef<HTMLButtonElement>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
   const mergedInputRef = useMergeRefs(inputRef, ref);
 
-  // 状態管理
   const [isInputFocused, setIsInputFocused] = React.useState(false);
   const [isIconButtonFocused, setIsIconButtonFocused] = React.useState(false);
 
-  // HTML標準のdisabled属性とisDisabledプロパティを組み合わせた実際の無効状態
   const isInputDisabled = Boolean(isDisabled || disabled);
 
-  // 入力値が変更されたときの処理
   const handleChange = React.useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       if (isInputDisabled) return;
@@ -256,7 +245,6 @@ function Input({
     [onChange, isInputDisabled]
   );
 
-  // Input要素のフォーカス処理
   const handleInputFocus = React.useCallback(
     (e: React.FocusEvent<HTMLInputElement>) => {
       if (isInputDisabled) return;
@@ -277,7 +265,6 @@ function Input({
     [onBlur]
   );
 
-  // ボタンのフォーカス処理
   const handleIconButtonFocus = React.useCallback(() => {
     if (isInputDisabled) return;
     setIsIconButtonFocused(true);
@@ -294,7 +281,6 @@ function Input({
     []
   );
 
-  // コンテナクリック時にインプットへフォーカスを移すハンドラ（ボタン上のクリックは除外）
   const excludeRefs = React.useMemo(() => [buttonRef], []);
   const handleContainerClick = useInputContainerFocus({
     targetRef: inputRef,
@@ -302,13 +288,10 @@ function Input({
     excludeRefs,
   });
 
-  // 外部クリックでフォーカスを解除するためのハンドラ
   React.useEffect(() => {
-    // 無効状態の場合はイベントリスナーを追加しない
     if (isInputDisabled) return;
 
     const handleOutsideClick = (e: MouseEvent) => {
-      // コンポーネント外のクリックを検出
       if (
         containerRef.current &&
         !containerRef.current.contains(e.target as Node)
@@ -318,16 +301,13 @@ function Input({
       }
     };
 
-    // イベントリスナーを追加
     document.addEventListener("mousedown", handleOutsideClick);
 
-    // クリーンアップ関数
     return () => {
       document.removeEventListener("mousedown", handleOutsideClick);
     };
   }, [isInputDisabled]);
 
-  // ボタンサイズの計算
   const iconButtonSize = React.useMemo(() => {
     switch (size) {
       case "sm":
@@ -356,9 +336,6 @@ function Input({
           "border-border-neutral-middle",
         !isInputDisabled && "cursor-text" // 入力可能な場合はテキストカーソルを表示
       )}
-      // NOTE: not supportエラーがLintで出るためコメントアウト
-      // aria-disabled={isInputDisabled}
-      // aria-invalid={isInvalid === null ? undefined : isInvalid}
       onClick={handleContainerClick}
       role="presentation"
       tabIndex={-1}
@@ -389,8 +366,6 @@ function Input({
         <IconButton
           // triggerProps を先に展開し、専用 props (triggerAriaLabel / onIconButtonClick)
           // と内部制御プロパティで上書きする
-          // en: Spread triggerProps first, then let dedicated props and internal
-          //     control props override them
           {...triggerProps}
           ref={buttonRef}
           icon={triggerIcon}

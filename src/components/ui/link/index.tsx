@@ -82,16 +82,13 @@ export function Link({
   ref,
   ...props
 }: LinkProps) {
-  // character-*-*-* クラスがあるかチェック
   const hasCharacterClass = className?.includes("character-");
 
-  // character-X-*-* のXの部分（サイズ）を取得
   const characterSizeMatch = className?.match(/character-(\d+)-/);
 
   const parsed = characterSizeMatch ? parseInt(characterSizeMatch[1], 10) : 2;
   const characterSize = (parsed >= 1 && parsed <= 12 ? parsed : 2) as IconSize;
 
-  // character クラスの生成
   const characterSizeClass = hasCharacterClass
     ? "" // 外部で指定されている場合は付与しない
     : `character-${characterSize}-regular-pro`;

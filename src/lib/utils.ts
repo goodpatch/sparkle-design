@@ -39,19 +39,14 @@ const twMerge = extendTailwindMerge<"sparkle-character" | "sparkle-icon">({
   extend: {
     theme: {
       // src/app/sparkle-design.css の --radius-* のうち Tailwind 標準に無いもの
-      // en: --radius-* names in src/app/sparkle-design.css that Tailwind doesn't ship
       radius: [...SPARKLE_RADIUS_NAMES],
       // --shadow-* のセマンティック名
-      // en: Semantic --shadow-* names
       shadow: [...SPARKLE_SHADOW_NAMES],
     },
     classGroups: {
       // character-* / icon-* はフォント関連の複数プロパティをまとめて指定するクラス。
       // 同種同士（character-2-… と character-3-…）だけを後勝ちにし、text-sm 等とは
       // 衝突させない（どのプロパティが勝つか一意に決められないため）
-      // en: character-* / icon-* set several font properties at once. Only make them
-      // override their own kind; don't conflict with text-sm etc., since which property
-      // should win can't be decided uniquely
       "sparkle-character": [
         {
           character: [(v: string) => /^\d+-(regular|bold)-(pro|mono)$/.test(v)],

@@ -6,7 +6,6 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-// Dividerのスタイル定義
 const dividerVariants = cva("shrink-0", {
   variants: {
     emphasis: {
@@ -24,13 +23,11 @@ const dividerVariants = cva("shrink-0", {
     },
   },
   compoundVariants: [
-    // 水平方向の破線
     {
       direction: "horizontal",
       lineStyle: "dashed",
       className: "bg-transparent border-t",
     },
-    // 垂直方向の破線
     {
       direction: "vertical",
       lineStyle: "dashed",

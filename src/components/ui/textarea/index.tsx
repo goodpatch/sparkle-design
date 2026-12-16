@@ -14,37 +14,30 @@ import { cn } from "@/lib/utils";
  * - en: The Textarea component is used to capture user input in the form of multi-line text fields.
  */
 const textareaVariants = cva(
-  // ベーススタイル
   "flex w-full rounded-action border bg-surface-base-0 pt-2 pb-1 ring-offset-background placeholder:text-text-neutral-low focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-border-ring focus-visible:ring-offset-2 resize",
   {
     variants: {
-      // サイズバリアント（md, lg）
       size: {
         md: "min-h-32 px-3 character-2-regular-pro",
         lg: "min-h-32 px-4 character-3-regular-pro",
       },
-      // エラー状態のバリアント
       isInvalid: {
         true: "border-border-negative-extra-high-enabled hover:border-border-negative-extra-high-hover focus-visible:border-border-negative-extra-high-hover",
         false:
           "border-border-neutral-extra-high-enabled hover:border-border-neutral-extra-high-hover focus-visible:border-border-neutral-extra-high-hover",
       },
-      // 無効状態のバリアント
       isDisabled: {
         false: "",
         true: "cursor-not-allowed text-text-neutral-disabled placeholder:text-text-neutral-disabled focus-visible:ring-0",
       },
     },
-    // 複合バリアント（複数の状態の組み合わせ）
     compoundVariants: [
-      // 無効状態かつエラー状態の場合
       {
         isInvalid: true,
         isDisabled: true,
         className:
           "bg-surface-neutral-middle-disabled border-border-negative-extra-high-disabled hover:border-border-negative-extra-high-disabled",
       },
-      // 無効状態かつ通常状態の場合
       {
         isInvalid: false,
         isDisabled: true,
@@ -52,7 +45,6 @@ const textareaVariants = cva(
           "bg-surface-neutral-middle-disabled border-border-neutral-extra-high-disabled hover:border-border-neutral-extra-high-disabled",
       },
     ],
-    // デフォルト値
     defaultVariants: {
       size: "md",
       isInvalid: false,
@@ -103,7 +95,6 @@ function Textarea({
   ref,
   ...props
 }: TextareaProps) {
-  // 後方互換性のため、isDisabledが優先、次にdisabledを使用
   const isTextareaDisabled = isDisabled ?? disabled;
 
   return (

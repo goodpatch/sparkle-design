@@ -71,21 +71,18 @@ function Modal({
   return <DialogPrimitive.Root data-slot="modal" {...props} />;
 }
 
-/// モーダルのトリガー要素
 function ModalTrigger({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Trigger>) {
   return <DialogPrimitive.Trigger data-slot="modal-trigger" {...props} />;
 }
 
-/// モーダルのポータル要素
 function ModalPortal({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Portal>) {
   return <DialogPrimitive.Portal data-slot="modal-portal" {...props} />;
 }
 
-/// モーダルのタイトル要素
 function ModalTitle({
   className,
   ...props
@@ -99,7 +96,6 @@ function ModalTitle({
   );
 }
 
-/// モーダルのクローズボタン
 function ModalClose({
   "aria-label": ariaLabel = "閉じる",
   ...props
@@ -119,7 +115,6 @@ function ModalClose({
   );
 }
 
-/// モーダルのオーバーレイ要素
 function ModalOverlay({
   className,
   ...props
@@ -131,7 +126,6 @@ function ModalOverlay({
   );
 }
 
-// Figmaのsizeバリアントに合わせた型定義
 export type ModalSize =
   // 320px
   | "sm"
@@ -158,7 +152,6 @@ interface ModalContentProps
   closeOnOverlayClick?: boolean;
 }
 
-/// モーダルの本体
 function ModalContent({
   className,
   children,
@@ -179,7 +172,6 @@ function ModalContent({
     [closeOnOverlayClick, onInteractOutside]
   );
 
-  // Figmaのsizeバリアントに合わせたサイズごとのスタイル定義
   const sizeClass =
     size === "sm"
       ? "max-w-xs"
@@ -211,7 +203,6 @@ function ModalContent({
   );
 }
 
-/// モーダルのヘッダー
 function ModalHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -225,7 +216,6 @@ function ModalHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-/// モーダルのボディ
 function ModalBody({
   className,
   isSpace = true,
@@ -244,7 +234,6 @@ function ModalBody({
   );
 }
 
-/// モーダルのフッター
 function ModalFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

@@ -14,30 +14,24 @@ import { Spinner } from "@/components/ui/spinner";
 
 const buttonVariants = cva(
   [
-    // `relative` is required because we absolutely-position the loading spinner at the center.
+    // ローディングのスピナーを中央に absolute で置くので relative が要る
     "relative inline-flex items-center justify-center gap-0.5 whitespace-nowrap rounded-action",
     "cursor-pointer disabled:cursor-not-allowed aria-disabled:cursor-not-allowed",
     // フォーカス時の outline-hidden は、通常は outline を出さず、強制カラーモードでだけ outline を残す
     // （ring は box-shadow なのでこのモードでは消える）
-    // en: On focus, outline-hidden hides the outline normally but keeps it in forced-colors mode
-    // (the ring is a box-shadow, which that mode removes)
     "shrink-0 outline-none focus-visible:outline-hidden",
     "focus-visible:ring-2 focus-visible:ring-border-ring focus-visible:ring-offset-2",
   ].join(" "),
   {
     variants: {
       variant: {
-        // solid の 1px 枠線は Figma の刷新で削除された（shadow も base = 影なし）
-        // en: The 1px border on solid was removed in the Figma refresh (shadow is base = none).
         // 強制カラーモードでは背景色が消え、solid が ghost と見分けられなくなるので、このモードだけ 1px の枠を描く
-        // en: Forced-colors mode drops the background, making solid look like ghost, so draw a 1px border only in that mode
         solid: "shadow-base forced-colors:border",
         outline: "border shadow-base",
         ghost: "",
       },
       size: {
         // sm の文字は同じ高さの Input / Select（sm）に揃えて 14px（Figma の最終調整）
-        // en: sm text is 14px to match sm Input / Select of the same height (Figma final pass).
         sm: "h-8 min-w-16 px-3 py-1 character-2-bold-pro",
         md: "h-10 min-w-20 px-4 py-1.5 character-2-bold-pro",
         lg: "h-12 min-w-24 px-5 py-2 character-3-bold-pro",
@@ -53,7 +47,6 @@ const buttonVariants = cva(
       },
     },
     compoundVariants: [
-      // solid primary
       {
         variant: "solid",
         theme: "primary",
@@ -68,14 +61,12 @@ const buttonVariants = cva(
       },
       {
         // ローディング中に見えるのはスピナー（currentColor 継承）なので object トークンで着色する
-        // en: Only the spinner (inherits currentColor) is visible while loading, so color it with the object token.
         variant: "solid",
         theme: "primary",
         isLoading: true,
         className:
           "disabled:bg-surface-primary-high-enabled aria-disabled:bg-surface-primary-high-enabled disabled:text-object-inverse aria-disabled:text-object-inverse",
       },
-      // solid neutral
       {
         variant: "solid",
         theme: "neutral",
@@ -95,7 +86,6 @@ const buttonVariants = cva(
         className:
           "disabled:bg-surface-neutral-high-enabled aria-disabled:bg-surface-neutral-high-enabled disabled:text-object-inverse aria-disabled:text-object-inverse",
       },
-      // solid negative
       {
         variant: "solid",
         theme: "negative",
@@ -115,7 +105,6 @@ const buttonVariants = cva(
         className:
           "disabled:bg-surface-negative-high-enabled aria-disabled:bg-surface-negative-high-enabled disabled:text-object-inverse aria-disabled:text-object-inverse",
       },
-      // outline primary
       {
         variant: "outline",
         theme: "primary",
@@ -140,7 +129,6 @@ const buttonVariants = cva(
         className:
           "disabled:bg-surface-base-0 aria-disabled:bg-surface-base-0 disabled:text-object-primary-enabled aria-disabled:text-object-primary-enabled disabled:border-border-primary-high aria-disabled:border-border-primary-high",
       },
-      // outline neutral
       {
         variant: "outline",
         theme: "neutral",
@@ -165,7 +153,6 @@ const buttonVariants = cva(
         className:
           "disabled:bg-surface-base-0 aria-disabled:bg-surface-base-0 disabled:text-object-neutral-middle aria-disabled:text-object-neutral-middle disabled:border-border-neutral-high aria-disabled:border-border-neutral-high",
       },
-      // outline negative
       {
         variant: "outline",
         theme: "negative",
@@ -190,7 +177,6 @@ const buttonVariants = cva(
         className:
           "disabled:bg-surface-base-0 aria-disabled:bg-surface-base-0 disabled:text-object-negative-enabled aria-disabled:text-object-negative-enabled disabled:border-border-negative-high aria-disabled:border-border-negative-high",
       },
-      // ghost primary
       {
         variant: "ghost",
         theme: "primary",
@@ -212,7 +198,6 @@ const buttonVariants = cva(
         className:
           "disabled:text-object-primary-enabled aria-disabled:text-object-primary-enabled",
       },
-      // ghost neutral
       {
         variant: "ghost",
         theme: "neutral",
@@ -234,7 +219,6 @@ const buttonVariants = cva(
         className:
           "disabled:text-object-neutral-middle aria-disabled:text-object-neutral-middle",
       },
-      // ghost negative
       {
         variant: "ghost",
         theme: "negative",
@@ -493,26 +477,20 @@ function Button({
 }: ButtonProps) {
   const Comp = asChild ? SlotPrimitive.Slot : "button";
 
-  // disabled状態の管理（isDisabled、disabled、またはisLoadingがtrueの場合）
   const isButtonDisabled = isLoading || isDisabled || disabled;
 
   // 利用者が aria-disabled を直接指定した場合も、見た目に合わせて操作を抑止する。
   // native の disabled 属性は付けないため、フォーカスは残る（soft disabled）
-  // en: A caller-provided aria-disabled also blocks activation so the behavior matches the look.
-  // The native `disabled` attribute is not set, so the element stays focusable (soft disabled).
   const isSoftDisabled =
     props["aria-disabled"] === true || props["aria-disabled"] === "true";
   const isActivationBlocked = Boolean(isButtonDisabled) || isSoftDisabled;
 
   // asChild で差し込まれたのが native の <button> なら、button 専用の props を渡してよい。
   // Slot は子の props を優先するため、差し込み側が明示した type はそのまま尊重される
-  // en: When the slotted element is a native <button>, button-only props can be forwarded.
-  // Slot gives the child's props precedence, so an explicit `type` on the child still wins.
   const isSlottedNativeButton =
     asChild && React.isValidElement(children) && children.type === "button";
   const canUseButtonProps = !asChild || isSlottedNativeButton;
 
-  // アイコンのサイズをボタンサイズに合わせて設定
   const getIconSize = () => {
     switch (size) {
       case "sm":
@@ -529,7 +507,6 @@ function Button({
     ("aria-labelledby" in props && Boolean(props["aria-labelledby"]));
   const hasChildren = React.Children.count(children) > 0;
   // asChild では children が差し込む要素そのものなので、その要素のラベル / テキストを見る
-  // en: With asChild the children are the slotted element itself, so inspect its label / text.
   const slottedChildProps = React.isValidElement(children)
     ? (children.props as {
         "aria-label"?: string;
@@ -548,14 +525,12 @@ function Button({
 
   if (process.env.NODE_ENV !== "production") {
     if (!hasAccessibleName) {
-      // Icon-only button should use IconButton, or provide aria-label/labelledby.
-      // Keep it as a warning (not an exception) to avoid breaking existing usage.
+      // 既存の使い方を壊さないよう、例外ではなく警告にとどめる
       console.warn(
         "[Button] Accessible name is missing. Provide children text, or set aria-label/aria-labelledby. For icon-only actions, consider using IconButton."
       );
     }
     // asChild で単一要素以外を渡すと、Slot が何も描画しない / React が例外を投げる
-    // en: With asChild, anything other than a single element makes Slot render nothing or throw.
     if (asChild && !React.isValidElement(children)) {
       console.warn(
         "[Button] asChild には単一の React 要素を children として渡してください。" +
@@ -564,7 +539,6 @@ function Button({
       );
     }
     // button 専用の props は button 以外の差し込み先には渡さない（無効な属性になるため）
-    // en: Button-only props are not forwarded to non-button slots: they would be invalid attributes.
     if (asChild && !canUseButtonProps) {
       const droppedProps = (
         [
@@ -629,10 +603,6 @@ function Button({
   // `name` は <a> でも受け付けられる（HTML Living Standard 上は obsolete だが UA が互換のため
   // サポートし続けている）ので、ここでは落とさず転送したままにしている。
   // React の型（ButtonHTMLAttributes）に button 専用 props が増えた場合はこのリストも追随すること
-  // en: Button-only props are forwarded only when the slot is a native <button>; on elements like
-  // <a> they would be invalid attributes. `name` is deliberately kept: <a name> is obsolete in the
-  // HTML Living Standard but still accepted by UAs for compatibility. Keep this list in sync when
-  // React's ButtonHTMLAttributes gains new button-only props.
   const buttonOnlyProps = canUseButtonProps
     ? {
         type: type || "button",
@@ -650,8 +620,6 @@ function Button({
 
   // 無効時のガードは capture フェーズで行う。Radix Slot は「差し込んだ要素自身のハンドラ →
   // Slot 側のハンドラ」の順で合成するため、bubble フェーズのガードでは子のハンドラを止められない
-  // en: Guard in the capture phase. Radix Slot composes handlers as "the slotted element's own
-  // handler first, then the slot's", so a bubble-phase guard cannot stop the child's handler.
   const handleClickCapture: React.MouseEventHandler<HTMLElement> = event => {
     if (isActivationBlocked) {
       event.preventDefault();
@@ -667,8 +635,6 @@ function Button({
     if (isActivationBlocked) {
       // asChild で <a> 等を差し込んだ場合に Enter / Space での実行を止める。
       // それ以外のキーは伝播を止めないが、無効時は利用者の onKeyDown も呼ばない
-      // en: Other keys keep propagating, but the caller's onKeyDown is not invoked
-      // while disabled.
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         event.stopPropagation();
@@ -679,7 +645,6 @@ function Button({
   };
 
   // 中クリックは click ではなく auxclick として飛ぶため、別途止める必要がある
-  // en: A middle click fires `auxclick`, not `click`, so it needs its own guard.
   const handleAuxClickCapture: React.MouseEventHandler<HTMLElement> = event => {
     if (isActivationBlocked) {
       event.preventDefault();
@@ -691,8 +656,6 @@ function Button({
 
   // capture 側で stopPropagation するため、無効時にこの bubble 側ハンドラへは到達しない。
   // capture が本体・こちらは保険として残している
-  // en: The capture guard stops propagation, so this bubble handler is not reached while
-  // disabled. The capture phase is the real guard; this one is a safety net.
   const handleClick: React.MouseEventHandler<HTMLElement> = event => {
     if (isActivationBlocked) {
       return;
@@ -710,9 +673,6 @@ function Button({
   // Slot は「差し込んだ要素自身のハンドラ → Slot のハンドラ」の順で合成するため、
   // 無効時は子側の capture ハンドラを外してガードを確実に先に効かせる。
   // 同様に子が明示した disabled も、無効時はコンポーネント側の状態を優先する
-  // en: Slot composes "the slotted element's own handler first, then the slot's", so while
-  // disabled we strip the child's capture handlers to keep the guard authoritative. The
-  // component's disabled state also overrides a `disabled` set on the child.
   const slottedChildren =
     asChild && isActivationBlocked && React.isValidElement(children)
       ? React.cloneElement(
@@ -732,13 +692,11 @@ function Button({
     <Comp
       // asChild ケースで <a> 等を受け入れるため公開 API は HTMLElement で広く受けるが、
       // 内部の Comp は <button> 固定の union が含まれるためここで narrow する。
-      // en: Public ref is HTMLElement (covers asChild targets); inner Comp's button branch needs narrowing.
       ref={ref as React.Ref<HTMLButtonElement>}
       {...buttonOnlyProps}
       data-slot="button"
       aria-busy={isLoading || undefined}
       // 無効時はコンポーネント側の値を優先し、それ以外は利用者の指定をそのまま通す
-      // en: While disabled the component's value wins; otherwise the caller's value passes through.
       aria-disabled={
         !canUseButtonProps && isButtonDisabled ? true : ariaDisabled
       }

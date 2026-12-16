@@ -1,5 +1,3 @@
-// テストヘルパー関数とユーティリティ
-// en: Test helper functions and utilities
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { act } from "@testing-library/react";
@@ -87,8 +85,6 @@ export class TestContainer {
 export const EventHelpers = {
   // preventDefault の検証が必要なケースのために MouseEventInit を上書きできるようにする。
   // 戻り値は dispatchEvent と同じで、preventDefault されたら false
-  // en: Allow overriding MouseEventInit (e.g. `cancelable`) to test preventDefault behavior.
-  // Returns dispatchEvent's result: false when the event was canceled.
   click(element: Element, init: MouseEventInit = {}): boolean {
     let notCanceled = true;
     act(() => {
@@ -100,7 +96,6 @@ export const EventHelpers = {
   },
 
   // 中クリック（auxclick）。click とは別イベントなので専用のヘルパーを用意する
-  // en: Middle click (auxclick) is a separate event from click, so it gets its own helper.
   auxClick(element: Element, init: MouseEventInit = {}): boolean {
     let notCanceled = true;
     act(() => {
@@ -113,8 +108,6 @@ export const EventHelpers = {
 
   change(element: HTMLInputElement | HTMLTextAreaElement, value: string): void {
     act(() => {
-      // input/textarea 双方に対応した value セッターを取得
-      // en: obtain native value setter for both input and textarea
       const proto =
         element instanceof HTMLTextAreaElement
           ? window.HTMLTextAreaElement.prototype
@@ -134,7 +127,6 @@ export const EventHelpers = {
   },
 
   // click と同様に KeyboardEventInit を上書きでき、戻り値で preventDefault を検証できる
-  // en: Same as click — accepts a KeyboardEventInit and returns false when canceled.
   keyDown(
     element: Element,
     key: string,
@@ -223,7 +215,6 @@ export const AsyncHelpers = {
     return new Promise((resolve, reject) => {
       const startTime = Date.now();
       // タイムアウト時に最後に起きたエラーを含めて reject するため保持する
-      // en: Keep the last thrown error so we can surface it on timeout.
       let lastError: unknown;
 
       const check = (): void => {

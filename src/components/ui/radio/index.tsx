@@ -34,7 +34,7 @@ const labelVariants = cva("cursor-pointer", {
 });
 
 const radioItemVariants = cva(
-  // 表示寸法を維持しつつ、疑似要素で横24pxの操作領域を確保。en: Keep visuals, expand hit width to 24px.
+  // 表示寸法を維持しつつ、疑似要素で横24pxの操作領域を確保。
   [
     "relative before:absolute before:inset-y-0 before:left-1/2 before:w-6 before:-translate-x-1/2 before:content-[''] rounded-full flex items-center justify-center cursor-pointer",
     "focus:outline-none",
@@ -113,10 +113,8 @@ const radioIndicatorDotVariants = cva(
   [
     "rounded-full flex items-center justify-center shrink-0",
     // 強制カラーモードでは背景色が消され、選択中かどうかが見えなくなる。点だけ色の上書きを止め、システムカラーで塗る
-    // en: Forced-colors mode drops background colors, hiding the selection. Opt the dot out and paint it with system colors
     "forced-colors:forced-color-adjust-none forced-colors:bg-[Highlight]!",
     // 無効は RadioItem 自身の disabled だけでなく Radio 側の disabled でも起きるので、Radix が付ける data-disabled を見る
-    // en: Disabled can come from the Radio group as well as the item, so key off the data-disabled Radix sets
     "forced-colors:[.group[data-disabled]_&]:bg-[GrayText]!",
   ].join(" "),
   {
@@ -169,7 +167,6 @@ const radioIndicatorDotVariants = cva(
 
 const radioIndicatorDotInnerVariants = cva(
   // 親の点が色の上書きを止めているので、内側は地の色（Canvas）を明示する
-  // en: The dot opts out of forced colors, so set the inner circle to the page color (Canvas) explicitly
   "rounded-full bg-surface-base-0 forced-colors:bg-[Canvas]",
   {
     variants: {
@@ -217,7 +214,6 @@ export interface RadioProps extends RadioPrimitiveProps {
 function findLabelIdsFor(target: HTMLElement, id: string): string | undefined {
   const root = target.getRootNode() as Document | ShadowRoot;
   // NOTE: useId 由来の id は CSS セレクタで特殊文字を含むため、属性セレクタではなく htmlFor で比較する
-  // en: useId-generated ids contain selector-special characters, so compare htmlFor instead of using an attribute selector
   const ids = Array.from(root.querySelectorAll<HTMLLabelElement>("label[for]"))
     .filter(label => label.htmlFor === id && label.id)
     .map(label => label.id);
@@ -245,9 +241,6 @@ function Radio({ className, isInvalid = false, ref, ...props }: RadioProps) {
   // aria-invalid は ARIA 1.2 で radiogroup がサポートロール（radio は対象外）なのでグループに付ける。
   // FormControl などが aria-invalid を直接渡した場合もエラー配色を伝える。空文字は ARIA では
   // false 相当なので invalid 扱いしない（型付けされていない呼び出しに備えて unknown で比較する）
-  // en: ARIA 1.2 supports aria-invalid on radiogroup (not on radio), so set it on the group.
-  //     An aria-invalid passed directly (e.g. by FormControl) also turns on the error style.
-  //     An empty string means false in ARIA (compared as unknown for untyped callers)
   const ariaInvalid: unknown = props["aria-invalid"];
   const groupInvalid =
     isInvalid ||
@@ -258,10 +251,6 @@ function Radio({ className, isInvalid = false, ref, ...props }: RadioProps) {
 
   // label[for] は div[role="radiogroup"] に名前を与えないため、id が渡され明示的な名前がないときは
   // その id を htmlFor で指す id 付きの <label> を探して aria-labelledby に設定する（Slider と同じ方式）。
-  // これにより FormHeader + FormControl で包むだけでグループ名が読み上げられる
-  // en: label[for] does not name a div[role="radiogroup"], so when an id is given without an
-  //     explicit name, look up <label> elements (with an id) whose htmlFor matches and set them
-  //     as aria-labelledby (same approach as Slider), so FormHeader + FormControl is enough
   const {
     id,
     "aria-label": ariaLabel,
@@ -273,7 +262,6 @@ function Radio({ className, isInvalid = false, ref, ...props }: RadioProps) {
       rootRef.current = node;
       if (typeof ref === "function") {
         // React 19 の callback ref が返す cleanup はアンマウント時にそのまま呼ぶ
-        // en: Forward the cleanup returned by a React 19 callback ref so it runs on unmount
         const cleanup = ref(node);
         if (typeof cleanup === "function") {
           return () => {
@@ -371,7 +359,6 @@ function RadioItem({
 }: RadioItemProps) {
   const isInvalid = React.useContext(RadioInvalidContext) || !!isInvalidProp;
   // id を省いても label の htmlFor がラジオを指すよう、useId で既定の id を作る
-  // en: Fall back to a useId-generated id so the label's htmlFor still points at the radio when id is omitted
   const generatedId = React.useId();
   const itemId = id ?? generatedId;
   return (

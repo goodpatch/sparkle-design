@@ -50,10 +50,7 @@ figma.connect(
   BreadcrumbItem,
   "https://www.figma.com/design/7alBZXZf65YgcII41TWT0r/Sparkle-Design?node-id=252%3A8944",
   {
-    props: {
-      // No matching props could be found for these Figma properties:
-      // "isCurrent": figma.boolean('isCurrent')
-    },
+    props: {},
     example: props => (
       <BreadcrumbItem>
         <BreadcrumbPage>Current Page</BreadcrumbPage>

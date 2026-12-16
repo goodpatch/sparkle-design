@@ -14,7 +14,6 @@ figma.connect(
   "https://www.figma.com/design/7alBZXZf65YgcII41TWT0r/Sparkle-Design?node-id=11672%3A4288",
   {
     props: {
-      // These props were automatically mapped based on your linked code:
       size: figma.enum("size", {
         sm: "sm",
         md: "md",
@@ -40,15 +39,8 @@ figma.connect(
         disabled: true,
       }),
       label: figma.string("label"),
-      // No matching props could be found for these Figma properties:
-      // "isFocused": figma.boolean('isFocused'),
       suffixIcon: figma.boolean("isSuffixIcon", {
-        // FIXME: 複数箇所でアイコンのインスタンスを参照しようとするとCode Connectがエラーになるためコメントアウト中
-        // true: figma.instance("suffixIcon").getProps<{
-        //   icon: string;
-        //   size: number;
-        //   fill: boolean;
-        // }>(),
+        // suffixIcon は figma.instance を複数箇所で参照すると Code Connect がエラーになるので固定値にしている
         true: "expand_more",
         false: undefined,
       }),

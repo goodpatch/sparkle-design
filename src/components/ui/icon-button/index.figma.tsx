@@ -14,7 +14,6 @@ figma.connect(
   "https://www.figma.com/design/7alBZXZf65YgcII41TWT0r/Sparkle-Design?node-id=25%3A906",
   {
     props: {
-      // These props were automatically mapped based on your linked code:
       isLoading: figma.enum("state", {
         loading: true,
       }),
@@ -40,13 +39,11 @@ figma.connect(
         negative: "negative",
         neutral: "neutral",
       }),
-      // No matching props could be found for these Figma properties:
       icon: figma.instance("icon").getProps<{
         icon: string;
         size: number;
         fill: boolean;
       }>(),
-      // "isFocused": figma.boolean('isFocused')
     },
     example: props => (
       <IconButton

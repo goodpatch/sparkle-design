@@ -21,9 +21,7 @@ const meta: Meta<typeof Dialog> = {
     layout: "centered",
   },
   tags: ["autodocs"],
-  argTypes: {
-    // 引数の設定
-  },
+  argTypes: {},
 } satisfies Meta<typeof Dialog>;
 
 export default meta;

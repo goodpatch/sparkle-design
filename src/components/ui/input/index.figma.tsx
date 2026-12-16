@@ -14,7 +14,6 @@ figma.connect(
   "https://www.figma.com/design/7alBZXZf65YgcII41TWT0r/Sparkle-Design?node-id=1274%3A63045",
   {
     props: {
-      // These props were automatically mapped based on your linked code:
       size: figma.enum("size", {
         sm: "sm",
         md: "md",
@@ -23,7 +22,6 @@ figma.connect(
       isDisabled: figma.enum("state", {
         disabled: true,
       }),
-      // isFocused: figma.boolean("isFocused"),
       isInvalid: figma.boolean("isInvalid"),
       defaultValue: figma.boolean("isEmpty", {
         true: undefined,
@@ -33,9 +31,7 @@ figma.connect(
         true: figma.string("value"),
         false: undefined,
       }),
-      // No matching props could be found for these Figma properties:
       isTrigger: figma.boolean("isTrigger"),
-      // "isFocused": figma.boolean('isFocused'),
     },
     example: props => (
       <Input

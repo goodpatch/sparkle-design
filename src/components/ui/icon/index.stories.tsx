@@ -28,14 +28,12 @@ const meta: Meta<typeof Icon> = {
 export default meta;
 type Story = StoryObj<typeof Icon>;
 
-// Default
 export const Default: Story = {
   args: {
     icon: "favorite",
   },
 };
 
-// Size
 export const Size: Story = {
   render: () => (
     <div className="flex items-center gap-4">
@@ -56,7 +54,6 @@ export const Size: Story = {
   ),
 };
 
-// Fill
 export const Fill: Story = {
   render: () => (
     <div className="flex items-center gap-4">
@@ -66,7 +63,6 @@ export const Fill: Story = {
   ),
 };
 
-// アイコン例の一覧
 export const IconExamples: Story = {
   render: () => (
     <div className="grid grid-cols-4 gap-4">

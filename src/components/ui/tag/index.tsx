@@ -6,14 +6,12 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-// タグのスタイル定義
 const tagVariants = cva(
   "inline-flex items-center justify-center rounded-full h-fit min-w-0",
   {
     variants: {
       variant: {
         // 強制カラーモードでは背景色が消え、solid が ghost と見分けられなくなるので、このモードだけ 1px の枠を描く
-        // en: Forced-colors mode drops the background, making solid look like ghost, so draw a 1px border only in that mode
         solid: "forced-colors:border",
         outline: "border",
         subtle: "",
@@ -32,65 +30,53 @@ const tagVariants = cva(
       },
     },
     compoundVariants: [
-      // === SOLID バリアント ===
-      // neutral + solid
       {
         variant: "solid",
         status: "neutral",
         className: "bg-object-neutral-middle text-text-inverse",
       },
-      // info + solid
       {
         variant: "solid",
         status: "info",
         className: "bg-object-info text-text-inverse",
       },
-      // success + solid
       {
         variant: "solid",
         status: "success",
         className: "bg-object-success text-text-inverse",
       },
-      // warning + solid
       {
         variant: "solid",
         status: "warning",
         className: "bg-object-warning text-text-inverse",
       },
-      // negative + solid
       {
         variant: "solid",
         status: "negative",
         className: "bg-object-negative-enabled text-text-inverse",
       },
 
-      // === OUTLINE バリアント ===
-      // neutral + outline
       {
         variant: "outline",
         status: "neutral",
         className:
           "border-border-neutral-middle text-text-neutral-middle bg-surface-base-0",
       },
-      // info + outline
       {
         variant: "outline",
         status: "info",
         className: "border-border-info text-text-info bg-surface-base-0",
       },
-      // success + outline
       {
         variant: "outline",
         status: "success",
         className: "border-border-success text-text-success bg-surface-base-0",
       },
-      // warning + outline
       {
         variant: "outline",
         status: "warning",
         className: "border-border-warning text-text-warning bg-surface-base-0",
       },
-      // negative + outline
       {
         variant: "outline",
         status: "negative",
@@ -98,32 +84,26 @@ const tagVariants = cva(
           "border-border-negative-high text-text-negative-enabled bg-surface-base-0",
       },
 
-      // === SUBTLE バリアント ===
-      // neutral + subtle
       {
         variant: "subtle",
         status: "neutral",
         className: "bg-surface-neutral-middle-enabled text-text-neutral-middle",
       },
-      // info + subtle
       {
         variant: "subtle",
         status: "info",
         className: "bg-surface-info-low text-text-info",
       },
-      // success + subtle
       {
         variant: "subtle",
         status: "success",
         className: "bg-surface-success-low text-text-success",
       },
-      // warning + subtle
       {
         variant: "subtle",
         status: "warning",
         className: "bg-surface-warning-low text-text-warning",
       },
-      // negative + subtle
       {
         variant: "subtle",
         status: "negative",
@@ -221,10 +201,7 @@ function Tag({
           />
         </span>
       )}
-      {/*
-        ディセンダーの描画領域を確保し、負のmarginでtrim後の寸法を維持する。
-        en: Keep descenders inside the clip box; negative margins preserve the cap-trimmed layout.
-      */}
+      {/* ディセンダーの描画領域を確保し、負のmarginでtrim後の寸法を維持する */}
       <span className="min-w-0 truncate py-1 -my-1 [text-box-trim:trim-both] [text-box-edge:cap_alphabetic]">
         {children}
       </span>

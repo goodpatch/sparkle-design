@@ -9,7 +9,6 @@ const meta: Meta<typeof Skeleton> = {
   },
   tags: ["autodocs"],
   argTypes: {
-    // 引数の設定
     className: {
       description: "コンポーネントのスタイルをカスタマイズするためのクラス名",
       table: {

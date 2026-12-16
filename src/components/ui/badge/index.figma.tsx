@@ -14,7 +14,6 @@ figma.connect(
   "https://www.figma.com/design/7alBZXZf65YgcII41TWT0r/Sparkle-Design?node-id=1274%3A1622",
   {
     props: {
-      // These props were automatically mapped based on your linked code:
       size: figma.enum("size", {
         "2xs": "2xs",
         xs: "xs",
@@ -27,7 +26,6 @@ figma.connect(
         emphasis: "emphasis",
       }),
       isGapped: figma.boolean("isGapped"),
-      // No matching props could be found for these Figma properties:
       number: figma.string("number"),
     },
     example: props => (
