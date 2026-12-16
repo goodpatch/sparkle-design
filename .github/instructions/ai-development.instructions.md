@@ -114,7 +114,7 @@ const handleKeyDown = (event: React.KeyboardEvent) => {
 6. Update README component status table
 
 ### Code Quality Standards
-- **Comments**: Japanese first, then English (`en:` prefix)
+- **Comments**: Minimal. Public JSDoc in Japanese then English (`en:`); inline comments only for non-obvious reasons, in Japanese
 - **Testing**: Follow t_wada's best practices (see `docs/ai-instructions/testing.md`)
 - **Linting**: Run `pnpm lint` before commits
 - **Formatting**: Use `pnpm format` for consistency
