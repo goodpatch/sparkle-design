@@ -177,7 +177,6 @@ function FormItem({ className, ...props }: React.ComponentProps<"div">) {
       <div
         data-slot="form-item"
         // 暗黙の auto トラックは中身の min-content まで広がるため、minmax(0,1fr) で親の幅に合わせる
-        // en: An implicit auto track grows to the content's min-content width, so use minmax(0,1fr) to follow the parent's width
         className={cn(
           "grid grid-cols-[minmax(0,1fr)] content-start",
           className
@@ -201,8 +200,6 @@ function FormLabel({
       className={className}
       // id を付与し、label[for] が効かない role ベースのコントロール（Slider など）から
       // aria-labelledby で参照できるようにする
-      // en: Give the label an id so role-based controls that label[for] cannot name
-      //     (e.g. Slider) can reference it via aria-labelledby
       id={formLabelId}
       htmlFor={formItemId}
       {...props}

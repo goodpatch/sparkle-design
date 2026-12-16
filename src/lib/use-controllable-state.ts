@@ -36,12 +36,6 @@ function useControllableState<T>({
   // （React が updater を複数回評価するケース、例えば StrictMode の
   // 二重呼び出しで onChange が重複発火しうる）。ref に直近値を保持して
   // updater の外で同期的に解決することで、onChange は常に 1 回だけ呼ぶ。
-  // en: Resolving a functional updater (prev => next) inside setState's
-  // updater and calling onChange there mixes a side effect into the
-  // updater — React can invoke updaters more than once (e.g. StrictMode's
-  // double-invoke), which could fire onChange twice. Keeping the latest
-  // value in a ref lets us resolve it synchronously outside the updater, so
-  // onChange always fires exactly once.
   const valueRef = React.useRef(value);
   valueRef.current = value;
 

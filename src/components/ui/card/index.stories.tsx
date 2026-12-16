@@ -194,8 +194,6 @@ export const NarrowHeader: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    // 見出しの文字が 1 行に収まっている（縮んで 1 文字ずつ折り返していない）
-    // en: The title text stays on one line (it has not shrunk to one character per line)
     const title = canvas.getByTestId("narrow-title");
     const range = document.createRange();
     range.selectNodeContents(title.firstChild as Node);

@@ -14,7 +14,6 @@ figma.connect(
   "https://www.figma.com/design/7alBZXZf65YgcII41TWT0r/Sparkle-Design?node-id=176%3A7554",
   {
     props: {
-      // These props were automatically mapped based on your linked code:
       size: figma.enum("size", {
         sm: "sm",
         md: "md",
@@ -31,9 +30,6 @@ figma.connect(
       isDisabled: figma.enum("state", {
         disabled: true,
       }),
-      // No matching props could be found for these Figma properties:
-      // "isLabel": figma.boolean('isLabel'),
-      // "isFocused": figma.boolean('isFocused'),
     },
     example: props => (
       <Checkbox

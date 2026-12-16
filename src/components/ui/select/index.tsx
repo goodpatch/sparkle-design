@@ -21,7 +21,7 @@ const selectTriggerVariants = cva(
   {
     variants: {
       size: {
-        // Figma の内側6px + 外側4pxを合成した10px。en: Combine inner 6px and outer 4px.
+        // Figma の内側6px + 外側4pxを合成した10px。
         // sparkle-disable-next-line use-figma-spacing-scale
         sm: "h-8 py-1 pl-2.5 pr-1.5 gap-2 character-2-regular-pro",
         md: "h-10 py-1 pl-3 pr-2 gap-2 character-2-regular-pro",
@@ -89,9 +89,7 @@ const selectContentVariants = cva(
   [
     "bg-surface-base-0 text-text-neutral-high",
     // トリガーの側から出る（下に開くときは上から下へ）
-    // en: Pops in from the trigger side (top-down when opening below)
     // 閉じるときは Select が data-closing を付けて退場を再生し、終わってから外す
-    // en: On close, Select sets data-closing to play the exit, then unmounts when it ends
     "data-[state=open]:animate-motion-pop-in data-[closing]:data-[state=open]:animate-motion-pop-out data-[closing]:pointer-events-none",
     "data-[side=bottom]:[--motion-pop-from-y:-1] data-[side=top]:[--motion-pop-from-y:1] data-[side=left]:[--motion-pop-from-x:1] data-[side=right]:[--motion-pop-from-x:-1]",
     "relative z-50 max-h-(--radix-select-content-available-height) min-w-[8rem] origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-action border shadow-float",
@@ -186,16 +184,13 @@ function Select({
     onChange: onOpenChange,
   });
   // リストを DOM に残しておくための「見た目の open」。閉じたあとも点滅と退場が終わるまで true のまま Radix に渡す
-  // en: The "visual open" that keeps the list in the DOM. Stays true after closing until the blink and exit finish
   const [renderOpen, setRenderOpen] = React.useState(open);
   const [blinkingValue, setBlinkingValue] = React.useState<string | null>(null);
   const [closing, setClosing] = React.useState(false);
   const contentRef = React.useRef<HTMLDivElement | null>(null);
   // 項目の操作で選ばれた値。Radix は同じイベントの中で onValueChange → onOpenChange(false) の順に呼ぶ
-  // en: Value picked from an item. Radix calls onValueChange then onOpenChange(false) within the same event
   const selectingRef = React.useRef<string | null>(null);
   // 閉じたきっかけが項目の選択だったときの値。閉じる演出で点滅させる
-  // en: Value picked when the close came from a selection; blinked by the close sequence
   const closedBySelectRef = React.useRef<string | null>(null);
   const blinkTimerRef = React.useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined
@@ -210,7 +205,6 @@ function Select({
   }, []);
 
   // open が変わったら見た目を追いかける。制御側で open を false にしたときも、ここで退場を再生する
-  // en: Follow open with the visuals. Also plays the exit when a controlled open turns false
   React.useLayoutEffect(() => {
     if (prevOpenRef.current === open) return;
     prevOpenRef.current = open;
@@ -242,7 +236,6 @@ function Select({
   }, [open]);
 
   // Radix の Select は閉じるとすぐリストを外すので、退場のアニメーションを再生し終えてから外す
-  // en: Radix Select unmounts the list as soon as it closes, so keep it until the exit animation ends
   React.useLayoutEffect(() => {
     if (!closing) return;
     const content = contentRef.current;
@@ -250,12 +243,10 @@ function Select({
       ? getComputedStyle(content).animationName
       : "";
     // アニメーションが無い（className で上書きされた、テスト環境など）ときは待たずに外す
-    // en: Unmount right away when there is no animation (overridden className, test environments, etc.)
     if (!animationName || animationName === "none") finishClose();
   }, [closing, finishClose]);
 
   // onOpenChange は Radix から呼ばれた時点で呼ぶ。点滅と退場は見た目だけで再生する
-  // en: Call onOpenChange as soon as Radix does; the blink and exit are visual only
   const handleOpenChange = (next: boolean) => {
     const selecting = selectingRef.current;
     selectingRef.current = null;
@@ -268,7 +259,6 @@ function Select({
     selectingRef.current = value;
     // 選択にならなかった操作（タッチの pointerup など）を、次に閉じるときの点滅と取り違えないよう、
     // 同じイベントの処理が終わったら消す
-    // en: Clear after the current event so a non-selecting gesture is not mistaken for a selection later
     queueMicrotask(() => {
       if (selectingRef.current === value) selectingRef.current = null;
     });
@@ -376,8 +366,6 @@ function SelectTrigger({
           className={cn(
             selectIconVariants({ size, isDisabled: disabled }),
             "shrink-0",
-            // 開閉に合わせて 180° 回す（状態変化のスプリング）
-            // en: Rotates 180° with the open state (state-change spring)
             "transition-transform duration-(--motion-settle-duration) ease-(--motion-settle-ease) delay-(--motion-latency) group-data-[state=open]/select-trigger:rotate-180"
           )}
         />
@@ -506,7 +494,6 @@ function SelectItem({
 }: SelectItemProps) {
   const blink = React.useContext(SelectMotionContext);
   // Radix が選択として扱う操作（クリック・pointerup・Enter / Space）の前に、選ぼうとしている値を伝える
-  // en: Report the value before Radix handles a selecting gesture (click, pointerup, Enter / Space)
   const markSelecting = () => {
     if (!disabled) blink?.markSelecting(value);
   };
@@ -541,8 +528,6 @@ function SelectItem({
           "outline-none focus:bg-neutral-100 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
           // 強制カラーモードでは背景色が消え、キーボードで今どの項目にいるかが見えなくなる。
           // ネイティブの選択肢と同じく Highlight / HighlightText で示す
-          // en: Forced-colors mode drops the background, hiding which item has keyboard focus.
-          // Show it with Highlight / HighlightText like native options
           "forced-colors:focus:forced-color-adjust-none forced-colors:focus:bg-[Highlight] forced-colors:focus:text-[HighlightText]",
           "forced-colors:data-[disabled]:text-[GrayText]",
           "data-[blinking]:animate-motion-blink",

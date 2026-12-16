@@ -14,7 +14,6 @@ figma.connect(
   "https://www.figma.com/design/7alBZXZf65YgcII41TWT0r/Sparkle-Design?node-id=1075%3A22224",
   {
     props: {
-      // These props were automatically mapped based on your linked code:
       size: figma.enum("size", {
         sm: "sm",
         md: "md",
@@ -25,8 +24,6 @@ figma.connect(
       }),
       checked: figma.boolean("isChecked"),
       defaultChecked: figma.boolean("isChecked"),
-      // No matching props could be found for these Figma properties:
-      // "isFocused": figma.boolean('isFocused')
     },
     example: props => (
       <Switch

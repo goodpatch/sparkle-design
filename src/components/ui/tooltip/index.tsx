@@ -101,7 +101,6 @@ function TooltipContent({
         className={cn(
           "bg-surface-inverse shadow-float",
           // アンカーの側から出る（Small）。文字は箱より少し遅れて出る
-          // en: Pops in from the anchor side (Small); the text lags slightly behind the box
           "animate-motion-pop-in-small data-[state=closed]:animate-motion-pop-out-small",
           "data-[side=top]:[--motion-pop-from-y:1] data-[side=bottom]:[--motion-pop-from-y:-1]",
           "data-[side=left]:[--motion-pop-from-x:1] data-[side=right]:[--motion-pop-from-x:-1]",

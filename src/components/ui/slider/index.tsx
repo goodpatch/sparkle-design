@@ -29,7 +29,6 @@ const sliderRangeVariants = cva(
   [
     "absolute h-full bg-object-info",
     // 強制カラーモードでは背景色が消され、塗りの範囲が見えなくなる。色の上書きを止め、システムカラーで塗る
-    // en: Forced-colors mode drops background colors, hiding the filled range. Opt out and paint it with system colors
     "forced-colors:forced-color-adjust-none",
   ].join(" "),
   {
@@ -49,13 +48,11 @@ const sliderThumbVariants = cva(
   [
     "relative block rounded-full border border-object-neutral-low bg-surface-base-0 shadow-base cursor-pointer",
     // 半透明の状態色は白地に重ねる（つまみの下のトラックを透かさない）
-    // en: Layer translucent state colors over the white fill so the track does not show through
     "ring-offset-background hover:border-object-neutral-middle hover:bg-linear-to-r hover:from-surface-neutral-low-hover hover:to-surface-neutral-low-hover",
     "focus:outline-hidden focus:border-object-info focus:bg-linear-to-r focus:from-surface-primary-low-active focus:to-surface-primary-low-active",
     "focus:ring-2 focus:ring-border-ring focus:ring-offset-2",
     "h-4 w-4",
     // タッチターゲットを24x24px以上に拡張（WCAG 2.5.8）
-    // en: Expand touch target to 24x24px minimum (WCAG 2.5.8)
     "before:absolute before:content-[''] before:left-1/2 before:top-1/2 before:-translate-x-1/2 before:-translate-y-1/2 before:min-h-6 before:min-w-6",
   ].join(" "),
   {
@@ -159,7 +156,6 @@ export interface SliderProps extends SliderPrimitiveProps {
 function findLabelIdsFor(target: HTMLElement, id: string): string | undefined {
   const root = target.getRootNode() as Document | ShadowRoot;
   // NOTE: useId 由来の id は CSS セレクタで特殊文字を含むため、属性セレクタではなく htmlFor で比較する
-  // en: useId-generated ids contain selector-special characters, so compare htmlFor instead of using an attribute selector
   const ids = Array.from(root.querySelectorAll<HTMLLabelElement>("label[for]"))
     .filter(label => label.htmlFor === id && label.id)
     .map(label => label.id);
@@ -231,11 +227,6 @@ function Slider({
   // label[for] で指されたラベルを aria-labelledby としてつまみに関連付ける。
   // label[for] は span[role="slider"] に名前を与えないため、id が渡され明示的な名前がないときは
   // その id を htmlFor で指す id 付きの <label> をマウント時に探して aria-labelledby に設定する。
-  // これにより FormHeader + FormControl で包むだけでラベルが読み上げられる。
-  // en: Associate labels pointing at the thumb via label[for] as aria-labelledby.
-  //     label[for] does not name a span[role="slider"], so when an id is given without an
-  //     explicit name, look up <label> elements (with an id) whose htmlFor matches on mount
-  //     and set them as aria-labelledby, so FormHeader + FormControl is enough.
   const thumbRef = React.useRef<HTMLSpanElement>(null);
   const [associatedLabelIds, setAssociatedLabelIds] = React.useState<
     string | undefined
@@ -248,18 +239,14 @@ function Slider({
     setAssociatedLabelIds(findLabelIdsFor(thumbRef.current, id));
   }, [id, ariaLabel, ariaLabelledBy]);
 
-  // 非制御コンポーネントの場合の内部状態管理
   const [internalValue, setInternalValue] = React.useState<number[]>(
     defaultValue || [props?.min ?? 0]
   );
 
-  // 制御コンポーネントかどうかを判定
   const isControlled = value !== undefined;
 
-  // 現在の値を取得（制御/非制御コンポーネントに対応）
   const currentValue = isControlled ? value : internalValue;
 
-  // 値変更ハンドラー
   const handleValueChange = React.useCallback(
     (newValue: number[]) => {
       if (!isControlled) {
@@ -271,7 +258,6 @@ function Slider({
   );
 
   // 最小幅のみ制御するため style のみ指定
-  // en: Control only min width
   const valueMinWidthStyle = React.useMemo<React.CSSProperties>(() => {
     const ch = getIndicatorMinCh(props?.max, unit);
     // NOTE: 端にThumbが来た時サイズ変化してしまうため、Thumbの半径分の余白を加算
@@ -285,8 +271,6 @@ function Slider({
         disabled={isDisabledState}
         // Radix はロールを持たないルート（span）にも aria-disabled を付けるが、ARIA 1.2 では
         // aria-disabled のグローバル属性としての使用は非推奨。無効状態は role="slider" のつまみに付ける
-        // en: Radix also sets aria-disabled on the role-less root span, but ARIA 1.2 deprecates
-        //     aria-disabled as a global attribute. The disabled state is exposed on the role="slider" thumb
         aria-disabled={undefined}
         className={cn(
           sliderRootVariants({ isDisabled: isDisabledState }),
@@ -302,7 +286,6 @@ function Slider({
           className={cn(
             "relative w-full grow overflow-hidden rounded-minimum h-1",
             // 強制カラーモードでは背景色が消えるので、寸法を変えないアウトラインでトラックの外形を残す
-            // en: Forced-colors mode drops the background, so keep the track outline with an outline that takes no space
             "forced-colors:outline-1",
             isDisabledState
               ? "bg-surface-base-100 cursor-not-allowed"
@@ -323,7 +306,6 @@ function Slider({
           aria-describedby={ariaDescribedBy}
           aria-invalid={ariaInvalid}
           // Radix は無効状態を Root にしか付与しないため、role="slider" のつまみにも伝える
-          // en: Radix only marks the root as disabled, so expose it on the role="slider" thumb too
           aria-disabled={isDisabledState || undefined}
           className={cn(sliderThumbVariants({ isDisabled: isDisabledState }))}
         />

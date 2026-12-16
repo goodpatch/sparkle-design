@@ -14,14 +14,12 @@ figma.connect(
   "https://www.figma.com/design/7alBZXZf65YgcII41TWT0r/Sparkle-Design?node-id=973%3A684",
   {
     props: {
-      // These props were automatically mapped based on your linked code:
       side: figma.enum("side", {
         top: "top",
         right: "right",
         bottom: "bottom",
         left: "left",
       }),
-      // No matching props could be found for these Figma properties:
       label: figma.string("label"),
     },
     example: props => (

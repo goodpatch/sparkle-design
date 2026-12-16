@@ -182,8 +182,6 @@ export const LineBreakPrevention: Story = {
   ),
 };
 
-// ステータスドットを含む全サイズ・色・表示方式を確認する。
-// en: Covers every size, status and variant with the decorative status dot.
 export const StatusBody: Story = {
   render: () => (
     <div className="flex flex-col gap-4">

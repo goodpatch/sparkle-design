@@ -25,10 +25,6 @@ figma.connect(
   "https://www.figma.com/design/7alBZXZf65YgcII41TWT0r/Sparkle-Design?node-id=1306%3A20954",
   {
     props: {
-      // No matching props could be found for these Figma properties:
-      // isHeader: figma.boolean("isHeader"),
-      // isFooter: figma.boolean("isFooter"),
-      // isCloseTrigger: figma.boolean("isCloseTrigger"),
       title: figma.string("title"),
       size: figma.enum("size", {
         sm: "sm",
@@ -73,10 +69,7 @@ figma.connect(
   "https://www.figma.com/design/7alBZXZf65YgcII41TWT0r/Sparkle-Design?node-id=2893%3A25363",
   {
     props: {
-      // These props were automatically mapped based on your linked code:
       isSpace: figma.boolean("isSpaced"),
-      // No matching props could be found for these Figma properties:
-      // "slot": figma.instance('slot')
     },
     example: props => <ModalBody isSpace={props.isSpace} />,
   }
@@ -94,14 +87,7 @@ figma.connect(
   ModalFooter,
   "https://www.figma.com/design/7alBZXZf65YgcII41TWT0r/Sparkle-Design?node-id=2893%3A25357",
   {
-    props: {
-      // No matching props could be found for these Figma properties:
-      // "slot": figma.instance('slot'),
-      // "type": figma.enum('type', {
-      //   "default": "default",
-      //   "slot": "slot"
-      // })
-    },
+    props: {},
     example: props => <ModalFooter />,
   }
 );

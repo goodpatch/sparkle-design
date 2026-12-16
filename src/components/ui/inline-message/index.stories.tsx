@@ -40,7 +40,6 @@ export const Default: Story = {
   ),
 };
 
-// Variant ショートカット（必要最小限）
 export const Info: Story = {
   args: { ...Default.args, status: "info" },
   render: Default.render,
@@ -72,7 +71,6 @@ export const WithoutTitle: Story = {
   },
 };
 
-// 閉じるボタンの機能を示すための例
 export const WithCloseButton: Story = {
   args: {
     status: "info",

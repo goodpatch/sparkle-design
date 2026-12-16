@@ -31,28 +31,23 @@ const tabsTriggerVariants = cva(
         solid: [
           "rounded-t-action",
           // active。インジケーターを測れたら、塗りは tabs-indicator に任せる（SSR では測れるまでトリガーが持つ）
-          // en: active. Once the indicator is measured it carries the fill (under SSR the trigger keeps it until then)
           "data-[state=active]:bg-surface-primary-high-enabled",
           "group-data-[indicator-ready]/tabs-list:data-[state=active]:bg-transparent",
           "data-[state=active]:text-text-inverse",
           "enabled:not-focus-visible:hover:data-[state=active]:bg-surface-primary-high-hover",
           "focus-visible:outline-none focus-visible:data-[state=active]:bg-surface-primary-high-active",
           "disabled:data-[state=active]:bg-surface-primary-high-disabled",
-          // inactive
           "data-[state=inactive]:bg-transparent",
           "data-[state=inactive]:text-text-neutral-middle",
           "enabled:not-focus-visible:hover:data-[state=inactive]:bg-surface-neutral-low-hover",
           "focus-visible:outline-none focus-visible:data-[state=inactive]:bg-surface-neutral-low-active",
-          // disabled
           "disabled:data-[state=inactive]:text-text-neutral-disabled",
         ].join(" "),
         line: [
           "relative rounded-none border-none z-10 focus-visible:outline-none",
           "after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-[-2px] after:h-0.5 after:rounded after:pointer-events-none after:z-10",
-          // active
           "data-[state=active]:text-text-primary-enabled",
           // インジケーターを測れたら、下線は tabs-indicator に任せる
-          // en: Once the indicator is measured it carries the underline
           "data-[state=active]:after:bg-border-primary-extra-high",
           "data-[state=active]:after:h-0.5",
           "group-data-[indicator-ready]/tabs-list:data-[state=active]:after:bg-transparent",
@@ -60,23 +55,18 @@ const tabsTriggerVariants = cva(
           "enabled:not-focus-visible:hover:data-[state=active]:text-text-primary-hover",
           "focus-visible:outline-none focus-visible:data-[state=active]:bg-surface-primary-low-active",
           "focus-visible:data-[state=active]:text-text-primary-active",
-          // inactive
           "data-[state=inactive]:text-text-neutral-middle",
           "data-[state=inactive]:after:bg-transparent",
-          // hover (inactive, not disabled)
           "enabled:not-focus-visible:hover:data-[state=inactive]:bg-surface-neutral-low-hover",
           "focus-visible:outline-none focus-visible:data-[state=inactive]:bg-surface-neutral-low-active",
-          // disabled
           "disabled:data-[state=active]:text-text-primary-disabled",
           "disabled:data-[state=active]:after:bg-border-primary-low",
           "disabled:data-[state=inactive]:text-text-neutral-disabled",
         ].join(" "),
         ghost: [
           "rounded-t-action border-x border-t border-b-0 border-transparent text-text-neutral-middle",
-          // active
           "data-[state=active]:text-text-neutral-high",
           // インジケーターを測れたら、背景と枠は tabs-indicator に任せる
-          // en: Once the indicator is measured it carries the background and outline
           "data-[state=active]:bg-surface-base-0",
           "data-[state=active]:border-border-neutral-middle",
           "group-data-[indicator-ready]/tabs-list:data-[state=active]:bg-transparent",
@@ -84,11 +74,9 @@ const tabsTriggerVariants = cva(
           "enabled:not-focus-visible:hover:data-[state=active]:bg-surface-neutral-low-hover",
           "data-[state=active]:rounded-t-action",
           "focus-visible:outline-none focus-visible:data-[state=active]:bg-surface-neutral-low-active",
-          // inactive
           "data-[state=inactive]:text-text-neutral-middle",
           "enabled:not-focus-visible:hover:data-[state=inactive]:bg-surface-neutral-low-hover",
           "focus-visible:outline-none focus-visible:data-[state=inactive]:bg-surface-neutral-low-active",
-          // disabled
           "disabled:data-[state=active]:text-text-neutral-disabled",
           "disabled:data-[state=active]:bg-surface-base-0",
           "disabled:data-[state=active]:border-border-neutral-middle",
@@ -118,9 +106,7 @@ const tabsListVariants = cva(["relative inline-flex items-center"], {
         "w-full max-w-full justify-start gap-2 overflow-x-auto overflow-y-visible p-1",
         "whitespace-nowrap overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         // スクロールバーを隠す代わりに、隠れたタブがある側の端をフェードさせて続きがあることを示す
-        // en: With the scrollbar hidden, fade the edge that has more tabs beyond it to show there is more
         // 左右は物理方向（RTL でも左は左）。グラデーションが to_right なので、論理方向にはしない
-        // en: Left / right are physical (left stays left in RTL), matching the to_right gradient
         "[--tabs-fade-left:0px] [--tabs-fade-right:0px] data-[fade-left]:[--tabs-fade-left:2rem] data-[fade-right]:[--tabs-fade-right:2rem]",
         "[mask-image:linear-gradient(to_right,transparent,black_var(--tabs-fade-left),black_calc(100%-var(--tabs-fade-right)),transparent)]",
       ].join(" "),
@@ -143,7 +129,6 @@ const tabsIndicatorVariants = cva(
   [
     "pointer-events-none absolute top-0 left-0",
     // 選択が別のタブへ移ったときだけ動かす（最初の位置合わせや大きさの変化では動かさない）
-    // en: Animate only when the selection moves to another tab (not on first placement or resizes)
     "data-[ready]:transition-[translate,width,height] data-[ready]:duration-(--motion-settle-duration) data-[ready]:ease-(--motion-settle-ease) data-[ready]:delay-(--motion-latency)",
   ],
   {
@@ -151,8 +136,6 @@ const tabsIndicatorVariants = cva(
       variant: {
         // 強制カラーモードでは背景色が消されるので、残る border で選択中の印を描く。
         // line はリストの下線（2px）と重なるので、4px にして太さで見分けられるようにする
-        // en: Forced-colors mode drops backgrounds, so draw the selection mark with a border, which survives.
-        // The line variant overlaps the list's 2px baseline, so make it 4px to stand out by thickness
         solid:
           "rounded-t-action bg-surface-primary-high-enabled forced-colors:border-b-[3px]",
         line: "z-10 h-0.5 rounded bg-border-primary-extra-high forced-colors:h-1 forced-colors:border-b-4",
@@ -208,17 +191,13 @@ function revealInList(
   const max = list.scrollWidth - list.clientWidth;
   if (max <= 0) return;
   // RTL では scrollLeft が 0（右端）から負の向きに増える。見えている範囲での位置で考え、最後に向きに合わせて丸める
-  // en: In RTL, scrollLeft runs from 0 (right edge) into negatives. Work in visible-area coordinates
-  // and clamp to the direction's range at the end
   const rtl = getComputedStyle(list).direction === "rtl";
   // 端のフェード（2rem）に掛からないよう、その分だけ余白を取る
-  // en: Leave room for the edge fade (2rem) so the tab does not sit under it
   const rootFontSize =
     parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   const margin = rootFontSize * 2;
   const start = list.scrollLeft;
   // tab.x は scrollLeft を足した位置なので、引くと見えている範囲の中での位置になる
-  // en: tab.x includes scrollLeft, so subtracting it gives the position within the visible area
   const visible = tab.x - start;
   let delta = 0;
   if (visible - margin < 0) delta = visible - margin;
@@ -262,13 +241,11 @@ function useScrollEdges(
     function update() {
       if (!list) return;
       // リストの大きさが変わらなくても、タブの追加やフォントの読み込みで中身の幅は変わるので、タブも監視する
-      // en: Content width changes without the list resizing (tabs added, fonts loading), so watch the tabs too
       Array.from(list.children).forEach(child =>
         resizeObserver?.observe(child)
       );
       const max = list.scrollWidth - list.clientWidth;
       // RTL では scrollLeft が 0（右端）から負の向きに増える
-      // en: In RTL, scrollLeft runs from 0 (right edge) into negatives
       const fromLeft =
         getComputedStyle(list).direction === "rtl"
           ? max + list.scrollLeft
@@ -323,9 +300,6 @@ function useActiveTabRect(listRef: React.RefObject<HTMLDivElement | null>) {
       const measured = active ? rectWithin(active, list) : null;
       // 選択が別のタブへ移ったら動かし始める。最初の位置合わせ（フォントの読み込みを含む）では動かさない。
       // 移動中にタブの大きさが変わっても（選択中は太字になる）途中で止まらないよう、次に選択が変わるまで保つ
-      // en: Start animating once the selection moves to another tab; never for the first placement
-      // (including font loading). Keep it until the next selection change so a size change mid-move
-      // (the active label turns bold) does not cut the animation
       const changed =
         lastActiveRef.current !== null &&
         active !== undefined &&
@@ -333,9 +307,6 @@ function useActiveTabRect(listRef: React.RefObject<HTMLDivElement | null>) {
       if (active) lastActiveRef.current = active;
       // 選んだタブを見える位置へ。最初の表示（初期値がはみ出している場合）も含め、まだ見せていないタブなら動かす。
       // 選んだタブは太字になって幅が変わるので、幅が変わったときも取り直す。最初の表示では一瞬で動かす
-      // en: Bring the selected tab into view whenever it has not been revealed yet, including the first
-      // render (an initial value beyond the edge). It turns bold and widens, so re-reveal on width changes
-      // too. The first reveal jumps instantly
       const revealed = revealedRef.current;
       if (
         measured &&
@@ -366,8 +337,6 @@ function useActiveTabRect(listRef: React.RefObject<HTMLDivElement | null>) {
 
     measure();
     resizeObserver?.observe(list);
-    // 選択の変化（data-state）とタブの追加・削除を拾う
-    // en: Pick up selection changes (data-state) and tabs being added or removed
     const mutationObserver = new MutationObserver(measure);
     mutationObserver.observe(list, {
       subtree: true,
@@ -446,7 +415,6 @@ function TabsList({
   );
 
   // line は下線だけなので、タブの下端（after と同じ位置）に置く
-  // en: The line variant is only an underline, placed at the tab's bottom edge (where ::after was)
   const indicatorStyle: React.CSSProperties | undefined = rect
     ? effectiveVariant === "line"
       ? {
@@ -504,9 +472,6 @@ function TabsTrigger({ className, variant, ref, ...props }: TabsTriggerProps) {
   // data-state（closed / delayed-open など）を渡してくる。そのまま展開すると
   // Trigger の data-state（active / inactive）が上書きされて状態の見た目が消えるので捨てる。
   // Trigger 側の状態は aria-expanded / aria-describedby などで伝わる。
-  // en: When wrapped by a Trigger with asChild (e.g. TooltipTrigger), Radix Slot
-  // passes the trigger's data-state (closed / delayed-open). Spreading it would
-  // overwrite the tab's active / inactive and drop the state styles, so it is dropped here.
   const triggerProps: typeof props & { "data-state"?: string } = { ...props };
   delete triggerProps["data-state"];
   return (

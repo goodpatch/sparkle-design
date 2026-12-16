@@ -33,10 +33,8 @@ export interface InputPasswordProps
  * @param {InputPasswordProps} props
  */
 function InputPassword({ ref, ...props }: InputPasswordProps) {
-  // パスワードの表示状態を管理
   const [isVisibility, setIsVisibility] = React.useState(false);
 
-  // パスワード表示切り替えハンドラー
   const handleTogglePasswordVisibility = React.useCallback(() => {
     setIsVisibility(prev => !prev);
   }, []);

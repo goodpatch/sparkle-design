@@ -224,7 +224,6 @@ function CardHeader({
   ...props
 }: CardPartProps) {
   // 幅が足りないときは CardControl を折り返す。折り返さないと CardTitle が min-content まで縮み、日本語の見出しが 1 文字幅の縦書きになる
-  // en: Wrap CardControl when space runs out. Otherwise CardTitle shrinks to min-content and a Japanese title becomes one character wide
   return (
     <Comp
       ref={ref as React.Ref<HTMLDivElement & HTMLSpanElement>}
@@ -442,7 +441,6 @@ function toPhrasingContent(node: React.ReactNode): React.ReactNode {
     return cloneAsPhrasing(node);
   }
   // Set やジェネレーターなど配列以外の iterable も React は children として描画するため配列化して走査する
-  // en: React also renders non-array iterables (Set, generators, ...) as children, so convert them to arrays and walk them
   if (node !== null && typeof node === "object" && Symbol.iterator in node) {
     return Array.from(node as Iterable<React.ReactNode>, toPhrasingContent);
   }
@@ -470,7 +468,6 @@ function cloneAsPhrasing(
     return node;
   }
   // children は props 経由で渡す（可変長引数で配列を渡すと key 警告が出るため）
-  // en: Pass children via props (passing an array as a rest argument triggers key warnings)
   return React.cloneElement(node, {
     ...(shouldSetAs ? { as: "span" as const } : {}),
     ...(children === undefined

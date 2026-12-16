@@ -42,9 +42,7 @@ const meta: Meta<typeof Form> = {
     layout: "centered",
   },
   tags: ["autodocs"],
-  argTypes: {
-    // 引数の設定
-  },
+  argTypes: {},
 } satisfies Meta<typeof Form>;
 
 export default meta;
@@ -308,8 +306,7 @@ export const NarrowContainer: Story = {
               <FormItem data-testid="chip-item">
                 <FormHeader label="スキル" />
                 <FormControl>
-                  {/* label[for] は div に名前を付けられないため、group に直接名前を付ける
-                      en: label[for] cannot name a div, so name the group directly */}
+                  {/* label[for] は div に名前を付けられないため、group に直接名前を付ける */}
                   <div
                     role="group"
                     aria-label="スキル"
@@ -333,15 +330,11 @@ export const NarrowContainer: Story = {
     const container = canvas.getByTestId("narrow-container");
     const containerRect = container.getBoundingClientRect();
 
-    // 通常の Input も折り返さないチップ列も、親の右端を超えない
-    // en: Neither a regular Input nor a non-wrapping chip row extends past the parent's right edge
     for (const testId of ["input-item", "chip-item"]) {
       const itemRect = canvas.getByTestId(testId).getBoundingClientRect();
       await expect(itemRect.right).toBeLessThanOrEqual(containerRect.right);
     }
 
-    // チップ列の group にアクセシブルな名前が付いている
-    // en: The chip row group has an accessible name
     await expect(canvas.getByRole("group", { name: "スキル" })).toBeVisible();
   },
 };

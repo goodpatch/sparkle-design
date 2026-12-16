@@ -15,23 +15,11 @@ figma.connect(
   "https://www.figma.com/design/7alBZXZf65YgcII41TWT0r/Sparkle-Design?node-id=234%3A3639",
   {
     props: {
-      // These props were automatically mapped based on your linked code:
       variant: figma.enum("variant", {
         solid: "solid",
         line: "line",
         ghost: "ghost",
       }),
-      // No matching props could be found for these Figma properties:
-      // "units": figma.enum('units', {
-      //   "2": "2",
-      //   "3": "3",
-      //   "4": "4",
-      //   "5": "5",
-      //   "6": "6",
-      //   "7": "7",
-      //   "8": "8",
-      //   "9": "9"
-      // })
     },
     example: props => <TabsList variant={props.variant} />,
   }
@@ -49,7 +37,6 @@ figma.connect(
   "https://www.figma.com/design/7alBZXZf65YgcII41TWT0r/Sparkle-Design?node-id=234%3A3608",
   {
     props: {
-      // These props were automatically mapped based on your linked code:
       disabled: figma.enum("state", {
         disabled: true,
       }),
@@ -59,9 +46,6 @@ figma.connect(
         solid: "solid",
         ghost: "ghost",
       }),
-      // No matching props could be found for these Figma properties:
-      // "label": figma.string('label'),
-      // "isSelected": figma.boolean('isSelected')
     },
     example: props => (
       <TabsTrigger

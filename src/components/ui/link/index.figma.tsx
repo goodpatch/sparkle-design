@@ -14,14 +14,8 @@ figma.connect(
   "https://www.figma.com/design/7alBZXZf65YgcII41TWT0r/Sparkle-Design?node-id=825%3A16911",
   {
     props: {
-      // No matching props could be found for these Figma properties:
-      // "isFocused": figma.boolean('isFocused'),
       label: figma.string("label"),
       isOpenInNew: figma.boolean("isOpenInNew"),
-      // "state": figma.enum('state', {
-      //   "enable": "enable",
-      //   "hover": "hover"
-      // })
     },
     example: props => (
       <Link href="https://example.com" isOpenInNew={props.isOpenInNew}>

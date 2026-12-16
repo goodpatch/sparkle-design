@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { Icon } from "@/components/ui/icon";
 
 const checkboxItemVariants = cva(
-  // 表示寸法を維持しつつ、疑似要素で横24pxの操作領域を確保。en: Keep visuals, expand hit width to 24px.
+  // 表示寸法を維持しつつ、疑似要素で横24pxの操作領域を確保。
   [
     "relative before:absolute before:inset-y-0 before:left-1/2 before:w-6 before:-translate-x-1/2 before:content-[''] rounded-sm flex items-center justify-center cursor-pointer",
     "focus:outline-none",
@@ -40,8 +40,6 @@ const checkboxRootVariants = cva(
     "rounded-minimum border-2",
     // チェック中・中間状態は枠を消して背景色で塗るが、強制カラーモードでは背景色も消えて箱がなくなる。
     // このモードでは枠を残す（border-width は border-2 のまま）
-    // en: Checked / indeterminate drop the border and fill with a background, but forced-colors mode
-    // removes the background too, losing the box. Keep the border in that mode (width stays border-2)
     "forced-colors:border-solid!",
     "[.group:focus_&]:outline-hidden [.group:focus-visible_&]:ring-2 [.group:focus-visible_&]:ring-border-ring [.group:focus-visible_&]:ring-offset-2",
   ].join(" "),
@@ -202,7 +200,6 @@ function Checkbox({
   onCheckedChange,
   ...props
 }: CheckboxItemProps) {
-  // 内部状態の初期値を決定
   const initialChecked = React.useMemo(() => {
     if (controlledChecked !== undefined) return controlledChecked;
     if (indeterminate) return "indeterminate";
@@ -212,11 +209,9 @@ function Checkbox({
   const [internalChecked, setInternalChecked] =
     React.useState<CheckboxPrimitiveProps["checked"]>(initialChecked);
 
-  // 制御されているかどうかを判定
   const isControlled = controlledChecked !== undefined;
   const checked = isControlled ? controlledChecked : internalChecked;
 
-  // indeterminateプロパティが変更された場合の処理
   React.useEffect(() => {
     if (!isControlled && indeterminate) {
       setInternalChecked("indeterminate");
@@ -233,11 +228,9 @@ function Checkbox({
     [isControlled, onCheckedChange]
   );
 
-  // isDisabledとdisabledの組み合わせで無効状態を管理
   const isCheckboxDisabled = isDisabled || disabled;
 
   // id を省いても label の htmlFor がチェックボックスを指すよう、useId で既定の id を作る
-  // en: Fall back to a useId-generated id so the label's htmlFor still points at the checkbox when id is omitted
   const generatedId = React.useId();
   const checkboxId = id ?? generatedId;
 
@@ -277,8 +270,6 @@ function Checkbox({
               "flex items-center justify-center text-object-inverse",
               // 強制カラーモードでは、アイコンの文字の裏に地の色の板（backplate）が敷かれて箱の枠を隠す。
               // アイコンだけ色の上書きを止め、CanvasText（無効は GrayText）で描く
-              // en: Forced-colors mode puts a Canvas backplate behind the icon glyph, hiding the box border.
-              // Opt the icon out and paint it with CanvasText (GrayText when disabled)
               "forced-colors:forced-color-adjust-none",
               isCheckboxDisabled
                 ? "forced-colors:text-[GrayText]"

@@ -32,7 +32,6 @@ const badgeVariants = cva(
       },
     },
     compoundVariants: [
-      // isGappedのボーダー設定
       {
         isGapped: true,
         size: "2xs",
@@ -58,7 +57,6 @@ const badgeVariants = cva(
         size: "lg",
         class: "outline-border-inverse outline-4",
       },
-      // 数字がない場合はheightを指定
       {
         isNumberVisible: false,
         size: "md",
@@ -143,20 +141,15 @@ function Badge({
   role = "status",
   ...props
 }: BadgeProps) {
-  // sm以下のサイズの場合は、文字を非表示にする
-  // en: Hide text for sizes sm and below
   if (size === "sm" || size === "xs" || size === "2xs") {
     isNumberVisible = false;
   }
 
-  // childrenがない場合はisNumberVisibleがfalseの扱いにする
-  // en: Treat as isNumberVisible=false when children is absent
   if (!children) {
     isNumberVisible = false;
   }
 
   // 視覚的テキストが非表示の場合、aria-label が必要（WCAG 1.1.1）
-  // en: When visible text is hidden, aria-label is required (WCAG 1.1.1)
   if (process.env.NODE_ENV !== "production") {
     if (!isNumberVisible && !props["aria-label"] && !props["aria-labelledby"]) {
       console.warn(

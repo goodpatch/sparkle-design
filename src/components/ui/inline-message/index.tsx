@@ -9,12 +9,10 @@ import { Icon } from "@/components/ui/icon";
 import { IconButton } from "@/components/ui/icon-button";
 import { cn } from "@/lib/utils";
 
-// ステータスごとのスタイル定義
 const inlineMessageVariants = cva(
   [
     "relative w-[448px] max-w-full rounded-notice border p-3 flex gap-2 items-start",
     // 後から表示されたときだけ上から出る（data-appear）。閉じるときはすぐ消える
-    // en: Drops in from above only when shown later (data-appear). It disappears right away on close
     "data-[appear]:animate-motion-pop-in [--motion-pop-from-y:-1]",
   ].join(" "),
   {
@@ -33,7 +31,6 @@ const inlineMessageVariants = cva(
   }
 );
 
-// ステータスごとのアイコン名
 const statusIcons = {
   info: "info",
   warning: "warning",
@@ -41,7 +38,6 @@ const statusIcons = {
   success: "check_circle",
 };
 
-// ステータスごとの色クラス
 const statusColorClasses = {
   info: "text-object-info",
   warning: "text-object-warning",
@@ -49,8 +45,6 @@ const statusColorClasses = {
   success: "text-object-success",
 };
 
-// Context: 子コンポーネントが自分の存在を親に登録するための仕組み
-// en: Context for child components to register their presence with parent
 interface InlineMessageContextValue {
   titleId: string;
   descId: string;
@@ -131,17 +125,13 @@ function InlineMessage({
   ref,
   ...props
 }: InlineMessageProps) {
-  // 一意なIDを生成 / en: Generate unique IDs
   const baseId = React.useId();
   const titleId = `${baseId}-title`;
   const descId = `${baseId}-desc`;
 
-  // 子コンポーネントの登録状態 / en: Registration state of child components
   const [hasTitle, setHasTitle] = React.useState(false);
   const [hasDesc, setHasDesc] = React.useState(false);
 
-  // 子コンポーネントが自分を登録するコールバック
-  // en: Callbacks for child components to register themselves
   const registerTitle = React.useCallback(() => {
     setHasTitle(true);
     return () => setHasTitle(false);
@@ -152,7 +142,6 @@ function InlineMessage({
     return () => setHasDesc(false);
   }, []);
 
-  // Context値をメモ化 / en: Memoize context value
   const contextValue = React.useMemo<InlineMessageContextValue>(
     () => ({ titleId, descId, registerTitle, registerDesc }),
     [titleId, descId, registerTitle, registerDesc]
@@ -160,15 +149,11 @@ function InlineMessage({
 
   // ページを開いた時点で（SSR で）描かれていたものは動かさず、後から表示されたものだけ出現を再生する。
   // 最初に決めた値を保つので、hydration が終わっても途中から動き出さない
-  // en: Messages already on the page (server-rendered) stay still; only ones shown later play the entrance.
-  // The first value is kept, so nothing starts moving once hydration ends
   const isHydrating = useIsHydrating();
   const [appear] = React.useState(!isHydrating);
 
-  // ステータスに対応するアイコン情報の取得
   const statusIcon = status ? statusIcons[status] : statusIcons.info;
 
-  // ステータスに対応する色クラスの取得
   const colorClass = status
     ? statusColorClasses[status]
     : statusColorClasses.info;
@@ -184,7 +169,6 @@ function InlineMessage({
         className={cn(inlineMessageVariants({ status }), className)}
         {...props}
       >
-        {/* ステータスアイコン */}
         <span
           className="inline-flex p-1 items-center justify-center"
           aria-hidden="true"
@@ -197,10 +181,8 @@ function InlineMessage({
           />
         </span>
 
-        {/* メッセージ本文 */}
         <div className="flex flex-col flex-1 min-h-8">{children}</div>
 
-        {/* 閉じるボタン（表示条件あり） */}
         {isCloseTrigger && onClose && (
           <IconButton
             icon="close"
@@ -239,8 +221,6 @@ function InlineMessageTitle({
 }: React.ComponentProps<"span">) {
   const context = React.useContext(InlineMessageContext);
 
-  // マウント時に親へ登録、アンマウント時に解除
-  // en: Register on mount, unregister on unmount
   React.useEffect(() => {
     if (!context) return;
     return context.registerTitle();
@@ -280,8 +260,6 @@ function InlineMessageDescription({
 }: React.ComponentProps<"p">) {
   const context = React.useContext(InlineMessageContext);
 
-  // マウント時に親へ登録、アンマウント時に解除
-  // en: Register on mount, unregister on unmount
   React.useEffect(() => {
     if (!context) return;
     return context.registerDesc();

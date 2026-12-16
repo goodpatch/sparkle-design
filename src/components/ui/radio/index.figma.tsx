@@ -14,7 +14,6 @@ figma.connect(
   "https://www.figma.com/design/7alBZXZf65YgcII41TWT0r/Sparkle-Design?node-id=2752%3A17458",
   {
     props: {
-      // These props were automatically mapped based on your linked code:
       dir: figma.enum("direction", {
         vertical: "rtl",
       }),
@@ -22,17 +21,6 @@ figma.connect(
         horizontal: "horizontal",
         vertical: "vertical",
       }),
-      // No matching props could be found for these Figma properties:
-      // "units": figma.enum('units', {
-      //   "2": "2",
-      //   "3": "3",
-      //   "4": "4",
-      //   "5": "5",
-      //   "6": "6",
-      //   "7": "7",
-      //   "8": "8",
-      //   "9": "9"
-      // })
     },
     example: props => <Radio dir={props.dir} orientation={props.orientation} />,
   }
@@ -50,7 +38,6 @@ figma.connect(
   "https://www.figma.com/design/7alBZXZf65YgcII41TWT0r/Sparkle-Design?node-id=176%3A7906",
   {
     props: {
-      // These props were automatically mapped based on your linked code:
       size: figma.enum("size", {
         sm: "sm",
         md: "md",
@@ -66,12 +53,7 @@ figma.connect(
       }),
       checked: figma.boolean("isChecked"),
       value: figma.string("label"),
-      // No matching props could be found for these Figma properties:
-      // "isLabel": figma.boolean('isLabel'),
-      // "isFocused": figma.boolean('isFocused')
     },
-    // エラー状態は Radio（radiogroup）に指定する。aria-invalid がグループに付き、配下の項目もエラー配色になる
-    // en: Set the error state on Radio (the radiogroup): aria-invalid goes on the group and every item renders in the error style
     example: props => (
       <Radio isInvalid={props.isInvalid}>
         <RadioItem
