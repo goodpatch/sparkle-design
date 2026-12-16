@@ -1,5 +1,4 @@
 // コンポーネントのソースを読むので node 環境で動かす
-// en: Runs in the node environment because it reads the component sources.
 // @vitest-environment node
 import fs from "node:fs";
 import path from "node:path";
@@ -37,8 +36,6 @@ const componentSources = fs
 describe("hover transitions", () => {
   // 状態の変化に伴う色をまだ Tailwind 標準の時間で動かしているもの。モーショントークンへの
   // 置き換えで外していく
-  // en: Components still animating state-change colors with Tailwind's default timing.
-  // Remove each entry as it moves to the motion tokens.
   const STATE_CHANGE_PENDING = new Set(["switch"]);
 
   it("reads the component sources", () => {

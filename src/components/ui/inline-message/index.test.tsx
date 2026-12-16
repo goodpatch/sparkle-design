@@ -14,7 +14,6 @@ import {
   InlineMessageDescription,
 } from "./index";
 
-// InlineMessage コンポーネントの基本動作テスト / en: basic behavior tests
 describe("InlineMessage", () => {
   let testContainer: TestContainer;
 
@@ -84,13 +83,9 @@ describe("InlineMessage のモーション", () => {
   );
 
   it("後から表示されたものは、上から出る", () => {
-    // GIVEN: クライアントで表示したインラインメッセージ
-    // en: GIVEN an inline message shown on the client
     testContainer.render(message());
     const root = screen.getByRole("alert");
 
-    // THEN: 出現はモーショントークンで、上から出る
-    // en: THEN it enters with the motion tokens, dropping in from above
     expect(root).toHaveAttribute("data-appear");
     ["data-[appear]:animate-motion-pop-in", "[--motion-pop-from-y:-1]"].forEach(
       cls => expect(root.className).toContain(cls)
@@ -98,8 +93,6 @@ describe("InlineMessage のモーション", () => {
   });
 
   it("ページを開いた時点で（SSR で）描かれていたものは、hydration のあとも動かない", async () => {
-    // GIVEN: サーバーで描いた HTML
-    // en: GIVEN server-rendered HTML
     const html = renderToString(message());
     const container = document.createElement("div");
     container.innerHTML = html;
@@ -107,13 +100,9 @@ describe("InlineMessage のモーション", () => {
     const root = container.querySelector('[role="alert"]') as HTMLElement;
     expect(root).not.toHaveAttribute("data-appear");
 
-    // WHEN: クライアントで hydration する
-    // en: WHEN it is hydrated on the client
     const errors = vi.spyOn(console, "error").mockImplementation(() => {});
     const hydrated = await act(async () => hydrateRoot(container, message()));
 
-    // THEN: 出現は再生せず、hydration の不一致も起きない
-    // en: THEN the entrance does not play and there is no hydration mismatch
     expect(root).not.toHaveAttribute("data-appear");
     expect(errors).not.toHaveBeenCalled();
 
@@ -123,17 +112,11 @@ describe("InlineMessage のモーション", () => {
   });
 
   it("閉じるボタンを押すと、その時点で onClose を呼ぶ", () => {
-    // GIVEN: 閉じるボタンのあるインラインメッセージ
-    // en: GIVEN an inline message with a close button
     const onClose = vi.fn();
     testContainer.render(message(onClose));
 
-    // WHEN: 閉じるボタンを押す
-    // en: WHEN the close button is pressed
     fireEvent.click(screen.getByRole("button", { name: "閉じる" }));
 
-    // THEN: アニメーションを待たずに onClose を呼ぶ
-    // en: THEN onClose is called without waiting for an animation
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 });

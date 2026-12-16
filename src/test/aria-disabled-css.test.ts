@@ -1,7 +1,5 @@
 // このテストだけ node 環境で動かす。Tailwind のコンパイルにファイルシステムと
 // file スキームの import.meta.url が必要で、jsdom 環境では解決できないため
-// en: This file runs in the node environment: compiling Tailwind needs the filesystem and a
-// file-scheme import.meta.url, which the jsdom environment does not provide.
 // @vitest-environment node
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,8 +14,6 @@ const REPO_ROOT = path.resolve(
   ".."
 );
 
-// 検証したいユーティリティだけを候補として渡す（プロジェクト全体の走査は不要）
-// en: Feed only the utilities under test as candidates; scanning the whole project is unnecessary.
 const PROBE_CSS = `
 @import "tailwindcss" source(none);
 @import "./src/app/sparkle-design.css";
@@ -63,8 +59,6 @@ describe("aria-disabled utilities (compiled CSS)", () => {
 
   // Button は無効時も hover: / active: を出力し続けるため、詳細度が並ぶこの 2 つの
   // 勝敗は出力順だけで決まる。aria-disabled が後ろに来ることを固定する
-  // en: Button keeps emitting hover: / active: while disabled. Their specificity ties, so the
-  // winner is decided purely by output order — pin aria-disabled to come last.
   it("orders aria-disabled after hover / active / disabled", () => {
     const at = (utility: string) =>
       css.indexOf(`.${utility.replace(":", "\\:")}`);

@@ -23,7 +23,6 @@ describe("IconButton", () => {
   afterEach(() => {
     testContainer.cleanup();
     // console.warn の spy が後続テストに漏れないよう必ず復元する
-    // en: Always restore spies (e.g. console.warn) so they do not leak into later tests.
     vi.restoreAllMocks();
   });
 
@@ -50,15 +49,12 @@ describe("IconButton", () => {
       testContainer.render(<IconButton icon="plus" />);
       const button = testContainer.queryButton();
 
-      // Default: variant="solid", size="md", theme="primary"
       expect(StyleHelpers.hasClass(button, "w-10")).toBe(true);
       expect(StyleHelpers.hasClass(button, "h-10")).toBe(true);
       expect(
         StyleHelpers.hasClass(button, "bg-surface-primary-high-enabled")
       ).toBe(true);
       expect(StyleHelpers.hasClass(button, "text-object-inverse")).toBe(true);
-      // Figma 刷新で solid の枠線は削除された
-      // en: The border on solid was removed in the Figma refresh.
       expect(StyleHelpers.hasClass(button, "border")).toBe(false);
     });
 
@@ -179,7 +175,6 @@ describe("IconButton", () => {
         expect(
           StyleHelpers.hasClass(button, "text-object-primary-enabled")
         ).toBe(true);
-        // Ghost variant doesn't have background or border by default
         expect(
           StyleHelpers.hasClass(button, "bg-surface-primary-high-enabled")
         ).toBe(false);
@@ -252,13 +247,11 @@ describe("IconButton", () => {
       testContainer.render(<IconButton icon="plus" isLoading />);
       const container = testContainer.getContainer();
 
-      // Spinner should be present
       const spinner = container.querySelector(
         '[data-testid="spinner"], .animate-spin'
       );
       expect(spinner).toBeDefined();
 
-      // Icon should not be present
       const iconSpan = container.querySelector('span[aria-hidden="true"]');
       expect(iconSpan?.textContent).not.toBe("plus");
     });
@@ -327,8 +320,6 @@ describe("IconButton", () => {
       expect(
         StyleHelpers.hasClass(button, "disabled:text-object-inverse")
       ).toBe(true);
-      // Figma 刷新で solid の枠線が消えたため disabled:border-none も不要になった
-      // en: disabled:border-none is no longer needed because the solid border is gone.
       expect(StyleHelpers.hasClass(button, "border")).toBe(false);
     });
 
@@ -381,8 +372,6 @@ describe("IconButton", () => {
       expect(handleClick).not.toHaveBeenCalled();
     });
 
-    // native の disabled でも無効状態のスタイルが当たること（goodpatch/sparkle-design#305）
-    // en: The native `disabled` prop must also apply the disabled styles (#305).
     it("applies disabled styling with the native disabled prop", () => {
       testContainer.render(
         <IconButton variant="solid" theme="primary" icon="plus" disabled />
@@ -418,10 +407,6 @@ describe("IconButton", () => {
       ).toBe(true);
     });
 
-    // 無効状態では有効時の hover / active クラスを出力しないこと（goodpatch/sparkle-design#305 のコメント）
-    // isDisabled と native disabled の双方を確認する
-    // en: Disabled buttons must not emit the enabled hover / active classes (#305 comment),
-    // for both `isDisabled` and the native `disabled` prop.
     it.each([
       [
         "primary",
@@ -487,8 +472,6 @@ describe("IconButton", () => {
     );
     // disabled: を足したのに aria-disabled: を足し忘れると asChild で配色が欠ける。
     // 逆に aria-disabled: だけ書くと native button で配色が欠けるので、両方向を確認する
-    // en: A `disabled:` without its `aria-disabled:` pair breaks the asChild case, and the reverse
-    // breaks the native button case — so check both directions (#311).
     it.each(
       (["solid", "outline", "ghost"] as const).flatMap(variant =>
         (["primary", "neutral", "negative"] as const).map(
@@ -517,7 +500,6 @@ describe("IconButton", () => {
         const disabledUtilities = suffixesOf("disabled:");
 
         // 配色クラスが 1 つも無ければテストが空振りしているので、まず下限を確認する
-        // en: Guard against a vacuous run: there must be real color utilities to compare.
         expect(disabledUtilities.length).toBeGreaterThanOrEqual(2);
         expect(suffixesOf("aria-disabled:")).toEqual(disabledUtilities);
       }
@@ -564,8 +546,6 @@ describe("IconButton", () => {
   });
 
   describe("AsChild Functionality", () => {
-    // asChild で差し込んだ要素がレンダリングされること（goodpatch/sparkle-design#304）
-    // en: The slotted element must actually be rendered (#304).
     it("renders the slotted element instead of a button", () => {
       testContainer.render(
         <IconButton asChild icon="open_in_new" aria-label="開く">
@@ -624,9 +604,6 @@ describe("IconButton", () => {
       ).toBe(true);
     });
 
-    // <a> に button 専用の属性を渡さないこと（利用者が type を明示した場合も含む）
-    // en: Button-only attributes must not be forwarded to elements like <a>,
-    // including when the caller passes `type` explicitly.
     it("does not forward button-only attributes to the slotted element", () => {
       testContainer.render(
         <IconButton asChild icon="open_in_new" aria-label="開く" type="submit">
@@ -650,8 +627,6 @@ describe("IconButton", () => {
       expect(link.getAttribute("aria-disabled")).toBe("true");
     });
 
-    // 差し込み先が button の場合は、その要素自身の type を尊重する
-    // en: When the slotted element is a button, its own `type` is preserved.
     it("keeps the slotted button's own type", () => {
       testContainer.render(
         <IconButton asChild icon="send" aria-label="送信">
@@ -664,7 +639,6 @@ describe("IconButton", () => {
     });
 
     // 差し込み先が type 未指定の button なら、暗黙の submit を避けるため type="button" を補う
-    // en: A slotted button without an explicit type gets type="button" to avoid implicit submit.
     it("defaults the slotted button's type to button", () => {
       testContainer.render(
         <IconButton asChild icon="send" aria-label="送信">
@@ -676,8 +650,6 @@ describe("IconButton", () => {
       expect(button.getAttribute("type")).toBe("button");
     });
 
-    // 差し込み先が native の button なら、native の disabled と無効スタイルがそのまま効く
-    // en: A slotted native button receives the real `disabled` attribute and the disabled styles.
     it("forwards the native disabled state to a slotted button", () => {
       testContainer.render(
         <IconButton asChild icon="send" aria-label="送信" isDisabled>
@@ -708,8 +680,6 @@ describe("IconButton", () => {
       expect(link.textContent).not.toContain("open_in_new");
     });
 
-    // button 以外を差し込んだ無効時は、aria-disabled と aria-disabled: 由来の配色で表現する
-    // en: For a disabled non-button slot, the state is expressed via aria-disabled and its utilities.
     it("marks aria-disabled and applies the aria-disabled styles when the slotted element is disabled", () => {
       testContainer.render(
         <IconButton asChild icon="open_in_new" aria-label="開く" isDisabled>
@@ -731,10 +701,7 @@ describe("IconButton", () => {
       ).toBe(true);
     });
 
-    // 無効時は IconButton 側のハンドラだけでなく、差し込んだ要素自身のハンドラも抑止する。
     // Radix Slot は子のハンドラを先に呼ぶため、capture フェーズで止める必要がある
-    // en: When disabled, both the IconButton handler and the slotted element's own handler must be
-    // blocked. Radix Slot calls the child's handler first, so the guard runs in the capture phase.
     it("does not trigger click events when the slotted element is disabled", () => {
       const handleClick = vi.fn();
       const slottedClick = vi.fn();
@@ -753,7 +720,6 @@ describe("IconButton", () => {
       const link = testContainer.querySelector<HTMLAnchorElement>("a");
 
       // cancelable: true で dispatch し、戻り値で preventDefault による遷移抑止まで検証する
-      // en: Dispatch as cancelable and use the return value to verify preventDefault was applied.
       const notCanceled = EventHelpers.click(link, { cancelable: true });
 
       expect(handleClick).not.toHaveBeenCalled();
@@ -786,7 +752,6 @@ describe("IconButton", () => {
     });
 
     // 有効時はハンドラが素通しされること（ガードが常に握り潰す実装への退行を防ぐ）
-    // en: Handlers must pass through while enabled (guards against a regression that always blocks).
     it("passes click and keydown through when the slotted element is enabled", () => {
       const handleClick = vi.fn();
       const handleKeyDown = vi.fn();
@@ -805,7 +770,6 @@ describe("IconButton", () => {
             aria-label="開く"
             onClick={event => {
               // jsdom の未実装ナビゲーションを避けるため、差し込み側で既定動作を止める
-              // en: Cancel the default action here so jsdom's unimplemented navigation is not hit.
               event.preventDefault();
               slottedClick();
             }}
@@ -849,8 +813,6 @@ describe("IconButton", () => {
       }
     );
 
-    // 利用者が aria-disabled を直接渡した場合、見た目と挙動が食い違わないこと
-    // en: A caller-provided aria-disabled must not leave the look and the behavior out of sync.
     it("blocks activation when the caller sets aria-disabled directly", () => {
       const handleClick = vi.fn();
 
@@ -877,7 +839,6 @@ describe("IconButton", () => {
     });
 
     // Slot は子のハンドラを先に呼ぶため、capture 同士でも子が先になる
-    // en: Slot calls the child's handler first, even capture-to-capture.
     it("suppresses the slotted element's own capture handlers when disabled", () => {
       const slottedClickCapture = vi.fn();
       const slottedKeyDownCapture = vi.fn();
@@ -902,7 +863,6 @@ describe("IconButton", () => {
     });
 
     // 対象の props を網羅して検証する（1 つ落とし忘れても検知できるようにするため）
-    // en: Cover every targeted prop so that dropping one from the list is caught.
     const BUTTON_ONLY_PROPS = {
       type: "submit",
       form: "my-form",
@@ -929,8 +889,6 @@ describe("IconButton", () => {
       "popovertargetaction",
     ] as const;
 
-    // 対象の props を網羅して検証する（goodpatch/sparkle-design#315）
-    // en: Cover every targeted prop (#315).
     it("drops every button-only prop on a non-button slotted element", () => {
       const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
 
@@ -1014,7 +972,6 @@ describe("IconButton", () => {
 
   describe("Development Warnings", () => {
     // Button と同じく WCAG 2.5.2 の観点で pointer down 系を非推奨にしている
-    // en: Pointer-down handlers are deprecated for WCAG 2.5.2, matching Button.
     it("warns when a pointer-down handler is used", () => {
       const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
 
@@ -1028,7 +985,6 @@ describe("IconButton", () => {
     });
 
     // asChild に単一要素以外を渡すと Slot が何も描画しないため、無音の故障になりやすい
-    // en: asChild with anything but a single element renders nothing — a silent failure.
     it("warns and renders nothing when asChild has no element child", () => {
       const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
 
@@ -1058,7 +1014,6 @@ describe("IconButton", () => {
     });
 
     // asChild では差し込んだ要素側にアクセシブルネームが必要（アイコンは aria-hidden のため）
-    // en: With asChild the slotted element needs an accessible name (the icon is aria-hidden).
     it("warns when neither the button nor the slotted element has an accessible name", () => {
       const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
 
@@ -1154,13 +1109,11 @@ describe("IconButton", () => {
       testContainer.render(<IconButton icon="plus" isLoading />);
       const container = testContainer.getContainer();
 
-      // Should show spinner instead of icon
       const spinner = container.querySelector(
         '[data-testid="spinner"], .animate-spin'
       );
       expect(spinner).toBeDefined();
 
-      // Icon should not be the original icon
       const iconSpan = container.querySelector('span[aria-hidden="true"]');
       expect(iconSpan?.textContent).not.toBe("plus");
     });
@@ -1195,11 +1148,9 @@ describe("IconButton（強制カラーモード）", () => {
   });
 
   it("solid は強制カラーモードで枠を描き、ghost と見分けられる", () => {
-    // Given / When: IconButton を描画する
     container.render(<IconButton icon="plus" />);
     const element = container.querySelector("button") as HTMLElement;
 
-    // Then: 強制カラーモードだけで効くクラスを持つ
     expect(element.className.split(/\s+/)).toEqual(
       expect.arrayContaining(["forced-colors:border"])
     );

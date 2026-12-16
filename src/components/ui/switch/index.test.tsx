@@ -204,7 +204,6 @@ describe("Switch", () => {
         '[data-slot="switch-thumb"]'
       );
 
-      // disabled styling should be applied to thumb
       expect(thumbElement.className).toContain(
         "data-[state=unchecked]:bg-surface-neutral-low-disabled"
       );
@@ -216,7 +215,6 @@ describe("Switch", () => {
         '[data-slot="switch-thumb"]'
       );
 
-      // disabled styling should be applied to thumb
       expect(thumbElement.className).toContain(
         "data-[state=checked]:bg-surface-primary-low-disabled"
       );
@@ -298,12 +296,10 @@ describe("Switch", () => {
       testContainer.render(<Switch onCheckedChange={handleChange} />);
       const switchElement = testContainer.querySelector('[data-slot="switch"]');
 
-      // Rapidly click multiple times
       EventHelpers.click(switchElement);
       EventHelpers.click(switchElement);
       EventHelpers.click(switchElement);
 
-      // Should call handler for each click
       expect(handleChange).toHaveBeenCalledTimes(3);
     });
 
@@ -329,12 +325,10 @@ describe("Switch", () => {
     });
 
     it("handles size prop changes correctly", () => {
-      // Test switching from one size to another
       testContainer.render(<Switch size="sm" />);
       let switchElement = testContainer.querySelector('[data-slot="switch"]');
       expect(StyleHelpers.hasClass(switchElement, "h-4")).toBe(true);
 
-      // Re-render with different size
       testContainer.render(<Switch size="lg" />);
       switchElement = testContainer.querySelector('[data-slot="switch"]');
       expect(StyleHelpers.hasClass(switchElement, "h-8")).toBe(true);
@@ -343,7 +337,6 @@ describe("Switch", () => {
 
   describe("Figma token mapping", () => {
     // Figma: Switch 1075:22224（2026-10-01 取得）。トラックに枠線の bind は無く padding/2
-    // en: Figma Switch 1075:22224 (retrieved 2026-10-01): no border bind on the track, padding/2
     let testContainer: TestContainer;
     beforeEach(() => {
       testContainer = new TestContainer();
@@ -401,14 +394,10 @@ describe("Switch", () => {
     });
 
     it("つまみとトラックの色は、Small のトークンで同じタイミングで動く", () => {
-      // GIVEN: Switch
-      // en: GIVEN a switch
       testContainer.render(<Switch />);
       const track = testContainer.querySelector('[data-slot="switch"]');
       const thumb = testContainer.querySelector('[data-slot="switch-thumb"]');
 
-      // THEN: つまみは状態変化のスプリングで移動する
-      // en: THEN the thumb moves with the state-change spring
       [
         "transition-[translate]",
         "duration-(--motion-settle-duration-small)",
@@ -416,8 +405,6 @@ describe("Switch", () => {
         "delay-(--motion-latency)",
       ].forEach(cls => expect(thumb.className).toContain(cls));
 
-      // THEN: トラックの色はつまみと同じ遅れで変わる
-      // en: THEN the track color changes with the same delay as the thumb
       [
         "transition-[background-color]",
         "duration-(--motion-color-duration-small)",
@@ -427,20 +414,14 @@ describe("Switch", () => {
     });
 
     it("ホバーの色は ::after の層で即時に切り替え、トラック自体は hover で色を変えない", () => {
-      // GIVEN: Switch
-      // en: GIVEN a switch
       testContainer.render(<Switch />);
       const track = testContainer.querySelector('[data-slot="switch"]');
       const classes: string[] = track.className.split(/\s+/);
 
-      // THEN: ホバーは ::after の表示（opacity）を切り替えるだけで、opacity は動かさない
-      // en: THEN hover only toggles the ::after layer's opacity, which is not transitioned
       expect(classes).toContain("hover:after:opacity-100");
       expect(classes.some(c => /^after:transition-.*opacity/.test(c))).toBe(
         false
       );
-      // THEN: トラックの背景色に hover の指定が無い（あるとトランジションで動いてしまう）
-      // en: THEN the track background has no hover variant (it would be transitioned)
       expect(classes.some(c => /(^|:)hover:bg-/.test(c))).toBe(false);
       expect(track.className).not.toMatch(/\btransition-(colors|all)\b/);
     });
@@ -474,10 +455,8 @@ describe("Switch（強制カラーモード）", () => {
   };
 
   it("トラックの色の上書きを止め、オンを Highlight の塗り・オフを枠だけで描く", () => {
-    // Given / When: 有効なスイッチ
     const { trackClasses } = renderSwitch();
 
-    // Then: 背景色が消されてもオン・オフが見分けられる
     expect(trackClasses).toEqual(
       expect.arrayContaining([
         "forced-colors:forced-color-adjust-none",
@@ -490,10 +469,8 @@ describe("Switch（強制カラーモード）", () => {
   });
 
   it("つまみをシステムカラーで塗り、オフは CanvasText・オンは HighlightText にする", () => {
-    // Given / When: 有効なスイッチ
     const { thumbClasses } = renderSwitch();
 
-    // Then: 背景色が消されてもつまみの位置が見える
     expect(thumbClasses).toEqual(
       expect.arrayContaining([
         "forced-colors:bg-[CanvasText]!",
@@ -503,10 +480,8 @@ describe("Switch（強制カラーモード）", () => {
   });
 
   it("無効のときはトラックの枠とつまみを GrayText にする", () => {
-    // Given / When: 無効なスイッチ
     const { trackClasses, thumbClasses } = renderSwitch({ disabled: true });
 
-    // Then: 無効であることが強制カラーでも伝わる
     expect(trackClasses).toEqual(
       expect.arrayContaining([
         "forced-colors:disabled:border-[GrayText]",
@@ -522,7 +497,6 @@ describe("Switch（強制カラーモード）", () => {
   });
 
   it("TooltipTrigger の asChild で包んでも checked の data-state が残る", () => {
-    // Given: Tooltip のトリガーにした Switch（Slot が data-state="closed" を渡してくる）
     testContainer.render(
       <Tooltip>
         <TooltipTrigger asChild>
@@ -531,7 +505,6 @@ describe("Switch（強制カラーモード）", () => {
         <TooltipContent>通知を受け取る</TooltipContent>
       </Tooltip>
     );
-    // Then: Switch 自身の状態が保たれる
     const element = testContainer
       .getContainer()
       .querySelector('[role="switch"]') as HTMLElement;

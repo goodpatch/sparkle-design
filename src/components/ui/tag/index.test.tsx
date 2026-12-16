@@ -10,8 +10,6 @@ import { Tag } from "./index";
 
 let testContainer: TestContainer;
 
-// ヘルパー: data-testidでラッパー要素を取得
-// en: Helper: get wrapper element by data-testid
 const renderTag = (props: React.ComponentProps<typeof Tag>) => {
   const testId = `tag-${Math.random().toString(36).slice(2)}`;
   testContainer.render(<Tag data-testid={testId} {...props} />);
@@ -50,28 +48,21 @@ describe("Tag", () => {
 
   describe("Basic Rendering", () => {
     it("renders with default props", () => {
-      // Given: デフォルトプロパティでTagをレンダリング
       const tag = renderTag({ children: "Sample Tag" });
 
-      // When/Then: 正常に描画され、基本クラスが適用される
       expect(tag).toBeInTheDocument();
       expect(tag).toHaveClass("inline-flex", "items-center", "justify-center");
     });
 
     it("renders with custom content", () => {
-      // Given: カスタムコンテンツでTagをレンダリング
       renderTag({ children: "Custom Content" });
 
-      // When: テキストを確認
-      // Then: カスタムコンテンツが表示される
       expect(screen.getByText("Custom Content")).toBeInTheDocument();
     });
 
     it("applies custom className", () => {
-      // Given: カスタムクラス付きのTag
       const tag = renderTag({ children: "Test", className: "custom-class" });
 
-      // Then: カスタムクラスが適用される
       expect(tag).toHaveClass("custom-class");
     });
   });
@@ -88,10 +79,8 @@ describe("Tag", () => {
 
     variants.forEach(({ variant, expected }) => {
       it(`applies ${variant} variant styles`, () => {
-        // Given: 指定されたvariantのTag
         const tag = renderTag({ variant, children: "Test Tag" });
 
-        // Then: 対応するスタイルが適用される
         expect(tag).toHaveClass(expected);
       });
     });
@@ -106,10 +95,8 @@ describe("Tag", () => {
 
     sizes.forEach(({ size, expected }) => {
       it(`applies ${size} size styles`, () => {
-        // Given: 指定されたsizeのTag
         const tag = renderTag({ size, children: "Test Tag" });
 
-        // Then: 対応するサイズスタイルが適用される
         expect(tag).toHaveClass(expected);
       });
     });
@@ -126,10 +113,8 @@ describe("Tag", () => {
 
     statuses.forEach(({ status, expected }) => {
       it(`applies ${status} status styles`, () => {
-        // Given: 指定されたstatusのTag
         const tag = renderTag({ status, children: "Test Tag" });
 
-        // Then: 対応するステータススタイルが適用される
         expect(tag.className).toContain(expected);
       });
     });
@@ -137,7 +122,6 @@ describe("Tag", () => {
 
   describe("Combined Props", () => {
     it("applies multiple props correctly", () => {
-      // Given: 複数のプロパティを持つTag
       const tag = renderTag({
         variant: "outline",
         size: "lg",
@@ -146,7 +130,6 @@ describe("Tag", () => {
         children: "Combined Props",
       });
 
-      // Then: すべてのプロパティが適用される
       expect(tag).toHaveClass("border", "min-w-14", "custom");
       expect(tag.className).toContain("border-border-info");
     });
@@ -154,14 +137,12 @@ describe("Tag", () => {
 
   describe("Accessibility", () => {
     it("supports ARIA attributes", () => {
-      // Given: ARIA属性付きのTag
       const tag = renderTag({
         "aria-label": "Information tag",
         role: "status",
         children: "Info",
       });
 
-      // Then: ARIA属性が適用される
       expect(tag).toHaveAttribute("aria-label", "Information tag");
       expect(tag).toHaveAttribute("role", "status");
     });
@@ -169,23 +150,18 @@ describe("Tag", () => {
 
   describe("Edge Cases", () => {
     it("handles empty content", () => {
-      // Given: 空のコンテンツでTagをレンダリング
       const tag = renderTag({ children: "" });
 
-      // Then: 正常に描画される
       expect(tag).toBeInTheDocument();
     });
 
     it("handles numeric content", () => {
-      // Given: 数値コンテンツでTagをレンダリング
       renderTag({ children: 42 });
 
-      // Then: 数値が正しく表示される
       expect(screen.getByText("42")).toBeInTheDocument();
     });
 
     it("handles React node content", () => {
-      // Given: React要素を含むTag
       renderTag({
         children: (
           <>
@@ -194,18 +170,15 @@ describe("Tag", () => {
         ),
       });
 
-      // Then: React要素が正しく表示される
       expect(screen.getByText("Complex")).toBeInTheDocument();
       expect(screen.getByText("Content")).toBeInTheDocument();
     });
 
     it("applies truncate styles for text overflow", () => {
-      // Given: 長いテキストを含むTag
       const tag = renderTag({
         children: "This is a very long tag text that should show ellipsis",
       });
 
-      // Then: 内部のspan要素にtruncateクラスが適用される
       const span = tag.querySelector("span");
       expect(span).toHaveClass("truncate");
     });
@@ -225,7 +198,6 @@ describe("Tag（強制カラーモード）", () => {
   });
 
   it("solid は強制カラーモードで枠を描き、subtle と見分けられる", () => {
-    // Given / When: Tag を描画する
     container.render(
       <Tag data-testid="fc-tag" variant="solid">
         完了
@@ -235,7 +207,6 @@ describe("Tag（強制カラーモード）", () => {
       '[data-testid="fc-tag"]'
     ) as HTMLElement;
 
-    // Then: 強制カラーモードだけで効くクラスを持つ
     expect(element.className.split(/\s+/)).toEqual(
       expect.arrayContaining(["forced-colors:border"])
     );

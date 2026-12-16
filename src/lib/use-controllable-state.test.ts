@@ -54,11 +54,6 @@ describe("useControllableState", () => {
       // onChange を呼ぶ実装だと、StrictMode（dev）が updater を2回評価する
       // ことで onChange が重複発火しうる。ref で外側に解決することで
       // updater 自体が不要になり、この問題が起きないことを確認する。
-      // en: If resolving a functional updater happened inside setState's
-      // updater and onChange were called there, StrictMode's double-invoke
-      // of updaters (dev-only) could fire onChange twice. Resolving via a
-      // ref outside the updater removes the updater dependency entirely, so
-      // this can no longer happen.
       const onChange = vi.fn();
       const { result } = renderHook(
         () => useControllableState({ defaultProp: 0, onChange }),
@@ -99,7 +94,6 @@ describe("useControllableState", () => {
 
       expect(onChange).toHaveBeenCalledTimes(1);
       expect(onChange).toHaveBeenCalledWith(6);
-      // controlled なので呼び出し側が prop を更新するまで value 自体は変わらない
       expect(result.current[0]).toBe(5);
     });
   });
