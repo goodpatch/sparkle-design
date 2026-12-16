@@ -11,7 +11,7 @@ This is a React component library built with Next.js, TypeScript, TailwindCSS, a
 ## Key Rules
 1. Follow t_wada's testing best practices
 2. Use shared test helpers (TestContainer, EventHelpers, etc.)
-3. Write comments in Japanese first, then English with `en:` prefix
+3. Keep comments minimal: public JSDoc in Japanese then English (`en:`), inline comments only for non-obvious reasons (Japanese)
 4. Use CVA for component variants
 5. Run `pnpm lint && pnpm format` before commits
 

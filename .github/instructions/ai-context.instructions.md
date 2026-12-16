@@ -49,7 +49,7 @@ scripts/                    # Build and setup tools
 - **`sparkle.config.json`**: Design token settings
 
 ## Coding Standards
-- **Comments**: Japanese first, then English with `en:` prefix
+- **Comments**: Minimal. Public JSDoc in Japanese then English (`en:`); inline comments only for non-obvious reasons, in Japanese
 - **Commits**: Japanese with emoji prefix (see `.github/copilot-commit-message-instructions.md`)
 - **Components**: Follow shadcn/ui patterns with CVA variants
 - **Testing**: Comprehensive coverage following t_wada's best practices

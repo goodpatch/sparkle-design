@@ -149,5 +149,6 @@ npx sparkle-design-cli check src --format json
 
 ## Comment Style
 
-- Japanese first, followed by English with `en:` prefix
+- Keep comments minimal. Public JSDoc (props and components) is written in Japanese, followed by English with `en:` prefix
+- Inline comments only explain what would break if someone "simplified" the code, in Japanese. No comments in tests
 - See `docs/ai-instructions/comment-style.md` for details
