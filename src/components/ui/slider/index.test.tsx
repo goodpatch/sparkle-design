@@ -73,7 +73,6 @@ describe("Slider", () => {
     testContainer.cleanup();
   });
 
-  // ヘルパー関数: 値インディケーターを取得
   const getValueIndicator = (
     container: HTMLElement
   ): HTMLSpanElement | null => {
@@ -81,12 +80,10 @@ describe("Slider", () => {
     return (spans[spans.length - 1] as HTMLSpanElement) || null;
   };
 
-  // ヘルパー関数: スライダーのthumbを取得
   const getSliderThumb = (container: HTMLElement): HTMLSpanElement | null => {
     return container.querySelector('[role="slider"]') as HTMLSpanElement;
   };
 
-  // ヘルパー関数: スライダーのrootを取得
   const getSliderRoot = (container: HTMLElement): HTMLSpanElement | null => {
     return container.querySelector(
       '[data-orientation="horizontal"]'
@@ -200,14 +197,11 @@ describe("Slider", () => {
       const sliderThumb = getSliderThumb(container);
       let valueIndicator = getValueIndicator(container);
 
-      // 初期値の確認
       expect(valueIndicator).toHaveTextContent("25");
 
       if (sliderThumb) {
-        // 値を変更
         EventHelpers.keyDown(sliderThumb, "ArrowRight");
 
-        // 値インディケーターが更新されることを確認（再取得）
         valueIndicator = getValueIndicator(testContainer.getContainer());
         expect(valueIndicator).not.toHaveTextContent("25");
       }
@@ -228,14 +222,11 @@ describe("Slider", () => {
       const sliderThumb = getSliderThumb(testContainer.getContainer());
 
       if (sliderThumb) {
-        // 実際のステップ値を考慮: 50 + 1 = 51, 50 - 1 = 49
         EventHelpers.keyDown(sliderThumb, "ArrowRight");
         expect(handleValueChange).toHaveBeenCalledWith([51]);
 
-        // Reset mock
         handleValueChange.mockClear();
 
-        // Test arrow left decreases value (50 → 49では無く、現在の値から-1)
         EventHelpers.keyDown(sliderThumb, "ArrowLeft");
         expect(handleValueChange).toHaveBeenCalled();
       }
@@ -255,14 +246,11 @@ describe("Slider", () => {
       const sliderThumb = getSliderThumb(testContainer.getContainer());
 
       if (sliderThumb) {
-        // Test Home key sets to minimum
         EventHelpers.keyDown(sliderThumb, "Home");
         expect(handleValueChange).toHaveBeenCalledWith([0]);
 
-        // Reset mock
         handleValueChange.mockClear();
 
-        // Test End key sets to maximum
         EventHelpers.keyDown(sliderThumb, "End");
         expect(handleValueChange).toHaveBeenCalledWith([100]);
       }
@@ -306,7 +294,6 @@ describe("Slider", () => {
 
       // aria-disabled はロールを持たないルートには付けず、role="slider" のつまみにだけ付ける（ARIA 1.2）
       expect(sliderRoot).not.toHaveAttribute("aria-disabled");
-      // role="slider" のつまみにも無効状態を伝える
       expect(sliderThumb).toHaveAttribute("aria-disabled", "true");
 
       if (sliderRoot) {
@@ -329,7 +316,6 @@ describe("Slider", () => {
 
       // aria-disabled はロールを持たないルートには付けず、role="slider" のつまみにだけ付ける（ARIA 1.2）
       expect(sliderRoot).not.toHaveAttribute("aria-disabled");
-      // role="slider" のつまみにも無効状態を伝える
       expect(sliderThumb).toHaveAttribute("aria-disabled", "true");
     });
 
@@ -355,7 +341,6 @@ describe("Slider", () => {
       testContainer.render(<Slider isDisabled defaultValue={[50]} />);
 
       const container = testContainer.getContainer();
-      // 実際のDOM構造に基づいてセレクタを修正
       const track = container.querySelector("span.relative.w-full.grow");
       const range = container.querySelector("span.absolute.h-full");
       const thumb = getSliderThumb(container);
@@ -620,7 +605,6 @@ describe("Slider", () => {
 
       const sliderThumb = getSliderThumb(testContainer.getContainer());
 
-      // Should not throw when onValueChange is not provided
       expect(() => {
         if (sliderThumb) {
           EventHelpers.keyDown(sliderThumb, "ArrowRight");
@@ -643,7 +627,6 @@ describe("Slider", () => {
         expect(StyleHelpers.hasClass(sliderRoot, "relative")).toBe(true);
         expect(StyleHelpers.hasClass(sliderRoot, "flex")).toBe(true);
       }
-      // 有効な状態でのスタイリングを確認
       if (track) {
         expect(StyleHelpers.hasClass(track, "bg-surface-base-200")).toBe(true);
       }
@@ -726,7 +709,6 @@ describe("Slider", () => {
 
 describe("Slider Figma token mapping", () => {
   // Figma: Slider 15094:965 / Parts/Thumb 14468:118（2026-10-01 取得）
-  // en: Figma Slider 15094:965 / Parts/Thumb 14468:118 (retrieved 2026-10-01)
   let testContainer: TestContainer;
   beforeEach(() => {
     testContainer = new TestContainer();
@@ -806,38 +788,29 @@ describe("Slider（強制カラーモード）", () => {
   });
 
   it("トラックに強制カラーモードだけのアウトラインを付け、トラックの形が見える", () => {
-    // Given: 既定のスライダー
     testContainer.render(<Slider defaultValue={[40]} />);
 
-    // When: トラックを取得する
     const { track } = parts();
 
-    // Then: 寸法を変えないアウトラインで外形を出す
     const classes = track.className.split(/\s+/);
     expect(classes).toContain("forced-colors:outline-1");
   });
 
   it("塗りの範囲をシステムカラー Highlight で塗る", () => {
-    // Given: 既定のスライダー
     testContainer.render(<Slider defaultValue={[40]} />);
 
-    // When: 塗りの範囲を取得する
     const { range } = parts();
 
-    // Then: 色の上書きを止めて Highlight で塗る
     const classes = range.className.split(/\s+/);
     expect(classes).toContain("forced-colors:forced-color-adjust-none");
     expect(classes).toContain("forced-colors:bg-[Highlight]");
   });
 
   it("無効なときは塗りの範囲を GrayText で塗る", () => {
-    // Given: 無効なスライダー
     testContainer.render(<Slider defaultValue={[40]} isDisabled />);
 
-    // When: 塗りの範囲を取得する
     const { range } = parts();
 
-    // Then: Highlight ではなく GrayText で塗る
     const classes = range.className.split(/\s+/);
     expect(classes).toContain("forced-colors:bg-[GrayText]");
     expect(classes).not.toContain("forced-colors:bg-[Highlight]");

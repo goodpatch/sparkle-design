@@ -40,15 +40,12 @@ describe("Skeleton", () => {
 
       expect(skeleton).toBeInTheDocument();
 
-      // アニメーションクラスの確認
       expect(StyleHelpers.hasClass(skeleton!, "animate-pulse")).toBe(true);
 
-      // 背景色クラスの確認
       expect(StyleHelpers.hasClass(skeleton!, "bg-surface-base-200")).toBe(
         true
       );
 
-      // border-radiusクラスの確認
       expect(StyleHelpers.hasClass(skeleton!, "rounded-notice")).toBe(true);
     });
   });
@@ -60,14 +57,12 @@ describe("Skeleton", () => {
 
       expect(skeleton).toBeInTheDocument();
 
-      // デフォルトクラスの確認
       expect(StyleHelpers.hasClass(skeleton!, "animate-pulse")).toBe(true);
       expect(StyleHelpers.hasClass(skeleton!, "bg-surface-base-200")).toBe(
         true
       );
       expect(StyleHelpers.hasClass(skeleton!, "rounded-notice")).toBe(true);
 
-      // カスタムクラスの確認
       expect(StyleHelpers.hasClass(skeleton!, "h-4")).toBe(true);
       expect(StyleHelpers.hasClass(skeleton!, "w-[250px]")).toBe(true);
     });
@@ -263,7 +258,6 @@ describe("Skeleton（強制カラーモード）", () => {
   });
 
   it("強制カラーモードでは GrayText で塗り、読み込み中の形が消えない", () => {
-    // Given / When: Skeleton を描画する
     container.render(
       <Skeleton data-testid="fc-skeleton" className="h-4 w-40" />
     );
@@ -271,7 +265,6 @@ describe("Skeleton（強制カラーモード）", () => {
       '[data-testid="fc-skeleton"]'
     ) as HTMLElement;
 
-    // Then: 強制カラーモードだけで効くクラスを持つ
     expect(element.className.split(/\s+/)).toEqual(
       expect.arrayContaining([
         "forced-colors:forced-color-adjust-none",

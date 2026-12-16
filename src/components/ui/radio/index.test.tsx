@@ -71,7 +71,6 @@ afterEach(() => {
 describe("Radio", () => {
   describe("Basic Rendering", () => {
     it("renders radio group with items", () => {
-      // Given: RadioコンポーネントがRadioItemと共に描画される
       testContainer.render(
         <Radio>
           <RadioItem value="option1" id="radio1" label="オプション1" />
@@ -79,28 +78,23 @@ describe("Radio", () => {
         </Radio>
       );
 
-      // When: 描画を確認
       const radio1 = testContainer.querySelector("#radio1");
       const radio2 = testContainer.querySelector("#radio2");
 
-      // Then: 両方のラジオボタンが描画されている
       expect(radio1).toBeDefined();
       expect(radio2).toBeDefined();
     });
 
     it("renders with default medium size", () => {
-      // Given: デフォルトサイズのRadioItemが描画される
       testContainer.render(
         <Radio>
           <RadioItem value="option1" id="radio1" label="オプション1" />
         </Radio>
       );
 
-      // When: ラジオボタンの外側（Item）と内側（Indicator）を取得
       const radioItem = testContainer.querySelector("#radio1");
       const indicator = radioItem.querySelector('div[class*="h-[18px]"]');
 
-      // Then: 外側はh-10（mediumサイズ）、内側は18px（indicatorサイズ）が適用されている
       expect(StyleHelpers.hasClass(radioItem, "h-10")).toBe(true);
       expect(StyleHelpers.hasClass(radioItem, "w-[18px]")).toBe(true);
       expect(indicator).toBeTruthy();
@@ -109,36 +103,30 @@ describe("Radio", () => {
 
   describe("Size Variants", () => {
     it("applies small size classes correctly", () => {
-      // Given: smallサイズのRadioItemが描画される
       testContainer.render(
         <Radio>
           <RadioItem value="option1" id="radio1" label="小さい" size="sm" />
         </Radio>
       );
 
-      // When: ラジオボタンの外側（Item）と内側（Indicator）を取得
       const radioItem = testContainer.querySelector("#radio1");
       const indicator = radioItem.querySelector('div[class*="h-4"]');
 
-      // Then: 外側はh-8（smallサイズ）、内側はh-4（indicatorサイズ）が適用されている
       expect(StyleHelpers.hasClass(radioItem, "h-8")).toBe(true);
       expect(StyleHelpers.hasClass(radioItem, "w-4")).toBe(true);
       expect(indicator).toBeTruthy();
     });
 
     it("applies large size classes correctly", () => {
-      // Given: largeサイズのRadioItemが描画される
       testContainer.render(
         <Radio>
           <RadioItem value="option1" id="radio1" label="大きい" size="lg" />
         </Radio>
       );
 
-      // When: ラジオボタンの外側（Item）と内側（Indicator）を取得
       const radioItem = testContainer.querySelector("#radio1");
       const indicator = radioItem.querySelector('div[class*="h-5"]');
 
-      // Then: 外側はh-12（largeサイズ）、内側はh-6（indicatorサイズ）が適用されている
       expect(StyleHelpers.hasClass(radioItem, "h-12")).toBe(true);
       expect(StyleHelpers.hasClass(radioItem, "w-5")).toBe(true);
       expect(indicator).toBeTruthy();
@@ -147,7 +135,6 @@ describe("Radio", () => {
 
   describe("User Interaction", () => {
     it("selects radio item when clicked", () => {
-      // Given: 複数のRadioItemを持つRadioグループ
       testContainer.render(
         <Radio>
           <RadioItem value="option1" id="radio1" label="オプション1" />
@@ -155,17 +142,14 @@ describe("Radio", () => {
         </Radio>
       );
 
-      // When: 最初のラジオボタンをクリック
       const radio1 = testContainer.querySelector("#radio1");
       EventHelpers.click(radio1);
 
-      // Then: 選択状態になる
       expect(radio1.getAttribute("data-state")).toBe("checked");
       expect(radio1.getAttribute("aria-checked")).toBe("true");
     });
 
     it("deselects previous selection when new item is clicked", () => {
-      // Given: 複数のRadioItemを持つRadioグループ
       testContainer.render(
         <Radio>
           <RadioItem value="option1" id="radio1" label="オプション1" />
@@ -176,11 +160,9 @@ describe("Radio", () => {
       const radio1 = testContainer.querySelector("#radio1");
       const radio2 = testContainer.querySelector("#radio2");
 
-      // When: 最初のラジオボタンを選択してから2番目を選択
       EventHelpers.click(radio1);
       EventHelpers.click(radio2);
 
-      // Then: 2番目が選択され、1番目は非選択になる
       expect(radio1.getAttribute("data-state")).toBe("unchecked");
       expect(radio1.getAttribute("aria-checked")).toBe("false");
       expect(radio2.getAttribute("data-state")).toBe("checked");
@@ -188,7 +170,6 @@ describe("Radio", () => {
     });
 
     it("calls onValueChange callback when selection changes", () => {
-      // Given: onValueChangeコールバック付きのRadioグループ
       const handleValueChange = vi.fn();
       testContainer.render(
         <Radio onValueChange={handleValueChange}>
@@ -197,17 +178,14 @@ describe("Radio", () => {
         </Radio>
       );
 
-      // When: ラジオボタンをクリック
       const radio1 = testContainer.querySelector("#radio1");
       EventHelpers.click(radio1);
 
-      // Then: コールバックが正しい値で呼ばれる
       expect(handleValueChange).toHaveBeenCalledTimes(1);
       expect(handleValueChange).toHaveBeenCalledWith("option1");
     });
 
     it("works with controlled mode", () => {
-      // Given: controlledモードのRadioグループ
       const handleValueChange = vi.fn();
       testContainer.render(
         <Radio value="option2" onValueChange={handleValueChange}>
@@ -216,11 +194,9 @@ describe("Radio", () => {
         </Radio>
       );
 
-      // When: 初期状態を確認
       const radio1 = testContainer.querySelector("#radio1");
       const radio2 = testContainer.querySelector("#radio2");
 
-      // Then: valueプロパティで指定されたオプションが選択されている
       expect(radio1.getAttribute("data-state")).toBe("unchecked");
       expect(radio2.getAttribute("data-state")).toBe("checked");
     });
@@ -228,7 +204,6 @@ describe("Radio", () => {
 
   describe("Disabled State", () => {
     it("applies disabled styling when disabled", () => {
-      // Given: disabled状態のRadioItem
       testContainer.render(
         <Radio>
           <RadioItem
@@ -240,11 +215,9 @@ describe("Radio", () => {
         </Radio>
       );
 
-      // When: ラジオボタンを取得
       const radio = testContainer.querySelector("#radio1");
       const label = testContainer.querySelector('label[for="radio1"]');
 
-      // Then: disabled属性とスタイリングが適用されている
       expect(A11yHelpers.isDisabled(radio)).toBe(true);
       expect(StyleHelpers.hasClass(label, "text-text-neutral-disabled")).toBe(
         true
@@ -253,7 +226,6 @@ describe("Radio", () => {
     });
 
     it("does not respond to clicks when disabled", () => {
-      // Given: disabled状態のRadioItem
       const handleValueChange = vi.fn();
       testContainer.render(
         <Radio onValueChange={handleValueChange}>
@@ -267,11 +239,9 @@ describe("Radio", () => {
         </Radio>
       );
 
-      // When: disabledなラジオボタンをクリック
       const radio1 = testContainer.querySelector("#radio1");
       EventHelpers.click(radio1);
 
-      // Then: 選択されず、コールバックも呼ばれない
       expect(radio1.getAttribute("data-state")).toBe("unchecked");
       expect(handleValueChange).not.toHaveBeenCalled();
     });
@@ -279,7 +249,6 @@ describe("Radio", () => {
 
   describe("Invalid State", () => {
     it("applies error styling when isInvalid is true", () => {
-      // Given: エラー状態のRadioItem
       testContainer.render(
         <Radio>
           <RadioItem
@@ -291,13 +260,11 @@ describe("Radio", () => {
         </Radio>
       );
 
-      // When: ラジオボタンの内側のindicatorを取得
       const radioItem = testContainer.querySelector("#radio1");
       const indicator = radioItem.querySelector(
         'div[class*="border-object-negative-enabled"]'
       );
 
-      // Then: エラー状態のスタイリングが内側のindicatorに適用されている
       expect(indicator).toBeTruthy();
       expect(
         StyleHelpers.hasClass(indicator!, "border-object-negative-enabled")
@@ -305,7 +272,6 @@ describe("Radio", () => {
     });
 
     it("applies error styling when selected and invalid", () => {
-      // Given: エラー状態で選択されたRadioItem
       testContainer.render(
         <Radio value="option1">
           <RadioItem
@@ -317,13 +283,11 @@ describe("Radio", () => {
         </Radio>
       );
 
-      // When: ラジオボタンの内側のindicatorを取得（選択済み状態）
       const radioItem = testContainer.querySelector("#radio1");
       const indicator = radioItem.querySelector(
         'div[class*="border-object-negative-enabled"]'
       );
 
-      // Then: エラー状態のスタイリングが内側のindicatorに適用されている
       expect(radioItem.getAttribute("data-state")).toBe("checked");
       expect(indicator).toBeTruthy();
       expect(
@@ -334,42 +298,34 @@ describe("Radio", () => {
 
   describe("Label Integration", () => {
     it("renders label with correct association", () => {
-      // Given: ラベル付きのRadioItem
       testContainer.render(
         <Radio>
           <RadioItem value="option1" id="radio1" label="テストラベル" />
         </Radio>
       );
 
-      // When: ラベルを取得
       const label = testContainer.querySelector('label[for="radio1"]');
 
-      // Then: ラベルが正しく関連付けられている
       expect(label).toBeDefined();
       expect(label.textContent).toBe("テストラベル");
       expect(label.getAttribute("for")).toBe("radio1");
     });
 
     it("allows selection via label click", () => {
-      // Given: ラベル付きのRadioItem
       testContainer.render(
         <Radio>
           <RadioItem value="option1" id="radio1" label="クリック可能ラベル" />
         </Radio>
       );
 
-      // When: ラベルをクリック
       const label = testContainer.querySelector('label[for="radio1"]');
       const radio = testContainer.querySelector("#radio1");
       EventHelpers.click(label);
 
-      // Then: ラジオボタンが選択される
       expect(radio.getAttribute("data-state")).toBe("checked");
     });
 
     it("associates the label without an id, so label clicks select and the radio is named", () => {
-      // Given: id を渡さない RadioItem を 2 つ（JSDoc とスキルの使用例と同じ書き方）
-      // en: Two RadioItems without ids (as written in the JSDoc and skill examples)
       testContainer.render(
         <Radio aria-label="サイズ">
           <RadioItem value="sm" label="小" />
@@ -378,12 +334,8 @@ describe("Radio", () => {
       );
       const container = testContainer.getContainer();
 
-      // When: 2 つ目のラベルをクリック
-      // en: Click the second label
       EventHelpers.click(within(container).getByText("中"));
 
-      // Then: ラベルの文字がアクセシブルネームになり、クリックで選択される
-      // en: The label text names each radio, and clicking it selects the radio
       const small = within(container).getByRole("radio", { name: "小" });
       const medium = within(container).getByRole("radio", { name: "中" });
       expect(medium.getAttribute("data-state")).toBe("checked");
@@ -392,16 +344,12 @@ describe("Radio", () => {
     });
 
     it("keeps the given id when one is passed", () => {
-      // Given: id を渡した RadioItem
-      // en: A RadioItem with an explicit id
       testContainer.render(
         <Radio>
           <RadioItem value="option1" id="radio1" label="オプション1" />
         </Radio>
       );
 
-      // Then: 渡した id がそのまま使われる
-      // en: The given id is used as-is
       const radio = within(testContainer.getContainer()).getByRole("radio", {
         name: "オプション1",
       });
@@ -409,61 +357,51 @@ describe("Radio", () => {
     });
 
     it("renders without label when label prop is not provided", () => {
-      // Given: ラベルなしのRadioItem
       testContainer.render(
         <Radio>
           <RadioItem value="option1" id="radio1" />
         </Radio>
       );
 
-      // When: ラベルを検索
       const label = testContainer
         .getContainer()
         .querySelector('label[for="radio1"]');
 
-      // Then: ラベルは描画されない
       expect(label).toBeNull();
     });
   });
 
   describe("Accessibility", () => {
     it("has proper ARIA attributes", () => {
-      // Given: RadioItemが描画される
       testContainer.render(
         <Radio>
           <RadioItem value="option1" id="radio1" label="オプション1" />
         </Radio>
       );
 
-      // When: ラジオボタンを取得
       const radio = testContainer.querySelector("#radio1");
 
-      // Then: 適切なARIA属性が設定されている
       expect(radio.getAttribute("role")).toBe("radio");
       expect(radio.getAttribute("aria-checked")).toBe("false");
       expect(radio.getAttribute("type")).toBe("button");
     });
 
     it("updates aria-checked when selection changes", () => {
-      // Given: RadioItemが描画される
       testContainer.render(
         <Radio>
           <RadioItem value="option1" id="radio1" label="オプション1" />
         </Radio>
       );
 
-      // When: ラジオボタンをクリック
       const radio = testContainer.querySelector("#radio1");
       EventHelpers.click(radio);
 
-      // Then: aria-checkedが更新される
       expect(radio.getAttribute("aria-checked")).toBe("true");
     });
   });
 
   describe("Edge Cases", () => {
     it("handles undefined value prop gracefully", () => {
-      // Given: undefined valueのRadioItem
       expect(() => {
         testContainer.render(
           <Radio>
@@ -474,47 +412,37 @@ describe("Radio", () => {
     });
 
     it("handles empty radio group", () => {
-      // Given: 空のRadioグループ
       expect(() => {
         testContainer.render(<Radio />);
       }).not.toThrow();
     });
 
     it("handles single radio item", () => {
-      // Given: 単一のRadioItem
       testContainer.render(
         <Radio>
           <RadioItem value="single" id="radio1" label="単一オプション" />
         </Radio>
       );
 
-      // When: クリック
       const radio = testContainer.querySelector("#radio1");
       EventHelpers.click(radio);
 
-      // Then: 正常に選択される
       expect(radio.getAttribute("data-state")).toBe("checked");
     });
   });
 
   describe("Keyboard Navigation", () => {
     it.skip("responds to keyboard navigation (Arrow keys)", () => {
-      // Keyboard navigation testing with Radix UI RadioGroup is complex
-      // and requires more sophisticated event simulation than our current setup supports.
-      // Arrow key navigation between radio items is handled internally by Radix UI.
-      // This would be better tested in E2E tests or with a more complete testing environment.
+      // jsdom では Radix のキーボード操作を再現できないので、ブラウザのテストで確かめる
     });
 
     it.skip("responds to keyboard activation (Space key)", () => {
-      // Keyboard activation testing is complex with Radix UI components
-      // and requires more sophisticated event simulation than our current setup supports
-      // This would be better tested in E2E tests or with a more complete testing environment
+      // jsdom では Radix のキーボード操作を再現できないので、ブラウザのテストで確かめる
     });
   });
 
   describe("Figma token mapping", () => {
     // Figma: Radio/Parts/Item 176:7906（2026-10-01 取得）
-    // en: Figma Radio/Parts/Item 176:7906 (retrieved 2026-10-01)
     const renderItem = (props: {
       isInvalid?: boolean;
       disabled?: boolean;
@@ -730,8 +658,6 @@ describe("Radio", () => {
       testContainer.cleanup();
       // Radix 内部で ref が付け直されることがあるため回数は固定せず、ref が付いた回数だけ
       // cleanup が呼ばれ、ref(null) は呼ばれないことを確かめる
-      // en: Radix may re-attach the ref, so don't pin the count: cleanup runs once per attach
-      //     and ref(null) is never called
       expect(cleanup).toHaveBeenCalledTimes(callbackRef.mock.calls.length);
       expect(callbackRef).not.toHaveBeenCalledWith(null);
       testContainer = new TestContainer();
@@ -800,11 +726,8 @@ describe("Radio（強制カラーモード）", () => {
   };
 
   it("選択中の点をシステムカラー Highlight で塗り、背景色が消されても選択が見える", () => {
-    // Given: 選択中の RadioItem
-    // When: 選択の点を取得する
     const { dot, inner } = renderChecked();
 
-    // Then: 強制カラーモードでは色の上書きを止め、点を Highlight・内側を Canvas で描く
     const classes = dot.className.split(/\s+/);
     expect(classes).toContain("forced-colors:forced-color-adjust-none");
     expect(classes).toContain("forced-colors:bg-[Highlight]!");
@@ -815,20 +738,17 @@ describe("Radio（強制カラーモード）", () => {
     ["RadioItem 側で無効にしたとき", { item: true, group: false }],
     ["Radio（グループ）側で無効にしたとき", { item: false, group: true }],
   ])("%s、選択中の点を GrayText で塗る", (_, { item, group }) => {
-    // Given: 選択中かつ無効な RadioItem
     testContainer.render(
       <Radio defaultValue="option1" disabled={group}>
         <RadioItem value="option1" id="radio1" label="選択中" disabled={item} />
       </Radio>
     );
 
-    // When: 選択の点と、それを包む RadioItem を取得する
     const dot = testContainer.querySelector(
       '[data-slot="radio-group-indicator"]'
     ) as HTMLElement;
     const itemEl = dot.closest(".group") as HTMLElement;
 
-    // Then: RadioItem に data-disabled が付き、点はそれを見て GrayText に切り替わる
     expect(itemEl).toHaveAttribute("data-disabled");
     expect(dot.className.split(/\s+/)).toContain(
       "forced-colors:[.group[data-disabled]_&]:bg-[GrayText]!"

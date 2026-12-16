@@ -133,11 +133,9 @@ describe("Breadcrumb", () => {
 
   describe("Basic Rendering", () => {
     it("renders complete breadcrumb navigation correctly", () => {
-      // Given: 完全なBreadcrumbナビゲーション
       testContainer.render(TestHelpers.createBasicBreadcrumb());
       const container = testContainer.getContainer();
 
-      // Then: すべての要素が正しく表示される
       expect(container.textContent).toContain("Home");
       expect(container.textContent).toContain("Components");
       expect(container.textContent).toContain("Breadcrumb");
@@ -145,7 +143,6 @@ describe("Breadcrumb", () => {
     });
 
     it("renders individual components correctly", () => {
-      // Given: 個別のBreadcrumbコンポーネント
       testContainer.render(
         <Breadcrumb>
           <BreadcrumbList>
@@ -160,7 +157,6 @@ describe("Breadcrumb", () => {
         </Breadcrumb>
       );
 
-      // Then: 各コンポーネントが適切にレンダリングされる
       const nav = testContainer.querySelector("nav");
       const list = testContainer.querySelector("ol");
       const container = testContainer.getContainer();
@@ -168,7 +164,7 @@ describe("Breadcrumb", () => {
 
       expect(nav).toBeDefined();
       expect(list).toBeDefined();
-      expect(items).toHaveLength(2); // 2 BreadcrumbItem elements
+      expect(items).toHaveLength(2);
     });
   });
 
@@ -181,11 +177,9 @@ describe("Breadcrumb", () => {
     it.each(linkTestCases)(
       "renders link with correct href and text: $text -> $href",
       ({ href, text }) => {
-        // Given: 特定のhrefとtextを持つリンク
         const pages = [{ label: text, href, isCurrent: false }];
         testContainer.render(TestHelpers.createBasicBreadcrumb(pages));
 
-        // Then: リンクが正しく設定される
         TestHelpers.validateLinks(testContainer.getContainer(), [
           { href, text },
         ]);
@@ -193,11 +187,9 @@ describe("Breadcrumb", () => {
     );
 
     it("does not render current page as link", () => {
-      // Given: 現在ページを含むBreadcrumb
       const pages = [{ label: "Current", href: "/current", isCurrent: true }];
       testContainer.render(TestHelpers.createBasicBreadcrumb(pages));
 
-      // Then: 現在ページはリンクでない
       const container = testContainer.getContainer();
       const links = container.querySelectorAll("a");
       const currentPageSpan = testContainer.querySelector(
@@ -212,31 +204,25 @@ describe("Breadcrumb", () => {
 
   describe("Separator Functionality", () => {
     it("renders default separator", () => {
-      // Given: デフォルトのBreadcrumb
       testContainer.render(TestHelpers.createBasicBreadcrumb());
 
-      // Then: デフォルトの区切り文字が表示される
       expect(testContainer.getContainer().textContent).toContain("/");
     });
 
     it.each(BREADCRUMB_TEST_DATA.separators)(
       "renders custom separator: %s",
       separator => {
-        // Given: カスタム区切り文字
         testContainer.render(
           TestHelpers.createBreadcrumbWithSeparator(separator)
         );
 
-        // Then: カスタム区切り文字が表示される
         expect(testContainer.getContainer().textContent).toContain(separator);
       }
     );
 
     it("hides separators from screen readers", () => {
-      // Given: 区切り文字を含むBreadcrumb
       testContainer.render(TestHelpers.createBasicBreadcrumb());
 
-      // Then: 区切り文字がaria-hiddenになっている
       const container = testContainer.getContainer();
       const separators = container.querySelectorAll("span[aria-hidden='true']");
       expect(separators.length).toBeGreaterThan(0);
@@ -245,18 +231,14 @@ describe("Breadcrumb", () => {
 
   describe("Accessibility", () => {
     it("provides proper navigation labeling", () => {
-      // Given: 基本的なBreadcrumb
       testContainer.render(TestHelpers.createBasicBreadcrumb());
 
-      // Then: アクセシビリティ属性が正しく設定される
       TestHelpers.validateAccessibility(testContainer.getContainer());
     });
 
     it("marks current page with aria-current", () => {
-      // Given: 現在ページを含むBreadcrumb
       testContainer.render(TestHelpers.createBasicBreadcrumb());
 
-      // Then: 現在ページにaria-current="page"が設定される
       const currentPage = testContainer.querySelector(
         "span[aria-current='page']"
       );
@@ -265,10 +247,8 @@ describe("Breadcrumb", () => {
     });
 
     it("provides semantic HTML structure", () => {
-      // Given: 完全なBreadcrumb構造
       testContainer.render(TestHelpers.createBasicBreadcrumb());
 
-      // Then: 適切なHTML要素が使用される
       const nav = testContainer.querySelector("nav");
       const list = testContainer.querySelector("ol");
 
@@ -280,7 +260,6 @@ describe("Breadcrumb", () => {
 
   describe("Edge Cases", () => {
     it("handles empty breadcrumb list", () => {
-      // Given & When: 空のBreadcrumbList
       expect(() => {
         testContainer.render(
           <Breadcrumb>
@@ -289,7 +268,6 @@ describe("Breadcrumb", () => {
         );
       }).not.toThrow();
 
-      // Then: 適切にレンダリングされる
       const nav = testContainer.querySelector("nav");
       const list = testContainer.querySelector("ol");
       expect(nav).toBeDefined();
@@ -297,11 +275,9 @@ describe("Breadcrumb", () => {
     });
 
     it("handles single item breadcrumb", () => {
-      // Given: 単一項目のBreadcrumb
       const singlePage = [{ label: "Home", href: "/", isCurrent: true }];
       testContainer.render(TestHelpers.createBasicBreadcrumb(singlePage));
 
-      // Then: 正しくレンダリングされる
       const container = testContainer.getContainer();
       expect(container.textContent).toContain("Home");
 
@@ -312,7 +288,6 @@ describe("Breadcrumb", () => {
     });
 
     it("handles custom className", () => {
-      // Given: カスタムクラスを持つBreadcrumb
       testContainer.render(
         <Breadcrumb className="custom-breadcrumb">
           <BreadcrumbList>
@@ -323,13 +298,11 @@ describe("Breadcrumb", () => {
         </Breadcrumb>
       );
 
-      // Then: カスタムクラスが適用される
       const nav = testContainer.querySelector("nav");
       expect(nav?.className).toContain("custom-breadcrumb");
     });
 
     it("forwards additional props correctly", () => {
-      // Given: 追加のpropsを持つBreadcrumb
       testContainer.render(
         <Breadcrumb data-testid="breadcrumb-nav" id="main-breadcrumb">
           <BreadcrumbList>
@@ -340,7 +313,6 @@ describe("Breadcrumb", () => {
         </Breadcrumb>
       );
 
-      // Then: props が正しく転送される
       const nav = testContainer.querySelector("nav");
       expect(nav?.getAttribute("data-testid")).toBe("breadcrumb-nav");
       expect(nav?.getAttribute("id")).toBe("main-breadcrumb");
