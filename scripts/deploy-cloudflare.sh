@@ -5,7 +5,8 @@
 #   ./scripts/deploy-cloudflare.sh            # ビルドしてデプロイ
 #   ./scripts/deploy-cloudflare.sh --dry-run  # ビルドして中身を確かめるだけ
 #
-# wrangler は Cloudflare の会社アカウントでログインしたものを使う（devDependencies には入れない）。
+# 手元では Cloudflare の会社アカウントでログインした wrangler を使う（devDependencies には入れない）。
+# CI では CLOUDFLARE_API_TOKEN と CLOUDFLARE_ACCOUNT_ID を渡す（.github/workflows/cloudflare-deploy.yml）。
 # en: Build Storybook + registry and deploy them as Workers static assets.
 set -euo pipefail
 
