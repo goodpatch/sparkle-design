@@ -81,3 +81,6 @@ node-compile-cache/
 !.claude/skills/change-sparkle-config/
 !.claude/skills/release-sparkle-design/
 !.claude/skills/setup-sparkle-design/
+
+# Cloudflare へ出すアセット（scripts/deploy-cloudflare.sh）
+.cloudflare-assets
