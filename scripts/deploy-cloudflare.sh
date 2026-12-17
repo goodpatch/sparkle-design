@@ -6,7 +6,7 @@
 #   ./scripts/deploy-cloudflare.sh --dry-run  # ビルドして中身を確かめるだけ
 #
 # 手元では Cloudflare の会社アカウントでログインした wrangler を使う（devDependencies には入れない）。
-# CI では CLOUDFLARE_API_TOKEN と CLOUDFLARE_ACCOUNT_ID を渡す（.github/workflows/cloudflare-deploy.yml）。
+# デプロイは v1 ブランチの同名スクリプトが、v1 への push で .github/workflows/cloudflare-deploy.yml から行う。
 # en: Build Storybook + registry and deploy them as Workers static assets.
 set -euo pipefail
 
@@ -24,6 +24,12 @@ if [ "$#" -gt 1 ]; then
 fi
 
 cd "$(dirname "$0")/.."
+
+# 本番の Worker には利用者に出している 1.x（v1 ブランチ）を載せる。main からは中身の確認（--dry-run）だけにする
+if [ "$DRY_RUN" = 0 ]; then
+  echo "❌ Worker sparkle-design-storybook へは v1 ブランチから出します（main からは --dry-run だけ）" >&2
+  exit 1
+fi
 WRANGLER="npx --yes wrangler@4.158.0"
 OUT=.cloudflare-assets
 
