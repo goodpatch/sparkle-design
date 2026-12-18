@@ -5,6 +5,10 @@
 
 ## [Unreleased]
 
+### Security
+
+- 開発・CI・リリースに使う Node.js を 26.15.1 に上げました（2026-12-17 告知の JSON.parse の脆弱性 CVE-2026-143945、critical。Node 26 のみ）
+
 ## [1.0.10] - 2026-12-10
 
 ### Security
