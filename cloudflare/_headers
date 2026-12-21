@@ -5,6 +5,9 @@
   X-Robots-Tag: noindex, nofollow, noai, noimageai
   # sparkle-design-internal の Storybook Composition が index.json を別のオリジンから読む
   Access-Control-Allow-Origin: *
+  # 埋め込みは同じオリジンからだけ許す（ホスト名を書かないので、配信先が変わっても直さなくてよい）。
+  # docs が /storybook として中継するときは docs のオリジンになり、同じオリジンの /internal/storybook/ の Composition は通る
+  Content-Security-Policy: frame-ancestors 'self'
 
 /r/*
   X-Robots-Tag: noindex, nofollow, noai, noimageai
