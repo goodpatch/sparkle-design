@@ -2,14 +2,16 @@ name: Cloudflare Deploy (Storybook)
 
 # Vercel の本番（Production Branch は v1）と同じく v1 への push で、Storybook と shadcn レジストリを Worker sparkle-design-storybook に出す。
 # docs（sparkle-design.goodpatch.com）の /storybook と /r はこの Worker から取るので、利用者に出している 1.x を載せる。
-# push で動くのは v1 にあるこのファイルなので、main と v1 で同じ内容にしておく。
+# main への push では、2.x の Storybook を同じ Worker に別名 main の版として上げる（デプロイはしないので本番は変わらない）。
+# URL は https://main-sparkle-design-storybook.goodpatch-inc.workers.dev/storybook/ 。Vercel の main のプレビューの置き換え。
+# push で動くのはそのブランチにあるこのファイルなので、main と v1 で同じ内容にしておく。
 on:
   push:
-    branches: [v1]
+    branches: [v1, main]
   workflow_dispatch:
 
 concurrency:
-  group: cloudflare-storybook
+  group: cloudflare-storybook-${{ github.ref_name }}
   cancel-in-progress: false
 
 permissions:
@@ -17,9 +19,10 @@ permissions:
 
 jobs:
   deploy:
-    if: github.ref_name == 'v1'
+    name: ${{ github.ref_name == 'v1' && 'Deploy (v1)' || 'Upload preview (main)' }}
+    if: github.ref_name == 'v1' || github.ref_name == 'main'
     runs-on: ubuntu-latest
-    # この環境は v1 ブランチからだけ使えるようにしておく
+    # この環境は v1 と main のブランチからだけ使えるようにしておく
     environment: cloudflare-storybook
     steps:
       - name: Check settings
@@ -56,4 +59,10 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-        run: ./scripts/deploy-cloudflare.sh
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          if [ "$BRANCH" = v1 ]; then
+            ./scripts/deploy-cloudflare.sh
+          else
+            ./scripts/deploy-cloudflare.sh --preview main
+          fi
