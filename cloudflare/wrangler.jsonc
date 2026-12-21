@@ -2,11 +2,12 @@
   // Storybook と shadcn レジストリ（public/storybook・public/r）を Cloudflare Workers の静的アセットで配信する。
   // 組み立てとデプロイは scripts/deploy-cloudflare.sh。v1 への push で .github/workflows/cloudflare-deploy.yml が回す（v1 の手順で出す）。
   // docs の /storybook と /r はこの Worker の workers.dev から取るので、workers_dev は切らない。
+  // main の 2.x は別名 main の版の URL で見せるので preview_urls を出す。v1 のデプロイで false に戻ると URL が消えるので、main と v1 で揃える。
   // en: Serve Storybook and the shadcn registry as Workers static assets. See scripts/deploy-cloudflare.sh.
   "name": "sparkle-design-storybook",
   "compatibility_date": "2026-10-01",
   "workers_dev": true,
-  "preview_urls": false,
+  "preview_urls": true,
   "assets": {
     "directory": "../.cloudflare-assets",
     "not_found_handling": "none",
