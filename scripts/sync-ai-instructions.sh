@@ -73,37 +73,11 @@ generate_agents_md() {
 
     echo "  📝 OpenAI Codex / Claude Code: AGENTS.md"
 
-    # AGENTS.mdを生成（複数ファイルを結合）
     cat > "$target_file" << 'EOF'
-# Repo guidelines
-
-This project is a Next.js + TypeScript component library using TailwindCSS, Storybook, and shadcn/ui patterns.
-
-## AI Instructions
-
-This repository uses a unified AI instruction system. Source files are in `docs/ai-instructions/`.
-
-**Primary References** (follow in order):
-1. `docs/ai-instructions/context.md` – Project context and overview
-2. `docs/ai-instructions/development.md` – Development patterns and practices
-3. `docs/ai-instructions/testing.md` – Comprehensive testing guidelines
-4. `docs/ai-instructions/comment-style.md` – Code comment standards
-5. `docs/ai-instructions/new-component.md` – Component creation process
+<!-- docs/ai-instructions/context.md から生成。直接編集せず、元を直して make ai-instructions を実行する -->
 
 EOF
-
-    # 各コンテンツファイルの要約を追加
-    echo "" >> "$target_file"
-    echo "---" >> "$target_file"
-    echo "" >> "$target_file"
-
-    # context.mdの内容を追加
-    if [ -f "$SOURCE_DIR/context.md" ]; then
-        cat "$SOURCE_DIR/context.md" >> "$target_file"
-        echo "" >> "$target_file"
-        echo "---" >> "$target_file"
-        echo "" >> "$target_file"
-    fi
+    cat "$SOURCE_DIR/context.md" >> "$target_file"
 }
 
 # =============================================================================
@@ -116,7 +90,7 @@ if [ -f "$SOURCE_DIR/context.md" ]; then
 fi
 
 if [ -f "$SOURCE_DIR/development.md" ]; then
-    generate_github_copilot "$SOURCE_DIR/development.md" "ai-development" "**"
+    generate_github_copilot "$SOURCE_DIR/development.md" "ai-development" "**/*.tsx,**/*.ts"
 fi
 
 if [ -f "$SOURCE_DIR/testing.md" ]; then
@@ -124,11 +98,11 @@ if [ -f "$SOURCE_DIR/testing.md" ]; then
 fi
 
 if [ -f "$SOURCE_DIR/comment-style.md" ]; then
-    generate_github_copilot "$SOURCE_DIR/comment-style.md" "comment-style" "**"
+    generate_github_copilot "$SOURCE_DIR/comment-style.md" "comment-style" "**/*.tsx,**/*.ts"
 fi
 
 if [ -f "$SOURCE_DIR/new-component.md" ]; then
-    generate_github_copilot "$SOURCE_DIR/new-component.md" "new-component" "**"
+    generate_github_copilot "$SOURCE_DIR/new-component.md" "new-component" "src/components/ui/**"
 fi
 
 # Cursor用ファイル生成
@@ -141,7 +115,7 @@ if [ -f "$SOURCE_DIR/development.md" ]; then
 fi
 
 if [ -f "$SOURCE_DIR/testing.md" ]; then
-    generate_cursor "$SOURCE_DIR/testing.md" "testing" "Testing guidelines following t_wada best practices" "**/*.test.tsx" "false"
+    generate_cursor "$SOURCE_DIR/testing.md" "testing" "How to write component tests (shared helpers, jsdom pitfalls)" "**/*.test.tsx" "false"
 fi
 
 if [ -f "$SOURCE_DIR/comment-style.md" ]; then
@@ -165,28 +139,10 @@ fi
 # .cursorrules（レガシー形式）を生成
 echo "  📝 Cursor: .cursorrules (legacy)"
 cat > "$PROJECT_ROOT/.cursorrules" << 'EOF'
-# Sparkle Design - Cursor Rules (Legacy Format)
-#
-# NOTE: This is the legacy format for backward compatibility.
-# New rules should be added to .cursor/rules/*.mdc
-#
-# For detailed instructions, see: docs/ai-instructions/
+# Sparkle Design (legacy format for older Cursor versions)
 
-## Project Overview
-This is a React component library built with Next.js, TypeScript, TailwindCSS, and CVA.
-
-## Key Rules
-1. Follow t_wada's testing best practices
-2. Use shared test helpers (TestContainer, EventHelpers, etc.)
-3. Keep comments minimal: public JSDoc in Japanese then English (`en:`), inline comments only for non-obvious reasons (Japanese)
-4. Use CVA for component variants
-5. Run `pnpm lint && pnpm format` before commits
-
-## References
-- docs/ai-instructions/context.md - Project context
-- docs/ai-instructions/development.md - Development patterns
-- docs/ai-instructions/testing.md - Testing guidelines
-- docs/ai-instructions/comment-style.md - Comment standards
+Read `AGENTS.md` first. It says which file in `docs/ai-instructions/` to read for each kind of work.
+Current Cursor versions use `.cursor/rules/*.mdc` instead of this file.
 EOF
 
 echo ""
