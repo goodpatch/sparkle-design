@@ -2,15 +2,10 @@
 name: accessibility-checker
 license: Apache-2.0
 description: >
-  WCAG 準拠のアクセシビリティチェックをチェックリスト駆動で実行するスキル。
-  コンポーネント・ページ・PR に対して Pass/Fail/N/A/Needs review の構造化レポートを
-  生成し、エビデンスと修正案を提示する。
-  「アクセシビリティチェック」「a11y チェック」「WCAG をチェック」「a11y レビュー」
-  「アクセシビリティ監査」「WCAG 準拠確認」「アクセシビリティレポート」への言及、
-  または PR やコンポーネントのアクセシビリティレビュー依頼で発動する。
-  English: "check accessibility", "a11y audit", "a11y check", "WCAG review",
-  "accessibility report", "screen reader test", "review for a11y",
-  "review this PR for accessibility", "axe audit"
+  WCAG のチェックリストに沿ってコンポーネント・ページ・PR のアクセシビリティを確認し、
+  項目ごとの Pass / Fail / N/A / Needs review と根拠・修正案をレポートにまとめる。
+  アクセシビリティ（a11y / WCAG）のチェック・監査・レビューの依頼に使う。
+  既定の成果物はレポートまでで、コードの修正は依頼されたときだけ行う。
 user-invocable: true
 ---
 
@@ -223,8 +218,6 @@ Report structure の「チェック結果」と同じ 7 列で書く。
 - **Prefer correctness over completeness**: "Needs review" is acceptable; flagging uncertainty is better than guessing
 - **Don't invent evidence**: No fake audits or tool outputs. Every Pass/Fail needs concrete evidence
 - **Avoid long WCAG explanations**: Keep it checklist-driven
-- **Be specific**: Provide file paths, line numbers, concrete fixes
-- **Verify assumptions**: Check actual code, don't assume
 
 ---
 

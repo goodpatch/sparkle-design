@@ -2,18 +2,13 @@
 name: change-sparkle-config
 license: Apache-2.0
 description: >
-  導入済みの sparkle-design プロジェクトで、ユーザーが目指したい「雰囲気」を
-  自然言語で伝えたら、`sparkle.config.json` の primary / font-pro / font-mono / radius を
-  書き換えて `sparkle-design-cli generate` まで実行するスキル。選択肢は Theme Settings
-  Figma プラグインが扱える範囲（primary 7 色 / radius 8 段階 / fonts 12 種）に揃えて
-  おり、Figma と CLI の見た目がずれません。未導入プロジェクトの初期セットアップは
-  `setup-sparkle-design`（internal 環境では `install-sparkle-design`）を使う。
-  「雰囲気を変えたい」「もっとポップに」「ビジネスライクに」「高級感を出したい」
-  「primary を変えたい」「角丸をもっと丸く」「フォントを変えたい」「テーマを提案して」
-  「テナントごとに配色を変えたい」「役割ごとに色を出し分けたい」（後者2つは複数
-  バリアント要望として範囲外に誘導するために発動）
-  で発動。English: "change the vibe", "make it more playful",
-  "make it more business-like", "adjust the theme", "change primary color".
+  導入済みの sparkle-design プロジェクトのテーマを、「もっとポップに」「ビジネスライクに」の
+  ような雰囲気の言葉や、primary カラー・フォント・角丸の指定から変更する。
+  `sparkle.config.json` の primary / font-pro / font-mono / radius を書き換え、
+  `sparkle-design-cli generate` まで実行する。テーマの提案や変更（change the theme / vibe /
+  primary color）の依頼に使う。テナントや役割ごとに配色を出し分けたい相談では、対応範囲外で
+  あることと代わりの方法を案内する。未導入のプロジェクトは `setup-sparkle-design`
+  （internal 環境では `install-sparkle-design`）を使う。
 user-invocable: true
 ---
 

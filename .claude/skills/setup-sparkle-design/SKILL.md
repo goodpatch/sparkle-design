@@ -2,15 +2,12 @@
 name: setup-sparkle-design
 license: Apache-2.0
 description: >
-  未導入プロジェクト向けの sparkle-design 初期導入・セットアップを支援するスキル。
-  npm インストール、sparkle-design-cli による初回 CSS 生成、sparkle.config.json の
-  新規作成、AI ガード（Sparkle Design Guard）の導入、コンポーネント選択ガイドまでをカバー。
-  導入済みプロジェクトでテーマ（primary / font / radius）を変えたい場合は
-  `change-sparkle-config` スキルを使う（この setup スキルは初期導入専用）。
-  「Sparkle Design を導入」「sparkle-design をインストール」「デザインシステムをセットアップ」
-  「コンポーネントライブラリを追加」「どのコンポーネントを使えばいい」で発動。
-  English: "install sparkle-design", "add sparkle design",
-  "set up sparkle design", "which component should I use"
+  公開版の sparkle-design を、まだ入っていないプロジェクトに導入する。
+  npm インストール、`sparkle.config.json` の作成、sparkle-design-cli による CSS 生成、
+  AI ガード（Sparkle Design Guard）の設定までを扱う。導入（install / set up Sparkle Design）、
+  パッケージの更新、AI ガードだけの追加、どのコンポーネントを使うかの相談に使う。
+  導入済みプロジェクトのテーマ変更は `change-sparkle-config`、社内版
+  `@goodpatch/sparkle-design-internal` の導入は `install-sparkle-design` を使う。
 user-invocable: true
 ---
 

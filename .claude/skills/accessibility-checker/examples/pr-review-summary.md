@@ -144,10 +144,7 @@ Suggestions for enhancement:
   - Assigned to: [Developer]
   - Estimated effort: [Time estimate]
 
-- [ ] Re-run accessibility checks
-  ```bash
-  pnpm test:a11y
-  ```
+- [ ] Re-judge the affected checklist items and re-run the related tests
 
 ### After Merge (Follow-up)
 
