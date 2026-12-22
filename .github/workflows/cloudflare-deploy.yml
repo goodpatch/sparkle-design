@@ -1,9 +1,9 @@
 name: Cloudflare Deploy (Storybook)
 
-# Vercel の本番（Production Branch は v1）と同じく v1 への push で、Storybook と shadcn レジストリを Worker sparkle-design-storybook に出す。
+# v1 への push で、Storybook と shadcn レジストリを Worker sparkle-design-storybook に出す。
 # docs（sparkle-design.goodpatch.com）の /storybook と /r はこの Worker から取るので、利用者に出している 1.x を載せる。
 # main への push では、2.x の Storybook を同じ Worker に別名 main の版として上げる（デプロイはしないので本番は変わらない）。
-# URL は https://main-sparkle-design-storybook.goodpatch-inc.workers.dev/ （/storybook/index.html に転送。/storybook/ だけだと 404）。Vercel の main のプレビューの置き換え。
+# URL は https://main-sparkle-design-storybook.goodpatch-inc.workers.dev/ （/storybook/index.html に転送。/storybook/ だけだと 404）。
 # push で動くのはそのブランチにあるこのファイルなので、main と v1 で同じ内容にしておく。
 on:
   push:

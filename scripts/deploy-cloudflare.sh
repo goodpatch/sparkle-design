@@ -1,6 +1,6 @@
 #!/bin/bash
 # Storybook と shadcn レジストリをビルドし、Cloudflare Workers の静的アセットとしてデプロイする。
-# Vercel のビルド（vercel.json の buildCommand）と同じものを作り、Next.js は使わない。
+# Next.js は使わない。
 #
 #   ./scripts/deploy-cloudflare.sh                 # ビルドしてデプロイ（main では止める）
 #   ./scripts/deploy-cloudflare.sh --dry-run       # ビルドして中身を確かめるだけ
@@ -47,7 +47,6 @@ fi
 WRANGLER="npx --yes wrangler@4.158.0"
 OUT=.cloudflare-assets
 
-# scripts/build-registry-vercel.sh と同じ手順（最後の lint:fix / format は手元の作業ツリーを書き換えるので外す）
 pnpm build:css
 node scripts/build-sparkle-design-theme.mjs
 node scripts/merge-registry.mjs

@@ -42,7 +42,6 @@
     "build:registry": "shadcn build",
     "build:registry:full": "make registry",
     "build:registry:merge": "node scripts/merge-registry.mjs",
-    "build:registry:vercel": "bash scripts/build-registry-vercel.sh",
     "preinstall": "npx only-allow pnpm",
     "postinstall": "npx lightningcss --version || true",
     "build:package": "rm -rf dist && tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json",
