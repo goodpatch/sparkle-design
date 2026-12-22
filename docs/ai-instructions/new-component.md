@@ -1,22 +1,9 @@
 # 新規コンポーネントの作成
 
-新規コンポーネントは以下の手順で作成してください。
-
-1. ターミナルで`./scripts/setup.sh <コンポーネント名>`を実行します。
-   - `<コンポーネント名>`は、作成するコンポーネントの名前に置き換えてください。
-   - 例: `./scripts/setup.sh my-new-component`
-   - このスクリプトは、必要なファイルとディレクトリを自動的に生成し、`src/index.ts` への export 追加も自動で行います。
-   - ただし、使えるコンポーネント名は shadcn/ui に存在するもののみになります。
-2. 生成されたディレクトリに移動します。
-   - 例: `cd src/components/ui/my-new-component`
-3. コンポーネントの説明を入力します。
-4. コンポーネントフォルダの `README.md` を更新します。
-   - `item.json` の description を記載する
-   - `"use client"` の有無に応じて Client Component / Server Component 互換の記述を更新する
-   - Client Component の場合は個別 import パス（`sparkle-design/<component-name>`）を記載する
-   - 実装完了後に `node scripts/generate-readmes.mjs` で再生成することもできます
-5. ルートの `README.md` の「コンポーネント公開状況」を最新の状態に更新します。
-
-# 生成のルール
-
-コメントに関するルールは `docs/ai-instructions/comment-style.md` を参照してください。
+1. `./scripts/setup.sh <component-name>` を実行します（例: `./scripts/setup.sh radio-group`）。shadcn/ui からベースを取り込み、`src/components/ui/<component-name>/` に `index.tsx`・`index.stories.tsx`・`item.json`・`README.md` を作り、`src/index.ts` に export を足します。使えるのは shadcn/ui にある名前だけです
+2. `index.tsx` を Sparkle Design の書き方に直します。shadcn/ui の既定のクラスを Sparkle のトークンに置き換え、JSDoc を書きます（`docs/ai-instructions/development.md`、`docs/ai-instructions/comment-style.md`）
+3. `item.json` の `description` と依存（`dependencies` / `registryDependencies`）を埋めます
+4. Storybook のストーリーと `index.test.tsx` を書きます（`docs/ai-instructions/testing.md`）
+5. 新しいコンポーネントの `README.md` の仮の記述（説明、Client / Server Component の別、使い方）を埋めます。`node scripts/generate-readmes.mjs` は全コンポーネントの `README.md` を上書きし、手で足した節も消すので、ここでは使いません
+6. `package.json` の `exports` に `./<component-name>` を足します（`./switch` と同じ形）。`setup.sh` は足しません。無いと `sparkle-design/<component-name>` から import できません
+7. ルートの `README.md` の「コンポーネント公開状況」に反映します

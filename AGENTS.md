@@ -1,73 +1,21 @@
-# Repo guidelines
+<!-- docs/ai-instructions/context.md から生成。直接編集せず、元を直して make ai-instructions を実行する -->
 
-This project is a Next.js + TypeScript component library using TailwindCSS, Storybook, and shadcn/ui patterns.
+# Sparkle Design
 
-## AI Instructions
+React component library published as `sparkle-design` on npm and as a shadcn registry. The product is `src/components/ui/`; the Next.js app in `src/app/` only redirects to Storybook and serves the registry.
 
-This repository uses a unified AI instruction system. Source files are in `docs/ai-instructions/`.
+## Things the code does not tell you
 
-**Primary References** (follow in order):
-1. `docs/ai-instructions/context.md` – Project context and overview
-2. `docs/ai-instructions/development.md` – Development patterns and practices
-3. `docs/ai-instructions/testing.md` – Comprehensive testing guidelines
-4. `docs/ai-instructions/comment-style.md` – Code comment standards
-5. `docs/ai-instructions/new-component.md` – Component creation process
+- **Two release lines**: `main` is 2.x (React 19). 1.x for React 18 lives on the `v1` branch and is maintenance-only (see "npm Releases" below)
+- **Generated, do not edit by hand**: `public/r/` and `registry.json` (built by `make registry`, git-ignored), `src/app/sparkle-design.css` (built from `sparkle.config.json` by `pnpm build:css`), and the AI tool files listed under "AI Instruction Files"
+- **`./scripts/setup.sh` needs a component that exists in shadcn/ui**: it scaffolds by running `shadcn add`
 
+## Read When Needed
 
----
-
-# AI Assistant Configuration
-
-## Project Overview
-"Sparkle Design" is a React component library built with modern web technologies, providing consistent UI components for web applications.
-
-## Technology Stack
-- **Framework**: Next.js 15 + React 19 + TypeScript (1.x on the `v1` branch is the React 18 maintenance line)
-- **Styling**: TailwindCSS 4 + CVA (Class Variance Authority)
-- **Testing**: Vitest + Testing Library + jsdom
-- **Documentation**: Storybook
-- **Package Manager**: pnpm
-- **Node.js**: 22 LTS (exact patch pinned in `.node-version`)
-
-## Project Structure
-```
-src/
-├── app/                    # Next.js app directory
-├── components/ui/          # UI component library
-│   └── [component]/
-│       ├── index.tsx       # Component implementation
-│       └── index.test.tsx  # Component tests
-├── docs/                   # Documentation files
-├── lib/                    # Utility functions
-└── test/                   # Shared test helpers
-
-docs/ai-instructions/       # AI guidance documents (source)
-public/r/                   # Component registry JSON
-scripts/                    # Build and setup tools
-```
-
-## Development Workflow
-1. **Setup**: `pnpm install` for dependencies
-2. **Development**: `pnpm dev` for local server
-3. **Component Creation**: `./scripts/setup.sh <ComponentName>`
-4. **Documentation**: `pnpm storybook` for component stories
-5. **Quality Checks**: `pnpm lint && pnpm format`
-6. **Testing**: `pnpm test` before commits
-
-## Key Configuration Files
-- **`package.json`**: Dependencies and scripts
-- **`tsconfig.json`**: TypeScript configuration
-- **`postcss.config.mjs`**: TailwindCSS setup
-- **`vitest.config.ts`**: Testing configuration
-- **`components.json`**: Component library config
-- **`sparkle.config.json`**: Design token settings
-
-## Coding Standards
-- **Comments**: Minimal. Public JSDoc in Japanese then English (`en:`); inline comments only for non-obvious reasons, in Japanese
-- **Commits**: Japanese with emoji prefix (see `.github/copilot-commit-message-instructions.md`)
-- **Components**: Follow shadcn/ui patterns with CVA variants
-- **Testing**: Comprehensive coverage following t_wada's best practices
-- **Accessibility**: ARIA labels and semantic HTML
+- `docs/ai-instructions/development.md` – changing component code
+- `docs/ai-instructions/testing.md` – writing or fixing tests
+- `docs/ai-instructions/comment-style.md` – writing JSDoc or comments
+- `docs/ai-instructions/new-component.md` – adding a component
 
 ## Commit and Branch Standards
 
@@ -80,7 +28,6 @@ scripts/                    # Build and setup tools
 ### Branch Naming Convention
 - **Allowed characters**: English letters, digits, dots, hyphens, underscores, plus a single `/` used only as a separator between a category prefix and name
 - **Pattern**: `feature/component-name`, `fix/issue-description`, `chore/update-deps`, etc.
-- **Example**: `feature/button-component`, `chore/update-deps`
 
 ### Quality Checks (Required before commit)
 ```bash
@@ -94,7 +41,7 @@ pnpm test      # Component tests
 - **No direct push to `main`**: always go through a PR (admin merge required)
 - **PR merges use normal merge (`--merge`)**: never squash-merge (squashing loses commits)
 - **Update the lockfile whenever `package.json` changes**: CI runs `pnpm install --frozen-lockfile` and will fail otherwise
-- **Use the pinned toolchain**: Node.js 22 LTS / pnpm 10.12.4 (see `.tool-versions`; newer pnpm majors can rewrite the lockfile)
+- **Use the pinned toolchain**: the Node.js and pnpm versions in `.tool-versions` (newer pnpm majors can rewrite the lockfile)
 
 ### npm Releases Use Staged Publishing via OIDC
 npm removes direct publishing with granular access tokens in January 2027. CI authenticates with **trusted publishing (GitHub Actions OIDC, no token)** and only **stages** releases:
@@ -122,16 +69,6 @@ It also looks inside command substitutions (`$(...)`) and `bash -c "..."`, so th
 - Agents without hook support must follow the same rule — the hook is a backstop, not the rule itself.
 - Tests: `pnpm test:hooks`
 
-## AI Assistance Guidelines
-- Refer to specific instruction files for detailed guidance:
-  - `docs/ai-instructions/testing.md` for testing
-  - `docs/ai-instructions/development.md` for development patterns
-  - `docs/ai-instructions/comment-style.md` for code comments
-  - `docs/ai-instructions/new-component.md` for component creation
+## AI Instruction Files
 
-### AI Instruction File Updates
-- **Important**: After editing any file in `docs/ai-instructions/`, run `make ai-instructions` to sync changes to tool-specific locations
-- This ensures GitHub Copilot, Cursor, Claude Code, and Codex all receive the updated instructions
-
----
-
+`docs/ai-instructions/` is the source. After editing it, run `make ai-instructions` to regenerate `AGENTS.md` (`CLAUDE.md` and `GEMINI.md` are symlinks to it), `.github/instructions/`, `.cursor/rules/`, and `.cursorrules`. Do not edit those directly.

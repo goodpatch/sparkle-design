@@ -2,15 +2,11 @@
 name: release-sparkle-design
 license: Apache-2.0
 description: >
-  sparkle-design（公開 npm パッケージ）の新バージョンをリリースするための手順スキル。
-  package.json の version bump、CHANGELOG.md の更新、リリース PR 作成、PR マージ後の
-  npm への stage、メンテナーによる 2FA 承認（npm stage approve）、承認後の git tag・
-  GitHub Release 作成までを一連の手順で実行する。
-  CHANGELOG 更新漏れと GitHub Release 作成漏れを防ぐためのチェックリストを含む。
-  「sparkle-design をリリース」「sparkle-design の新バージョンを切る」「vX.Y.Z をリリース」
-  「sparkle-design の CHANGELOG を更新」で発動。
-  English: "release sparkle-design", "cut a new sparkle-design version",
-  "publish sparkle-design", "bump sparkle-design version".
+  sparkle-design（公開 npm パッケージ）の新しいバージョンをリリースする手順。
+  version と CHANGELOG の更新、リリース PR、npm への stage、メンテナーの 2FA 承認、
+  git tag と GitHub Release の作成までを、承認が要る操作の手前で止まりながら進める。
+  リリース（release / publish / bump version）、CHANGELOG の更新、過去の版の tag・Release の
+  追補、1.x メンテナンスラインのリリースに使う。
 user-invocable: true
 ---
 
@@ -18,11 +14,7 @@ user-invocable: true
 
 `sparkle-design`（公開 npm パッケージ）の新バージョンをリリースするための手順スキル。
 
-**このスキルが解決する問題**:
-
-- CHANGELOG.md の更新漏れや、GitHub Release・git tag の作成漏れが繰り返し起きていた
-- リリース手順がドキュメント化されておらず、各リリースで作業者が手探りになっていた
-- このスキルはチェックリストとして機能し、リリース漏れをゼロにする
+CHANGELOG の更新と、git tag・GitHub Release の作成は特に漏れやすいので、チェックリストで確かめながら進める。
 
 ---
 

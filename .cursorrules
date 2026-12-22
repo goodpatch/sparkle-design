@@ -1,22 +1,4 @@
-# Sparkle Design - Cursor Rules (Legacy Format)
-#
-# NOTE: This is the legacy format for backward compatibility.
-# New rules should be added to .cursor/rules/*.mdc
-#
-# For detailed instructions, see: docs/ai-instructions/
+# Sparkle Design (legacy format for older Cursor versions)
 
-## Project Overview
-This is a React component library built with Next.js, TypeScript, TailwindCSS, and CVA.
-
-## Key Rules
-1. Follow t_wada's testing best practices
-2. Use shared test helpers (TestContainer, EventHelpers, etc.)
-3. Keep comments minimal: public JSDoc in Japanese then English (`en:`), inline comments only for non-obvious reasons (Japanese)
-4. Use CVA for component variants
-5. Run `pnpm lint && pnpm format` before commits
-
-## References
-- docs/ai-instructions/context.md - Project context
-- docs/ai-instructions/development.md - Development patterns
-- docs/ai-instructions/testing.md - Testing guidelines
-- docs/ai-instructions/comment-style.md - Comment standards
+Read `AGENTS.md` first. It says which file in `docs/ai-instructions/` to read for each kind of work.
+Current Cursor versions use `.cursor/rules/*.mdc` instead of this file.

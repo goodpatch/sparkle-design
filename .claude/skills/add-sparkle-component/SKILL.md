@@ -2,15 +2,12 @@
 name: add-sparkle-component
 license: Apache-2.0
 description: >
-  Sparkle Design の UI コンポーネントを shadcn registry 経由でプロジェクトに追加するスキル。
-  パッケージマネージャの自動検出、設定バリデーション、コンポーネントインストール、
-  Storybook 統合、CSS セットアップ、トラブルシューティングをカバーする。
-  「Sparkle コンポーネントを追加」「sparkle-design のコンポーネントをインストール」
-  「@sparkle-design のセットアップ」「コンポーネントをどう追加する」
-  「registry の設定」「components.json の設定」への言及で発動する。
-  English: "add a sparkle button", "install sparkle-design card",
-  "add @sparkle-design/input", "set up components from sparkle registry",
-  "how do I install components", "registry setup"
+  Sparkle Design の UI コンポーネントを shadcn registry（`@sparkle-design/<name>`）から
+  プロジェクトに追加し、Sparkle のトークンで表示されることまで確かめる。
+  コンポーネントの追加・インストール（add / install a Sparkle component）、registry や
+  `components.json` の設定、追加したコンポーネントの CSS・Storybook まわりの不具合に使う。
+  npm パッケージとしての初期導入は `setup-sparkle-design`（internal 環境では
+  `install-sparkle-design`）、テーマの変更は `change-sparkle-config` を使う。
 user-invocable: true
 ---
 
@@ -31,7 +28,7 @@ Install Sparkle Design components into a project from the shadcn registry, then 
   ```
 
 - `sparkle.config.json` (optional but recommended; it drives the theme CSS)
-- Node.js 18.0.0 or higher for consumer projects (sparkle-design itself is developed on Node 22 LTS; the exact patch is pinned in `.tool-versions`)
+- Node.js 18.0.0 or higher for consumer projects
 
 ## Install a Component
 
