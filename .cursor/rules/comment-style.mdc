@@ -109,8 +109,8 @@ function Button({ ref, ...props }: ButtonProps) { ... }
 - lint の抑制の理由
 
 ```tsx
-// Radix は矢印キーでフォーカスだけ動かし選択は変えないので、次のタスクでフォーカス先の値を拾って選択も追従させる
-const handleKeyUp = (e: React.KeyboardEvent<HTMLDivElement>) => { ... };
+// アニメーションが無い（className で上書きされた、テスト環境など）ときは animationend が来ないので、待たずに外す
+if (!animationName || animationName === "none") finishClose();
 ```
 
 書かないもの:
@@ -121,7 +121,9 @@ const handleKeyUp = (e: React.KeyboardEvent<HTMLDivElement>) => { ... };
 
 ### 5. テスト
 
-テストにはコメントを書きません。何を確かめるかはテスト名（`it("type 未指定なら type=\"button\" になる")`）で表し、Given / When / Then のコメントも付けません。準備・実行・確認の区切りは空行で十分です。理由が要るのは、テストの書き方がわざと遠回りなとき（例: jsdom が対応していない API を避けている）だけです。
+テストには説明のコメントを書きません。何を確かめるかはテスト名（`it("type 未指定なら type=\"button\" になる")`）で表し、Given / When / Then のコメントも付けません。準備・実行・確認の区切りは空行で十分です。理由が要るのは、テストの書き方がわざと遠回りなとき（例: jsdom が対応していない API を避けている）だけです。
+
+`// @vitest-environment node`・`// @ts-expect-error`・`// eslint-disable-next-line` のような、ツールが読む指示コメントは説明ではないので、テストでも残します。消すと実行環境や検査の結果が変わります。
 
 ### 6. 注意点
 - コンポーネントの使用例は実際に動作するコードを記述します

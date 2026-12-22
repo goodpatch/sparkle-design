@@ -72,7 +72,8 @@ npx sparkle-design-cli check src --format json
 
 ## コメントスタイル
 
-- 日本語を先に、英語は `en:` プレフィックスを付けて続ける
+- コメントは最低限にする。公開する JSDoc（Props とコンポーネント）は日本語を先に書き、英語を `en:` プレフィックスを付けて続ける
+- インラインコメントは、知らずに直すと壊れる箇所の理由だけを日本語で書く。テストには説明のコメントを書かない（書き方がわざと遠回りなときの理由と、`@vitest-environment` のような指示コメントは残す）
 - 詳細は `docs/ai-instructions/comment-style.md` を参照
 
 ---
@@ -150,5 +151,5 @@ npx sparkle-design-cli check src --format json
 ## Comment Style
 
 - Keep comments minimal. Public JSDoc (props and components) is written in Japanese, followed by English with `en:` prefix
-- Inline comments only explain what would break if someone "simplified" the code, in Japanese. No comments in tests
+- Inline comments only explain what would break if someone "simplified" the code, in Japanese. No explanatory comments in tests, except the reason for a deliberate workaround; keep directives such as `@vitest-environment`
 - See `docs/ai-instructions/comment-style.md` for details
