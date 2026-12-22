@@ -1,5 +1,5 @@
-# Cloudflare Workers の静的アセットに付けるヘッダー（Vercel の静的配信と揃える）
-# en: Headers for Workers static assets, matching what Vercel served.
+# Cloudflare Workers の静的アセットに付けるヘッダー
+# en: Headers for Workers static assets.
 
 /storybook/*
   X-Robots-Tag: noindex, nofollow, noai, noimageai
