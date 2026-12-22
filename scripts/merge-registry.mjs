@@ -72,7 +72,7 @@ function sortObjectKeys(obj) {
 
 /**
  * レジストリアイテムを結合するNode.js実装
- * Vercel環境でSwiftが利用できない場合のフォールバック
+ * Swiftが利用できない環境（CI など）でのフォールバック
  */
 async function mergeRegistry() {
   try {
