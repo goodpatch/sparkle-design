@@ -23,7 +23,7 @@ Use Sparkle Design tokens from `src/app/sparkle-design.css`, not the shadcn/ui d
 "character-3-bold-pro"
 ```
 
-Touch targets are at least 24px (WCAG 2.5.8). When the visual size is smaller, widen the hit area with a pseudo-element, as `switch` does.
+As a design guideline, give controls such as buttons and switches a touch target of at least 24 × 24px. When the visual size is smaller, widen the hit area with a pseudo-element, as `switch` does. WCAG 2.5.8 exempts links inside text and targets with enough spacing, so leave those as they are.
 
 ## Accessibility
 

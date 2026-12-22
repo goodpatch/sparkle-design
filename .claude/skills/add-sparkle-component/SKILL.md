@@ -6,8 +6,8 @@ description: >
   プロジェクトに追加し、Sparkle のトークンで表示されることまで確かめる。
   コンポーネントの追加・インストール（add / install a Sparkle component）、registry や
   `components.json` の設定、追加したコンポーネントの CSS・Storybook まわりの不具合に使う。
-  npm パッケージとしての初期導入は `setup-sparkle-design`、テーマの変更は
-  `change-sparkle-config` を使う。
+  npm パッケージとしての初期導入は `setup-sparkle-design`（internal 環境では
+  `install-sparkle-design`）、テーマの変更は `change-sparkle-config` を使う。
 user-invocable: true
 ---
 

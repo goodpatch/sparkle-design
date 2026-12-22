@@ -127,7 +127,9 @@ if [ -f "$SOURCE_DIR/new-component.md" ]; then
 fi
 
 # OpenAI Codex / Claude Code用ファイル生成
-generate_agents_md
+if [ -f "$SOURCE_DIR/context.md" ]; then
+    generate_agents_md
+fi
 
 # CLAUDE.mdがシンボリックリンクでない場合は作成
 if [ ! -L "$PROJECT_ROOT/CLAUDE.md" ]; then
