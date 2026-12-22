@@ -13,6 +13,11 @@ SOURCE_DIR="$PROJECT_ROOT/docs/ai-instructions"
 GITHUB_INSTRUCTIONS_DIR="$PROJECT_ROOT/.github/instructions"
 CURSOR_RULES_DIR="$PROJECT_ROOT/.cursor/rules"
 
+if [ ! -f "$SOURCE_DIR/context.md" ]; then
+    echo "❌ $SOURCE_DIR/context.md がありません" >&2
+    exit 1
+fi
+
 echo "🔄 AI指示ファイルを同期中..."
 
 # ディレクトリの作成
@@ -127,9 +132,7 @@ if [ -f "$SOURCE_DIR/new-component.md" ]; then
 fi
 
 # OpenAI Codex / Claude Code用ファイル生成
-if [ -f "$SOURCE_DIR/context.md" ]; then
-    generate_agents_md
-fi
+generate_agents_md
 
 # CLAUDE.mdがシンボリックリンクでない場合は作成
 if [ ! -L "$PROJECT_ROOT/CLAUDE.md" ]; then
