@@ -94,12 +94,12 @@
   --color-white-alpha-800: oklch(1 0 0 / 0.8);
   --color-white-alpha-900: oklch(1 0 0 / 0.898);
   --color-ring-normal: oklch(0.491 0.1695 257.6);
-  --color-gray-50: oklch(0.9689 0.0025 228.8);
+  --color-gray-50: oklch(0.9776 0.0021 197.1);
   --color-gray-100: oklch(0.9291 0.0069 247.9);
   --color-gray-200: oklch(0.8893 0.0099 252.8);
   --color-gray-300: oklch(0.8073 0.0184 253.4);
   --color-gray-400: oklch(0.7402 0.0237 254.4);
-  --color-gray-500: oklch(0.6669 0.0306 251.6);
+  --color-gray-500: oklch(0.6467 0.0327 251.4);
   --color-gray-600: oklch(0.5665 0.0254 248.3);
   --color-gray-700: oklch(0.4489 0.02 251.1);
   --color-gray-800: oklch(0.3753 0.0152 248.2);
