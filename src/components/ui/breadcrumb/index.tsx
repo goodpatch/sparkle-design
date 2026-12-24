@@ -99,7 +99,7 @@ export function BreadcrumbLink({
   return (
     <Link
       data-slot="breadcrumb-link"
-      className={cn("character-3-regular-pro", className)}
+      className={cn("character-2-regular-pro", className)}
       {...props}
     />
   );
@@ -120,7 +120,10 @@ export function BreadcrumbSeparator({
     <span
       aria-hidden="true"
       data-slot="breadcrumb-separator"
-      className={cn("mx-1 text-text-neutral-low select-none", className)}
+      className={cn(
+        "character-2-regular-pro mx-1 text-text-neutral-low select-none",
+        className
+      )}
       {...props}
     >
       {children ?? "/"}
@@ -143,7 +146,7 @@ export function BreadcrumbPage({
       data-slot="breadcrumb-page"
       aria-current="page"
       className={cn(
-        "character-3-regular-pro text-text-neutral-high cursor-default",
+        "character-2-regular-pro text-text-neutral-high cursor-default",
         className
       )}
       {...props}

@@ -168,6 +168,35 @@ describe("Breadcrumb", () => {
     });
   });
 
+  describe("Typography", () => {
+    it("uses the 14px text style for links, the current page and separators", () => {
+      testContainer.render(
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Current</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      );
+
+      const link = testContainer.querySelector("a");
+      const page = testContainer.querySelector("[aria-current='page']");
+      const separator = testContainer.querySelector(
+        "[data-slot='breadcrumb-separator']"
+      );
+
+      [link, page, separator].forEach(element => {
+        expect(element).toHaveClass("character-2-regular-pro");
+        expect(element).not.toHaveClass("character-3-regular-pro");
+      });
+    });
+  });
+
   describe("Link Functionality", () => {
     const linkTestCases = [
       { href: "/", text: "Home" },
