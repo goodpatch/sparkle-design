@@ -1,7 +1,7 @@
 {
   "primary": "blue",
   "font-mono": "Reddit Mono",
-  "font-pro": "Inter",
+  "font-pro": ["Inter", "Noto Sans JP"],
   "radius": "lg",
   "motion-weight": "middle"
 }

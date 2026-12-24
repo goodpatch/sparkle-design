@@ -5,6 +5,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- 太字を 700 から 600、`character-*` の字間を 5% から 2.5% にし、このリポジトリの既定のフォントを Inter だけから Inter + Noto Sans JP（英数字は Inter、日本語は Noto Sans JP）にしました。sparkle-design-cli 2.5.0-beta.16 で作り直した `sparkle-design.css` と `SparkleHead.tsx` に入っています。利用側は `sparkle-design-cli@beta generate` で再生成してください。フォントを変えるには `sparkle.config.json` の `font-pro` を `["Inter", "Noto Sans JP"]` にします
+
 ### Security
 
 - 開発・CI・リリースに使う Node.js を 26.15.1 に上げました（2026-12-17 告知の JSON.parse の脆弱性 CVE-2026-143945、critical。Node 26 のみ）
