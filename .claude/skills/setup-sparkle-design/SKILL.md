@@ -76,7 +76,7 @@ npx --yes sparkle-design-cli setup --assistant claude
 
 ### 生成されるファイル
 
-- `sparkle.config.json` -- デザインテーマ設定。初期値は CLI の版で異なる: 2.4.x（いまの `latest`）は blue / BIZ UDPGothic / BIZ UDGothic / md、2.5.0 以降は Figma の新デザインシステムに合わせた blue / Inter / Reddit Mono / lg。どちらも有効な値なので、ユーザーが新しい既定に揃えたいときだけ書き換えて `generate` し直す
+- `sparkle.config.json` -- デザインテーマ設定。初期値は CLI の版で異なる: 2.4.x（いまの `latest`）は blue / BIZ UDPGothic / BIZ UDGothic / md、2.5.0 以降は Figma の新デザインシステムに合わせた blue / Inter + Noto Sans JP / Reddit Mono / lg。どちらも有効な値なので、ユーザーが新しい既定に揃えたいときだけ書き換えて `generate` し直す
 - `postcss.config.mjs` -- PostCSS 設定（`@tailwindcss/postcss` プラグインを有効化）
 - `src/app/globals.css` / `src/globals.css` / `src/index.css` -- Tailwind エントリ CSS（プロジェクト構成から自動判定。`@import "tailwindcss";` 不在時は canonical な import を自動 prepend）
 - `src/app/sparkle-design.css` -- デザイントークン（プリミティブ `:root` + セマンティック `:root` + `@theme inline`）
