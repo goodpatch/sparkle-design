@@ -60,6 +60,7 @@ const CLICKABLE_CARD_DISABLED_CLASSES = [
   "disabled:bg-surface-base-0",
   "disabled:border-border-neutral-low",
   "disabled:text-text-neutral-disabled",
+  "disabled:**:text-text-neutral-disabled",
   "disabled:shadow-flat",
 ] as const;
 
