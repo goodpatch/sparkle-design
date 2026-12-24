@@ -99,4 +99,4 @@ npx --yes sparkle-design-cli check src --format json
 | `text-sm` | `character-2-regular-pro`（14px / 行高 24px） | テキストサイズ |
 | `font-medium` | `character-*-bold-pro` | テキストウェイト |
 
-`text-text-neutral-low`（gray500）は白に対して約 3.0:1 で、文字の基準（WCAG 2.2 AA の 4.5:1）を満たしません。読ませる文字（補足・説明・件数など）には `text-text-neutral-middle` を使い、`text-text-neutral-low` は placeholder・アイコン・装飾だけに使います。placeholder は、Label を必ず付け、入力欄の枠線を 3:1 以上に保つことを前提に、3:1 を下限とする意図した例外です（WCAG 1.4.3 は満たしません）。
+`text-text-neutral-low`（gray500）は白に対して約 3.3:1 で、文字の基準（WCAG 2.2 AA の 4.5:1）を満たしません。読ませる文字（補足・説明・件数など）には `text-text-neutral-middle` を使い、`text-text-neutral-low` は placeholder・アイコン・装飾だけに使います。placeholder は、Label を必ず付け、入力欄の枠線を 3:1 以上に保つことを前提に、3:1 を下限とする意図した例外です（WCAG 1.4.3 は満たしません）。

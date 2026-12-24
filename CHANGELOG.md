@@ -5,6 +5,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- gray/50 を `#f3f5f6` から `#f6f8f8`、gray/500 を `#8796a7` から `#8090a2` にしました（primary が `blue` のとき）。placeholder・薄いアイコン・入力欄の枠が少し濃くなり、薄い背景が少し明るくなります。利用側は `sparkle-design-cli@beta generate` で再生成してください
+
 ## [2.0.0-beta.11] - 2026-12-24
 
 ### Changed
